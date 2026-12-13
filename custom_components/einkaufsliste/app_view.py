@@ -1,4 +1,4 @@
-"""📱 Offline-App: eine eigene kleine Seite nur für die Einkaufsliste.
+"""Offline-App: eine eigene kleine Seite nur für die Einkaufsliste.
 
 Auf dem Handy im Browser öffnen (z. B. über die Nabu-Casa-Adresse), anmelden und „Zum Startbildschirm“.
 Die Seite speichert den letzten Stand im Handy, öffnet auch ohne Netz, merkt sich Änderungen und
@@ -31,13 +31,13 @@ _TYPES = {
 _GZ = {"icons.json", "zxing.min.js"}
 _MANIFEST_EN = {
     '"Einkaufsliste"': '"Shopping list"', '"Einkauf"': '"Shopping"',
-    "Die Familien-Einkaufsliste aus Home Assistant – auch ohne Netz.": "The family shopping list from Home Assistant – even offline.",
+    "Familien-Einkaufsliste.": "The family shopping list from Home Assistant – even offline.",
     '"Eintragen"': '"Add"', '"Laden-Modus"': '"Shop mode"', '"Laden"': '"Shop"', '"Scannen"': '"Scan"',
 }
 
 
 class AppView(HomeAssistantView):
-    """Liefert die Offline-App aus (ohne Anmeldung – die Seite enthält nur Programm, keine Daten)."""
+    """Liefert die Offline-App aus."""
 
     url = "/einkaufsliste/app/{file:.*}"
     name = "einkaufsliste:app"
@@ -50,13 +50,13 @@ class AppView(HomeAssistantView):
         path = APP_DIR / (file + ".gz" if file in _GZ else file)
         hass = request.app["hass"]
         body = await hass.async_add_executor_job(path.read_bytes)
-        if file in _GZ:  # schon gepackt – so muss das Handy weniger laden
+        if file in _GZ:  # schon gepackt, so muss das Handy weniger laden
             return web.Response(body=body, content_type=_TYPES[file],
                                 headers={"Content-Encoding": "gzip", "Cache-Control": "public, max-age=604800"})
         if file in ("index.html", "sw.js"):
             body = body.replace(b"__EL_VERSION__", VERSION.encode())
         if file == "manifest.webmanifest" and not str(getattr(hass.config, "language", "de") or "de").lower().startswith("de"):
-            for de, en in _MANIFEST_EN.items():  # 🌍 Schnellmenü am App-Symbol auf Englisch
+            for de, en in _MANIFEST_EN.items():  #Schnellmenü am App-Symbol auf Englisch
                 body = body.replace(de.encode(), en.encode())
         headers = {"Cache-Control": "no-cache"}
         if file == "sw.js":
