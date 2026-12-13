@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Einkaufsliste</title>
 <style>
-/* Farben wie in Home Assistant – die Karte nutzt genau diese Variablen */
+/* Farben wie in Home Assistant, Karte nutzt diese Variablen */
 :root {
   --primary-color:#03a9f4; --accent-color:#ff9800; --primary-text-color:#212121; --secondary-text-color:#727272;
   --text-primary-color:#fff; --disabled-text-color:#bdbdbd; --divider-color:rgba(0,0,0,.12);
@@ -26,7 +26,7 @@
     --primary-background-color:#111111; --secondary-background-color:#282828; --card-background-color:#1c1c1c;
     --ha-card-background:#1c1c1c; --state-icon-color:#9e9e9e; color-scheme: dark; }
 }
-/* 🌓 in der App gewählt: immer dunkel */
+/* in der App gewählt: immer dunkel */
 :root[data-theme="dark"] { --primary-text-color:#e1e1e1; --secondary-text-color:#9b9b9b; --divider-color:rgba(225,225,225,.12);
   --primary-background-color:#111111; --secondary-background-color:#282828; --card-background-color:#1c1c1c;
   --ha-card-background:#1c1c1c; --state-icon-color:#9e9e9e; color-scheme: dark; }
@@ -91,7 +91,7 @@ function applyTheme(v) {
 try { applyTheme(localStorage.getItem("einkaufsliste_theme")); } catch (_) { applyTheme(""); }
 window.addEventListener("einkaufsliste-theme", (e) => applyTheme(e.detail));
 // 📱 Einkaufsliste – die Offline-App. Version __EL_VERSION__
-// Hier läuft GENAU DIESELBE Karte wie im Dashboard. Diese Seite spielt nur „Home Assistant“ für sie:
+// Lädt die gemeinsame Kartenkomponente wie im Dashboard. Diese Seite spielt nur „Home Assistant“ für sie:
 // Anmeldung, Verbindung, und alles für ohne Netz (letzter Stand, Warteschlange, gemerkte Fotos).
 const BASE = "/einkaufsliste/app/";
 const CLIENT_ID = location.origin + BASE;
@@ -286,7 +286,7 @@ async function flowSubmit(form) {
   }
   flowLast = { ...data }; delete flowLast.password; delete flowLast.code; // Benutzername bleibt stehen, wenn das Passwort falsch war
   try { await flowStep(await flowPost(`/auth/login_flow/${encodeURIComponent(flow.id)}`, { ...data, client_id: CLIENT_ID })); }
-  catch (err) { flow = null; toast(err.status === 403 ? T("Zu viele Versuche – Home Assistant hat kurz gesperrt.", "Too many attempts – Home Assistant blocked you for a while.") : T("Das hat nicht geklappt – bitte nochmal.", "That didn't work – please try again.")); update(); }
+  catch (err) { flow = null; toast(err.status === 403 ? T("Zu viele Versuche, bitte warten.", "Too many attempts.") : T("Das hat nicht geklappt, bitte nochmal.", "That didn't work, please try again.")); update(); }
   finally { flowBusy = false; }
 }
 function flowHtml() {
@@ -302,7 +302,7 @@ function flowHtml() {
     const kind = f.name === "password" ? `type="password" autocomplete="current-password"` : f.name === "code" ? `inputmode="numeric" autocomplete="one-time-code"` : f.name === "username" ? `autocomplete="username" autocapitalize="none" spellcheck="false"` : "";
     return `<label>${esc(lab)}<input name="${esc(f.name)}" ${kind} value="${esc(flowLast[f.name] || "")}" required></label>`;
   }).join("");
-  const hint = flow.step === "mfa" ? `<p class="small">${T("Öffne deine Authentifizierungs-App und tippe den Code ein.", "Open your authenticator app and enter the code.")}</p>` : "";
+  const hint = flow.step === "mfa" ? `<p class="small">${T("Authentifizierungs-App öffnen und Code eingeben.", "Open your authenticator app and enter the code.")}</p>` : "";
   return `<form class="lform" data-flow="${flow.n}" autocomplete="on">${hint}${err.length ? `<p class="lerr">${err.map(esc).join("<br>")}</p>` : ""}${fields}<button class="big" type="submit">${flow.step === "init" ? T("Anmelden", "Log in") : T("Weiter", "Continue")}</button></form>`;
 }
 
@@ -364,11 +364,11 @@ function sendSub(s) {
 }
 async function loadUserAndStates() {
   try { user = await raw({ type: "auth/current_user" }); put(K.user, user); } catch (_) { /* später */ }
-  try { // 🍟 Gibt es Airfryer Control? Dann zeigt der Kochmodus den Knopf „An Airfryer Control schicken“ – wie in Home Assistant
+  try { // Gibt es Airfryer Control? Dann zeigt der Kochmodus den Knopf „An Airfryer Control schicken“ wie in Home Assistant
     const sv = await raw({ type: "get_services" });
     services = {};
     for (const d of ["airfryer_control"]) if (sv && sv[d]) services[d] = sv[d];
-    // 📱 Melde-Dienste (z. B. mobile_app_…) nur mit Namen merken – für ⚙️ → Extras → ⏰ Timer-Meldung („Melden an“)
+    // Melde-Dienste (z. B. mobile_app_…) nur mit Namen merken – für ⚙️ → Extras → ⏰ Timer-Meldung („Melden an“)
     if (sv?.notify) services.notify = Object.fromEntries(Object.keys(sv.notify).map((n) => [n, {}]));
     put(K.services, services);
   } catch (_) { /* später */ }
@@ -413,7 +413,7 @@ async function cachePut(msg, res) { try { const c = await caches.open("einkaufsl
 async function cacheGet(msg) { try { const c = await caches.open("einkaufsliste-daten"); const r = await c.match(cacheKey(msg)); return r ? r.json() : undefined; } catch (_) { return undefined; } }
 
 // ---------------------------------------------------------------- 📷 Fotos der Artikel auf der Liste auch ohne Netz
-// Für Doofe: Solange Netz da ist, holt die App die Fotos aller offenen Artikel schon mal in den Speicher.
+// Solange Netz da ist, holt die App die Fotos aller offenen Artikel schon mal in den Speicher.
 // Im Funkloch im Laden sind sie dann trotzdem da. Abgehakt (oder von der Liste weg) = Foto fliegt wieder raus.
 const PHOTO_KEY = "elapp_photos", PHOTO_MAX = 80;
 let photoSyncT = null, photoSyncBusy = false;
@@ -479,7 +479,7 @@ async function makeReader() {
         const det = new BarcodeDetector({ formats });
         return async (video) => { const r = await det.detect(video); return r[0] ? { rawValue: r[0].rawValue, format: r[0].format } : null; };
       }
-    } catch (_) { /* dann eben ZXing */ }
+    } catch (_) { /* ZXing als Fallback verwenden */ }
   }
   const Z = await loadZxing();
   const reader = new Z.MultiFormatReader();
@@ -536,7 +536,7 @@ async function scanOpen(p) {
   const video = el.querySelector("video");
   video.srcObject = me.stream;
   try { await video.play(); } catch (_) { /* startet trotzdem */ }
-  // 🔄 Vorder-/Rückkamera wechseln: erst die laufende aus (viele Handys erlauben nur eine), dann die andere suchen
+  // Vorder-/Rückkamera wechseln: erst die laufende aus (viele Handys erlauben nur eine), dann die andere suchen
   let facing = "environment";
   el.querySelector('[data-b="flip"]').onclick = async () => {
     const md = navigator.mediaDevices;
@@ -694,15 +694,13 @@ function update() {
   const wrap = document.getElementById("wrap");
   if (!auth) {
     card = null;
-    if (flow && navigator.onLine !== false && wrap.querySelector(`form.lform[data-flow="${flow.n}"]`)) return; // 🔑 nicht neu zeichnen, während getippt wird
+    if (flow && navigator.onLine !== false && wrap.querySelector(`form.lform[data-flow="${flow.n}"]`)) return; //  nicht neu zeichnen, während getippt wird
     wrap.innerHTML = `<div class="login"><img src="icon-192.png" alt=""><h1>${T("Einkaufsliste", "Shopping list")}</h1>
-      <p>${T("Einmal mit deinem Home-Assistant-Benutzer anmelden. Danach funktioniert die Liste auch ohne Netz.", "Log in once with your Home Assistant user. After that the list also works without a connection.")}</p>
-      ${navigator.onLine === false ? `<p class="small">${T("Zum ersten Anmelden braucht es einmal Netz.", "The first login needs a connection once.")}</p>`
+      ${navigator.onLine === false ? `<p class="small">${T("Anmeldung fehlgeschlagen, Verbindung prüfen.", "Login failed, check connection.")}</p>`
         : flow ? flowHtml() : `<button class="big" id="loginBtn">${T("Anmelden", "Log in")}</button>`}
-      <p class="small">${T("Tipp: Im Browser-Menü „Zum Startbildschirm hinzufügen“ – dann hast du ein eigenes Symbol.", "Tip: use “Add to Home screen” in the browser menu to get an app icon.")}</p>
       ${navigator.onLine === false ? "" : `<p class="small"><button class="link" id="haLoginBtn" type="button">${T("Mit der Home-Assistant-Seite anmelden", "Log in with the Home Assistant page")}</button></p>`}</div>`;
     document.getElementById("loginBtn")?.addEventListener("click", flowStart);
-    document.getElementById("haLoginBtn")?.addEventListener("click", startLogin); // 🚪 alter Weg, z. B. für „vertrauenswürdige Netzwerke“
+    document.getElementById("haLoginBtn")?.addEventListener("click", startLogin); //  alter Weg, z. B. für „vertrauenswürdige Netzwerke“
     const lf = wrap.querySelector("form.lform");
     if (lf) {
       lf.addEventListener("submit", (e) => { e.preventDefault(); flowSubmit(lf); });
@@ -715,22 +713,22 @@ function update() {
     return;
   }
   if (!card) {
-    wrap.innerHTML = ""; // 🟢 Leiste (verbunden · 👁️ · 🔓 · Version) bringt die Karte selbst mit
+    wrap.innerHTML = ""; // Leiste bringt die Karte selbst mit
     card = document.createElement("einkaufsliste-card");
     card.setConfig({ title: "Einkaufsliste" });
     wrap.append(card);
-    // 🚪 Abmelden ganz unten – damit man beim Abhaken nicht aus Versehen draufkommt
+    // Abmelden ganz unten – damit man beim Abhaken nicht aus Versehen draufkommt
     const foot = document.createElement("div");
     foot.className = "foot";
-    foot.innerHTML = `<button id="viewBtn" title="${T("Meine Ansicht – was ich beim Artikel sehe", "My view – what I see on items")}">${ib("eye-outline", T("Ansicht", "View"))}</button><button id="speakBtn" title="${T("Die offenen Artikel vorlesen (nochmal antippen = Stopp)", "Read the open items aloud (tap again = stop)")}">${ib("volume-high", T("Vorlesen", "Read aloud"))}</button><button id="guideBtn">${ib("book-open-page-variant-outline", T("Anleitung", "Guide"))}</button><button id="logoutBtn">${T("Abmelden", "Log out")}</button>`;
+    foot.innerHTML = `<button id="viewBtn" title="${T("Meine Ansicht", "My view")}">${ib("", T("Ansicht", "View"))}</button><button id="speakBtn" title="${T("Offene Artikel vorlesen", "Read open items aloud")}">${ib("", T("Vorlesen", "Read aloud"))}</button><button id="guideBtn">${ib("", T("Anleitung", "Guide"))}</button><button id="logoutBtn">${T("Abmelden", "Log out")}</button>`;
     wrap.append(foot);
     // 🚪 Abmelden nur unten in der Einkaufsliste und auf der ersten Seite der Einstellungen
     const showFoot = () => {
       foot.hidden = !!card._page || !(card._view === "list" || (card._view === "settings" && !card._setSec)); // auf Seiten (Fotos, Karten, Gar-Zeiten …) keine Knöpfe unten
       document.getElementById("viewBtn").hidden = card._view !== "list"; // 👁️ Ansicht nur bei der Liste
       document.getElementById("viewBtn").classList.toggle("on", !!card._myViewOpen && card._view === "list");
-      document.getElementById("speakBtn").hidden = card._view !== "list"; // 🔊 Vorlesen nur bei der Liste
-      const shop = !!card._shopMode && card._view === "list"; // 🛒 Laden-Modus: unten nur „🔊 Vorlesen“
+      document.getElementById("speakBtn").hidden = card._view !== "list"; // Vorlesen nur bei der Liste
+      const shop = !!card._shopMode && card._view === "list"; // 🛒 Laden-Modus: unten nur „Vorlesen“
       for (const id of ["viewBtn", "guideBtn", "logoutBtn"]) { const b = document.getElementById(id); if (b && shop) b.hidden = true; else if (b && id !== "viewBtn") b.hidden = false; }
     };
     window.addEventListener("einkaufsliste-nav", () => setTimeout(showFoot, 0));
