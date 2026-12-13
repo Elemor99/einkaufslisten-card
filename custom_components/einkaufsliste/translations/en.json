@@ -5,9 +5,6 @@
         "title": "Set up shopping list",
         "data": {
           "sidebar": "Show in sidebar"
-        },
-        "data_description": {
-          "sidebar":
         }
       }
     },
@@ -22,10 +19,6 @@
         "data": {
           "reset_pin": "Reset the settings PIN",
           "sidebar": "Show in sidebar"
-        },
-        "data_description": {
-          "reset_pin":,
-          "sidebar": 
         }
       }
     }
@@ -76,7 +69,6 @@
     },
     "update_item": {
       "name": "Update item",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
