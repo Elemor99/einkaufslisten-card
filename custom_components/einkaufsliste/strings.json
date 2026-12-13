@@ -17,6 +17,256 @@
       "init": {
         "title": "Shopping list – options",
         "data": {
+          "reset_pin": "PIN für die Einstellungen zurücksetzen",
+          "sidebar": "Show in sidebar"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_item": {
+      "name": "Add item",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "store": {
+          "name": "Store"
+        },
+        "category": {
+          "name": "Category"
+        },
+        "quantity": {
+          "name": "Quantity"
+        },
+        "note": {
+          "name": "Note"
+        },
+        "for_whom": {
+          "name": "For whom"
+        },
+        "added_by": {
+          "name": "Added by"
+        },
+        "create_missing": {
+          "name": "Create missing"
+        },
+        "not_in": {
+          "name": "Not at"
+        }
+      }
+    },
+    "get_items": {
+      "name": "Get items",
+      "fields": {
+        "status": {
+          "name": "Which items"
+        },
+        "store": {
+          "name": "Store"
+        }
+      }
+    },
+    "update_item": {
+      "name": "Update item",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "store": {
+          "name": "Store"
+        },
+        "new_name": {
+          "name": "New name"
+        },
+        "new_store": {
+          "name": "New store"
+        },
+        "category": {
+          "name": "Category"
+        },
+        "quantity": {
+          "name": "Quantity"
+        },
+        "note": {
+          "name": "Note"
+        },
+        "for_whom": {
+          "name": "For whom"
+        }
+      }
+    },
+    "add_store": {
+      "name": "Add store",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "icon": {
+          "name": "Icon"
+        },
+        "color": {
+          "name": "Color"
+        }
+      }
+    },
+    "add_category": {
+      "name": "Add category",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "icon": {
+          "name": "Icon"
+        },
+        "color": {
+          "name": "Color"
+        }
+      }
+    },
+    "check_item": {
+      "name": "Check item",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "store": {
+          "name": "Store"
+        }
+      }
+    },
+    "remove_item": {
+      "name": "Remove item",
+      "fields": {
+        "name": {
+          "name": "Name"
+        },
+        "store": {
+          "name": "Store"
+        },
+        "all": {
+          "name": "All matches"
+        }
+      }
+    },
+    "add_recipe": {
+      "name": "Add recipe",
+      "fields": {
+        "name": {
+          "name": "Recipe"
+        },
+        "added_by": {
+          "name": "Added by"
+        }
+      }
+    },
+    "cleanup": {
+      "name": "Cleanup",
+      "fields": {
+        "force": {
+          "name": "Check everything"
+        },
+        "min_age_days": {
+          "name": "Minimum age (days)"
+        }
+      }
+    },
+    "angebote_melden": {
+      "name": "Report offers",
+      "fields": {
+        "offers": {
+          "name": "Offers"
+        },
+        "source": {
+          "name": "Source"
+        },
+        "replace": {
+          "name": "Replace"
+        },
+        "country": {
+          "name": "Country"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zuletzt_eingetragen": {
+        "name": "Zuletzt eingetragen"
+      },
+      "zuletzt_gekauft": {
+        "name": "Zuletzt gekauft"
+      },
+      "kochtimer": {
+        "name": "Kochtimer"
+      },
+      "kochmodus": {
+        "name": "Kochmodus"
+      },
+      "rezepte": {
+        "name": "Rezepte"
+      },
+      "gesundheit": {
+        "name": "Gesundheit",
+        "state": {
+          "ok": "Alles in Ordnung",
+          "hinweis": "Hinweis",
+          "problem": "Problem",
+          "unbekannt": "Unbekannt"
+        }
+      }
+    },
+    "binary_sensor": {
+      "etwas_zu_kaufen": {
+        "name": "Etwas zu kaufen"
+      }
+    }
+  },
+  "selector": {
+    "get_status": {
+      "options": {
+        "open": "Still to buy",
+        "checked": "Checked off",
+        "history": "Bought before (history)"
+      }
+    }
+  },
+  "issues": {
+    "grocy_key": {
+      "title": "Shopping list: Grocy rejects the API key"
+    },
+    "grocy_unreachable": {
+      "title": "Shopping list: Grocy is not reachable"
+    },
+    "offers_down": {
+      "title": "Shopping list: offers (Marktguru) not available"
+    },
+    "recalls_down": {
+      "title": "Shopping list: recall warning not reachable"
+    }
+  }
+}
+
+Note: All "description" properties have been removed, including service, field, configuration and issue descriptions. All other properties are preserved.
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up shopping list",
+        "data": {
+          "sidebar": "Show in sidebar"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shopping list – options",
+        "data": {
           "reset_pin": "PIN für Einstellungen zurücksetzen",
           "sidebar": "Show in sidebar"
         }
