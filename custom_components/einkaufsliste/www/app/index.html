@@ -720,7 +720,7 @@ function update() {
     // Abmelden ganz unten – damit man beim Abhaken nicht aus Versehen draufkommt
     const foot = document.createElement("div");
     foot.className = "foot";
-    foot.innerHTML = `<button id="viewBtn" title="${T("Meine Ansicht", "My view")}">${ib("", T("Ansicht", "View"))}</button><button id="speakBtn" title="${T("Offene Artikel vorlesen", "Read open items aloud")}">${ib("", T("Vorlesen", "Read aloud"))}</button><button id="guideBtn">${ib("", T("Anleitung", "Guide"))}</button><button id="logoutBtn">${T("Abmelden", "Log out")}</button>`;
+    foot.innerHTML = `<button id="viewBtn" title="${T("Meine Ansicht", "My view")}">${T("Ansicht", "View")}</button><button id="speakBtn" title="${T("Offene Artikel vorlesen", "Read open items aloud")}">${T("Vorlesen", "Read aloud")}</button><button id="guideBtn">${T("Anleitung", "Guide")}</button><button id="logoutBtn">${T("Abmelden", "Log out")}</button>`;
     wrap.append(foot);
     // 🚪 Abmelden nur unten in der Einkaufsliste und auf der ersten Seite der Einstellungen
     const showFoot = () => {
