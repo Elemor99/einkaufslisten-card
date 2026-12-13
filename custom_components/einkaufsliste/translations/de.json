@@ -5,26 +5,20 @@
         "title": "Einkaufsliste einrichten",
         "data": {
           "sidebar": "In Seitenleiste anzeigen"
-        },
-        "data_description": {
-          "sidebar": "Legt in der Seitenleiste einen Eintrag „Einkaufsliste“ an."
         }
       }
     },
     "abort": {
-      "single_instance_allowed": "Einkaufsliste wurde bereits eingerichtet"
+      "single_instance_allowed": "Einkaufsliste bereits eingerichtet"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Optionen",
+        "title": "Einkaufsliste – Optionen",
         "data": {
-          "reset_pin": "PIN für Einstellungen zurücksetzen",
-          "sidebar": "In der Seitenleiste anzeigen"
-        },
-        "data_description": {
-          "sidebar": "Legt in der Seitenleiste einen Eintrag „Einkaufsliste“ an."
+          "reset_pin": "PIN zurücksetzen",
+          "sidebar": "In Seitenleiste anzeigen"
         }
       }
     }
@@ -34,44 +28,42 @@
       "name": "Artikel hinzufügen",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Geschäft",
+          "name": "Geschäft"
         },
         "category": {
-          "name": "Kategorie",
+          "name": "Kategorie"
         },
         "quantity": {
-          "name": "Menge",
+          "name": "Menge"
         },
         "note": {
-          "name": "Notiz",
+          "name": "Notiz"
         },
         "for_whom": {
-          "name": "Für",
+          "name": "Für wen"
         },
         "added_by": {
-          "name": "Hinzugefügt von",
+          "name": "Hinzugefügt von"
         },
         "create_missing": {
-          "name": "Fehlendes anlegen",
+          "name": "Fehlendes anlegen"
         },
         "not_in": {
-          "name": "Nicht in",
-          "description": "Geschäfte ausschließen."
+          "name": "Nicht bei"
         }
       }
     },
     "get_items": {
       "name": "Artikel auslesen",
-      "description": "Liest Einkaufsliste aus (Automationen/Assist/KI)",
       "fields": {
         "status": {
-          "name": "Artikel",
+          "name": "Welche Artikel"
         },
         "store": {
-          "name": "Geschäft",
+          "name": "Geschäft"
         }
       }
     },
@@ -79,28 +71,28 @@
       "name": "Artikel ändern",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Geschäft",
+          "name": "Geschäft"
         },
         "new_name": {
-          "name": "Neuer Name",
+          "name": "Neuer Name"
         },
         "new_store": {
-          "name": "Neues Geschäft",
+          "name": "Neues Geschäft"
         },
         "category": {
-          "name": "Kategorie",
+          "name": "Kategorie"
         },
         "quantity": {
-          "name": "Menge",
+          "name": "Menge"
         },
         "note": {
-          "name": "Notiz",
+          "name": "Notiz"
         },
         "for_whom": {
-          "name": "Für",
+          "name": "Für wen"
         }
       }
     },
@@ -108,13 +100,13 @@
       "name": "Geschäft anlegen",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "icon": {
-          "name": "Symbol",
+          "name": "Symbol"
         },
         "color": {
-          "name": "Farbe",
+          "name": "Farbe"
         }
       }
     },
@@ -122,14 +114,13 @@
       "name": "Kategorie anlegen",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "icon": {
-          "name": "Symbol",
+          "name": "Symbol"
         },
         "color": {
-          "name": "Farbe",
-          "description": "#"
+          "name": "Farbe"
         }
       }
     },
@@ -137,10 +128,10 @@
       "name": "Artikel abhaken",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Geschäft",
+          "name": "Geschäft"
         }
       }
     },
@@ -148,52 +139,52 @@
       "name": "Artikel löschen",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Geschäft",
+          "name": "Geschäft"
         },
         "all": {
-          "name": "Alle Treffer",
+          "name": "Alle Treffer"
         }
       }
     },
     "add_recipe": {
-      "name": "Zutaten auf Einkaufsliste",
+      "name": "Rezept auf die Liste",
       "fields": {
         "name": {
-          "name": "Rezept",
+          "name": "Rezept"
         },
         "added_by": {
-          "name": "Hinzugefügt von",
+          "name": "Hinzugefügt von"
         }
       }
     },
     "cleanup": {
-      "name": "Alte Artikel abhaken",
+      "name": "Aufräumen",
       "fields": {
         "force": {
-          "name": "Alles abhaken",
+          "name": "Alles abhaken"
         },
         "min_age_days": {
-          "name": "Mindestalter (Tage)",
+          "name": "Mindestalter (Tage)"
         }
       }
     },
     "angebote_melden": {
-      "name": "Angebote eintragen",
+      "name": "Angebote melden",
       "fields": {
         "offers": {
-          "name": "Angebote",
+          "name": "Angebote"
         },
         "source": {
-          "name": "Quelle",
+          "name": "Quelle"
         },
         "replace": {
-          "name": "Ersetzen",
+          "name": "Ersetzen"
         },
         "country": {
-          "name": "Land",
+          "name": "Land"
         }
       }
     }
@@ -236,26 +227,22 @@
       "options": {
         "open": "Noch zu kaufen",
         "checked": "Abgehakt",
-        "history": "Schon mal gekauft"
+        "history": "Schon mal gekauft (Verlauf)"
       }
     }
   },
   "issues": {
     "grocy_key": {
-      "title": "Einkaufsliste: Grocy lehnt den API-Schlüssel ab",
-      "description": "Die Einkaufsliste kann nicht mit Grocy ({url}) abgleichen, weil Grocy den API-Schlüssel ablehnt.\n\nSo geht's: In Grocy beim Benutzer → API-Schlüssel einen neuen anlegen und in der Karte unter ⚙️ → Import & Sicherung → Grocy eintragen.\n\nDer Hinweis verschwindet von selbst, sobald der Abgleich wieder klappt (oder der Grocy-Abgleich aus ist)."
+      "title": "Einkaufsliste: Grocy lehnt den API-Schlüssel ab"
     },
     "grocy_unreachable": {
-      "title": "Einkaufsliste: Grocy ist nicht erreichbar",
-      "description": "Die Einkaufsliste erreicht Grocy ({url}) nicht.\n\nMeldung: {error}\n\nAdresse, Port und Netzwerk prüfen. Der Hinweis verschwindet von selbst, sobald der Abgleich wieder klappt (oder der Grocy-Abgleich aus ist)."
+      "title": "Einkaufsliste: Grocy ist nicht erreichbar"
     },
     "offers_down": {
-      "title": "Einkaufsliste: Angebote (Marktguru) nicht abrufbar",
-      "description": "Die Angebote-Suche konnte bei Marktguru gerade keine Angebote holen.\n\nMeldung: {error}\n\nMeist ist das nur vorübergehend – die Liste versucht es von selbst wieder. Der Dienst ist inoffiziell und kann sich ändern. Der Hinweis verschwindet von selbst, sobald wieder Angebote kommen (oder die Angebote unter ⚙️ → Extras → Angebote aus sind)."
+      "title": "Einkaufsliste: Angebote (Marktguru) nicht abrufbar"
     },
     "recalls_down": {
-      "title": "Einkaufsliste: Rückruf-Warnung nicht erreichbar",
-      "description": "Die Rückruf-Warnung erreicht lebensmittelwarnung.de gerade nicht.\n\nMeldung: {error}\n\nMeist ist das nur vorübergehend – die Liste versucht es von selbst wieder. Der Hinweis verschwindet von selbst, sobald die Prüfung wieder klappt (oder die Rückruf-Warnung aus ist)."
+      "title": "Einkaufsliste: Rückruf-Warnung nicht erreichbar"
     }
   }
 }
