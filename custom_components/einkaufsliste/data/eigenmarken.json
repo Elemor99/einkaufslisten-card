@@ -1,6 +1,6 @@
 {
   "_info": [
-    "🏷️ Eigenmarken der Einkaufsliste: Marken, die es nur in einer Kette gibt (Barcode-Scan -> richtiges Geschäft).",
+    "Eigenmarken der Einkaufsliste: Marken, die es nur in einer Kette gibt (Barcode-Scan -> richtiges Geschäft).",
     "Aufbau: Land (ISO-Kürzel wie in Home Assistant: DE, AT, CH …) -> Stichwort im Geschäfts-Namen (klein) -> Marken (klein).",
     "Das Land kommt aus Einstellungen -> System -> Allgemein in Home Assistant. Gesucht wird erst im eigenen Land, danach in allen anderen (so erkennt ein Schweizer Aldi/Lidl-Marken trotzdem).",
     "Eigene Marken, die in der Karte bei einem Geschäft eingetragen sind, gehen immer vor.",
