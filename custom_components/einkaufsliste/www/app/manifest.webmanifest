@@ -1,7 +1,7 @@
 {
   "name": "Einkaufsliste",
   "short_name": "Einkauf",
-  "description": "Die Familien-Einkaufsliste aus Home Assistant – auch ohne Netz.",
+  "description": "Familien-Einkaufsliste, offline-Funnktion.",
   "start_url": "/einkaufsliste/app/",
   "scope": "/einkaufsliste/app/",
   "display": "standalone",
