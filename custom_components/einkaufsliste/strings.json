@@ -5,9 +5,6 @@
         "title": "Set up shopping list",
         "data": {
           "sidebar": "Show in sidebar"
-        },
-        "data_description": {
-          "sidebar":
         }
       }
     },
@@ -22,10 +19,6 @@
         "data": {
           "reset_pin": "PIN für Einstellungen zurücksetzen",
           "sidebar": "Show in sidebar"
-        },
-        "data_description": {
-          "reset_pin": ,
-          "sidebar":
         }
       }
     }
@@ -65,7 +58,6 @@
     },
     "get_items": {
       "name": "Get items",
-      "description": ,
       "fields": {
         "status": {
           "name": "Which items",
@@ -77,7 +69,6 @@
     },
     "update_item": {
       "name": "Update item",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
@@ -107,7 +98,6 @@
     },
     "add_store": {
       "name": "Add store",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
@@ -122,7 +112,6 @@
     },
     "add_category": {
       "name": "Add category",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
@@ -137,7 +126,6 @@
     },
     "check_item": {
       "name": "Check item",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
@@ -149,7 +137,6 @@
     },
     "remove_item": {
       "name": "Remove item",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
@@ -164,7 +151,6 @@
     },
     "add_recipe": {
       "name": "Add recipe",
-      "description":,
       "fields": {
         "name": {
           "name": "Recipe",
@@ -176,7 +162,6 @@
     },
     "cleanup": {
       "name": "Cleanup",
-      "description": ,
       "fields": {
         "force": {
           "name": "Check everything",
@@ -188,7 +173,6 @@
     },
     "angebote_melden": {
       "name": "Report offers",
-      "description": ,
       "fields": {
         "offers": {
           "name": "Offers",
