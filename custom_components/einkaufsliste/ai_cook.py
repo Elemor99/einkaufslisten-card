@@ -1,8 +1,6 @@
-"""🤖 „Was kann ich damit kochen?“ – fragt den KI-Assistenten, den du in Home Assistant eingerichtet hast.
+"""„Was kann ich damit kochen?“ – fragt den KI-Assistenten, den du in Home Assistant eingerichtet hast.
 
-Es wird nur die Zutatenliste (Namen) und ein kurzer Auftrag an den gewählten Assistenten geschickt – über den
-Home-Assistant-Dienst conversation.process. Ob der Assistent in der Cloud oder lokal läuft, entscheidest du
-mit der Wahl des Assistenten. Standardmäßig ist das Ganze aus.
+Zutatenliste und Auftrag an gewählten Assistenten schicken
 """
 
 from __future__ import annotations
@@ -28,7 +26,7 @@ TIMEOUT = 90
 MAX_INGREDIENTS = 60
 
 PROMPT = (
-    "Du bist ein Kochhelfer. Ich habe diese Zutaten zu Hause oder auf der Einkaufsliste:\n{items}\n"
+    "Ich habe diese Zutaten zu Hause oder auf der Einkaufsliste:\n{items}\n"
     "{wishes}"
     "Schlage bis zu {n} einfache Gerichte vor. Nimm vor allem diese Zutaten; übliche Vorräte (Salz, Pfeffer, Öl, "
     "Wasser) darfst du voraussetzen. Antworte NUR mit JSON, ohne Text davor oder danach, genau in dieser Form:\n"
@@ -102,7 +100,7 @@ async def async_cook(hass: HomeAssistant, manager: EinkaufslisteManager, ingredi
                 names.append(it["name"][:80])
         names = names[:MAX_INGREDIENTS]
     if not names:
-        raise ValueError("Trag ein paar Zutaten ein (oder nimm die Einkaufsliste mit) – sonst weiß die KI nicht, womit sie kochen soll.")
+        raise ValueError("Trage Zutaten ein.")
     wish = " ".join(str(wishes or "").split())[:200]
     try:
         people = int(servings) if servings else 0
@@ -118,7 +116,7 @@ async def async_cook(hass: HomeAssistant, manager: EinkaufslisteManager, ingredi
 
 
 async def _ask(hass: HomeAssistant, agent: str, text: str) -> str:
-    """Frage an den KI-Assistenten schicken, Antwort-Text zurück (Fehler als verständliche ValueError)."""
+    """Frage an den KI-Assistenten schicken, Antwort-Text zurück."""
     try:
         async with asyncio.timeout(TIMEOUT):
             result = await hass.services.async_call(
@@ -137,7 +135,7 @@ async def _ask(hass: HomeAssistant, agent: str, text: str) -> str:
 
 
 NUT_PROMPT = (
-    "Du bist Ernährungsberater. Schätze die Nährwerte PRO PORTION für dieses Rezept ({servings} Portionen):\n{items}\n"
+    "Schätze die Nährwerte PRO PORTION für dieses Rezept ({servings} Portionen):\n{items}\n"
     "Antworte NUR mit JSON, ohne Text davor oder danach, genau in dieser Form (Zahlen ohne Einheit):\n"
     '{{"kcal":0,"protein":0,"fat":0,"carbs":0,"sugar":0,"fiber":0,"salt":0}}\n'
     "kcal in Kilokalorien, alles andere in Gramm."
@@ -179,8 +177,8 @@ async def async_nutrition(hass: HomeAssistant, manager: EinkaufslisteManager, it
 
 PHOTO_MAX_BYTES = 6 * 1024 * 1024
 PHOTO_INSTRUCTIONS = (
-    "Das Bild zeigt ein Rezept (gedruckt, Screenshot oder Handschrift). Lies es genau ab und gib es auf Deutsch zurück: "
-    "Name des Gerichts (nur die echte Überschrift, keine App-Leisten oder Benutzernamen), Portionen, Dauer in Minuten, "
+    "Das Bild zeigt ein Rezept. Lies es genau ab und gib es auf Deutsch zurück: "
+    "Name des Gerichts, Portionen, Dauer in Minuten, "
     "Zutaten (eine Zeile pro Zutat mit Menge, z. B. \"400 g Nudeln\"), Zubereitungsschritte (ein Eintrag pro Schritt, "
     "ohne Nummerierung). Erfinde nichts dazu; was du nicht lesen kannst, lässt du weg."
 )
@@ -246,9 +244,9 @@ async def async_photo_recipe(hass: HomeAssistant, manager: EinkaufslisteManager,
 
     agent = manager.ai_agent if manager.ai_on else None
     if not agent:
-        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den ⚙️ Einstellungen → Extras einschalten.")
+        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen → Extras einschalten.")
     if manager.privacy:
-        raise ValueError("🔒 Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
+        raise ValueError("Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
     task = pick_ai_task(hass, agent)
     if not task:
         raise ValueError("In Home Assistant gibt es keine „KI-Aufgabe“ (ai_task). Sie wird für Fotos gebraucht – bitte beim KI-Anbieter einrichten.")
