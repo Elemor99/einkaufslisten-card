@@ -6,62 +6,7 @@
 
 **Die Familien-Einkaufsliste direkt im Dashboard.** Mehrere Geschäfte, Kategorien, Rezepte und Live-Sync auf allen Handys. Hinter jedem Artikel steht, wer ihn eingetragen hat. Gekauftes wird abgehakt und bleibt als „schon mal gekauft“ stehen – beim nächsten Mal ist es mit einem Tipp wieder drauf.
 
-Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=misterm2310&repository=einkaufslisten-card&category=integration) [![Integration hinzufügen](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=einkaufsliste) [![Downloads](https://img.shields.io/github/downloads/misterm2310/einkaufslisten-card/total?label=Downloads)](https://github.com/misterm2310/einkaufslisten-card/releases)
-
 > **Offiziell in HACS** (seit 04.11.2026): einfach in HACS nach **Einkaufsliste** suchen, kein eigenes Repository mehr nötig.
-
-![Vorschau – Einkaufsliste hell und dunkel](docs/screenshot.png)
-
-<details><summary>Laden-Modus ansehen</summary>
-
-![Laden-Modus](docs/screenshot-laden.png)
-
-</details>
-
----
-
-
-- **Mehrere Geschäfte** mit eigenem Reiter, im Laden springt die Liste von selbst zum richtigen.
-- **Für die ganze Familie**, live auf allen Handys, ohne Admin-Rechte.
-- **Schnell eintragen** mit Vorschlägen, Mengen („3 milch“), Fotos und Barcodes.
-- **Rezepte** mit Koch-Modus, Essensplan und Zutaten per Tipp auf die Liste.
-- **Laden-Modus** mit großen Zeilen – und **Offline-App**, die auch ohne Netz geht.
-- **Alexa**, Grocy, Angebote, Rückruf-Warnung, KI-Kochideen und vieles mehr.
-- Deutsch & Englisch, alles bleibt **lokal** in Home Assistant.
-
-<details><summary>Alle Funktionen im Detail</summary>
-
-| Funktion |
-|---|---|
-| **Mehrere Geschäfte** | Jedes Geschäft hat oben seinen Reiter. Bist du laut Standort in einem Laden, springt die Liste dorthin. |
-| **Kategorien** | Obst & Gemüse, TK-Ware … Die Liste rät die Kategorie selbst („Joghurt“ → Kühlregal). |
-| **Für die ganze Familie** | Jeder mit HA-Benutzer macht mit, ohne Admin-Rechte. Live auf allen Handys. |
-| **Nichts geht verloren** | Abgehaktes rutscht nach unten zu „Erledigt“. Kreis antippen = wieder drauf. |
-| **Für wen & wer** | *Käse (für Oma)* – und klein darunter, wer es eingetragen hat. |
-| **Schnell eintragen** | „3 milch“ oder „500 g mehl“ – Menge und Name werden erkannt, eine Eingabe ist immer ein Produkt. Vorschläge übernehmen alles vom letzten Mal. Schon nach **1–2 Buchstaben** kommen auch Vorschläge aus einer eingebauten Liste mit ~1400 gängigen Produkten (mit Kategorie, nur deutsch). |
-| **Rezepte** | Zutaten per Tipp auf die Liste, für x Personen umgerechnet. Mit Koch-Modus, Fotos, Teilen und Import (auch Links und US-Maße). Auf der Liste hat jedes Rezept seine eigene Farbe (schmaler Streifen rechts); im Editor gibt es Spitznamen für Zutaten und Zwischenspeichern. **Essensplan** **:** jedes Rezept lässt sich auf „Wunsch“ oder „Diese Woche“ stellen; oben stehen die geplanten, dazu „Alle Zutaten auf die Liste“ (zeigt jedes eingeplante Rezept nacheinander mit Personenzahl und Zutaten zum Abwählen). |
-| **Barcodes** | Scannen in der HA-App oder mit der Handykamera in der Offline-App: zu Hause eintragen, im Laden abhaken. |
-| **„War aus!“** | ⇄ am Artikel: nächstes Mal wieder hier oder gleich in ein anderes Geschäft. Die Liste merkt sich, was oft fehlt. |
-| **Offline-App** | Die komplette Karte als App fürs Handy, öffnet auch ohne Netz. Änderungen werden nachgeschickt. |
-| **Gar-Zeiten** | Spickzettel nach Gerät: Herd, Backofen, Heißluftfritteuse. |
-| **Aufräumen** | Einmal pro Woche wird Altes **abgehakt**, gelöscht wird nichts. An/Aus, Tag und Uhrzeit direkt in der Karte (⚙️ → Aufräumen). |
-| **Listenansicht** | Selbst bestimmen, was beim Artikel steht (Menge, Notizen, wer, wann, Foto, Stern …) – Standard für alle in ⚙️, **pro Person** ganz unten mit „Ansicht“ (ohne PIN). Beides sind **Aufklapper** (Schriftgröße · Oben & beim Eintragen · Beim Artikel), immer nur einer ist offen. |
-| **Leiste oben** | Auf jeder Seite: verbunden / wartet / offline, Sofort-Sperren (mit PIN) und die Version. |
-| **PIN** | Das Zahnrad (Einstellungen) nur mit PIN – die Liste bleibt für alle offen. |
-| **Seitenleiste** | Auf Wunsch ein eigener Eintrag links in der Seitenleiste (die Liste auf der ganzen Seite, ohne eigenes Dashboard). Standardmäßig **aus**: Geräte & Dienste → Einkaufsliste → Konfigurieren → „In der Seitenleiste anzeigen“. |
-| **Teilweise gekauft** | Nur 2 von 3 bekommen? Artikel lange drücken → **Teilweise** → „2x“. Das Gekaufte zählt wie abgehakt, der Rest bleibt offen („1x“). |
-| **Mengen-Check** | Bei ungewöhnlich viel („30 Milch“, „300 Eier“) fragt die Karte kurz „Wirklich 30?“ – mit „Zuletzt waren es 2x“, wenn sie es weiß. |
-| **Rezept-Sterne** | Jeder vergibt eigene 1–5 Sterne pro Rezept, angezeigt wird der Durchschnitt (z. B. ★★★★☆ 4,3). Der ⭐-Knopf neben der Suche sortiert nach **Familienliebling**. |
-| **Statistik** | Einstellungen → Daten → Statistik: meistgekaufte Artikel, Einkäufe je Geschäft (mit Protokoll in €), Person und Monat. |
-| **Gast-Link** | Ein Link mit PIN für Nachbarn oder Babysitter, ohne HA-Konto: nur die offene Liste sehen und abhaken, höchstens 24 Stunden. |
-| **Text aus Foto** | Einkaufszettel oder Kassenbon fotografieren, die Karte liest den Text direkt auf dem Gerät (Handschrift klappt nur mit Glück – Text vorher korrigierbar). Überschriften wie „Aldi:“ im Zettel ordnen Artikel dem Geschäft zu, beim Bon kannst du bei mehreren Beträgen den richtigen antippen. **Foto – ein Knopf für alles** (im Rezept-Editor oben rechts bei „Eingaben“ und bei „Rezept vorschlagen“): Die Karte schaut selbst, ob Text auf dem Bild steht. Ohne Text (z. B. ein Kuchenfoto) wird es gleich das Rezept-Foto. Steht Text drauf, fragst du nach: **„Rezept lesen“** oder **„Foto vom Gericht“**. Rezept lesen geht so: eine oder mehrere Kochbuch-Seiten abfotografieren – Name, Zutaten und Schritte werden vorgeschlagen, die Fotos kommen ans Rezept. Dazu: Gesundheits-Ampel (auch als Sensor `sensor.einkaufsliste_gesundheit`), Fehler-Protokoll, Produkte zusammenführen. **Zweispaltige Rezeptkarten** (z. B. aus TikTok) liest die Karte spaltenweise: erst Titel, dann links und rechts getrennt; „Aufbewahrung“, „Tipp“ & Co. kommen nicht in die Zutaten, ein **Thermomix-Block** nur auf Nachfrage (ab 2.76.28). **🤖 KI liest das Foto:** Ist „KI-Kochen“ an (und der Datenschutz aus), fragt die Karte, ob die KI das Foto lesen soll – genauer, auch bei Handschrift. Dafür braucht dein KI-Anbieter in Home Assistant eine „KI-Aufgabe“ (`ai_task`), die Bilder versteht; das Foto geht dann an diesen Anbieter. Die KI füllt auch Portionen und Dauer, wenn sie leer sind. **Datenschutz:** Dabei geht das ganze Foto an deinen KI-Anbieter (nur auf deinen Wunsch; es liegt kurz im Medien-Ordner von Home Assistant und wird danach gelöscht); bei „Datenschutz an“ geht nichts raus. Klappt es nicht, liest die Karte selbst. |
-| **Deutsch & Englisch** | Die Karte spricht die Sprache von Home Assistant. |
-
-Leere Eingabefelder zeigen ein Beispiel (bei der Menge passend zum Produkt, z. B. „2 L“), und die Anleitungen gibt es in Hell und Dunkel (wie die Karte). Dazu viele Kleinigkeiten: Fotos pro Produkt, Spitznamen („Tempos“ = Taschentücher), gelernte Tippfehler, Eigenmarken beim Scannen, Doppelt-Finder, Verlauf, Sicherung, Maskottchen und mehr.
-
-**Mit Alexa:** „Alexa, setz Milch auf die Einkaufsliste“ – und die Milch steht auf *dieser* Liste (siehe Einstellungen → „Alexa & andere Listen“).
-
-</details>
 
 ---
 
@@ -91,7 +36,6 @@ Den Ordner `custom_components/einkaufsliste` nach `/config/custom_components/ein
 
 ---
 
-## So wird's benutzt
 
 <details><summary>Eintragen, abhaken, wischen, Laden-Modus, Öffnungszeiten, Filialen und Rezepte – <i>aufklappen</i></summary>
 
