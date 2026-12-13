@@ -1,8 +1,8 @@
 {
   "_info": [
-    "📖 Kategorie-Wörterbuch der Einkaufsliste: rät die Kategorie aus dem Produktnamen.",
-    "\"match\" = Stichworte im Namen DEINER Kategorie (z. B. \"kühl\" passt zu \"Kühlregal & Milch\").",
-    "\"words\" = Produkte pro Sprache. \"de\": darf auch in zusammengesetzten Wörtern stecken (\"Vollmilch\"), Wörter bis 3 Buchstaben nur als ganzes Wort.",
+    "Kategorie-Wörterbuch der Einkaufsliste",
+    "\"match\" = Stichworte im Namen der Kategorie",
+    "\"words\" = Produkte pro Sprache. Wörter bis 3 Buchstaben nur als ganzes Wort.",
     "Alle anderen Sprachen (\"en\", \"nl\" …) zählen nur als ganzes Wort (Mehrzahl mit -s/-es geht automatisch).",
     "Ergänzen: einfach Wörter dazuschreiben (klein) oder eine neue Sprache als eigenen Schlüssel – und als Pull Request auf GitHub schicken."
   ],
@@ -599,6 +599,7 @@
           "spülmaschinentabs",
           "tabs",
           "klopapier",
+          "kloreiniger",
           "toilettenpapier",
           "batterie",
           "batterien",
