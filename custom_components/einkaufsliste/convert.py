@@ -1,4 +1,4 @@
-"""⚖️ Fremde Maße beim Rezept-Import umrechnen (amerikanische / englische Rezepte).
+"""Fremde Maße beim Rezept-Import umrechnen (amerikanische / englische Rezepte).
 
 „1 cup flour“ -> „125 g flour“, „2 oz cheese“ -> „57 g cheese“, „1 lb beef“ -> „454 g beef“,
 „2 tbsp sugar“ -> „2 EL sugar“, „350 °F“ -> „175 °C“.
@@ -82,7 +82,7 @@ def _cup_grams(rest: str) -> int | None:
 
 
 def convert_line(line: str) -> str:
-    """Eine Zutaten-Zeile mit fremder Einheit umrechnen – alles andere bleibt, wie es ist."""
+    """Eine Zutaten-Zeile mit fremder Einheit umrechnen"""
     m = _LINE.match(line.strip())
     if not m:
         return line
