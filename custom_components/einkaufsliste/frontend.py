@@ -64,14 +64,14 @@ async def async_setup_frontend(hass: HomeAssistant) -> None:
         _LOGGER.info("Einkaufsliste-Karte als Dashboard-Ressource eingetragen")
     except Exception:  # noqa: BLE001
         _LOGGER.warning(
-            "Konnte die Karte nicht als Ressource eintragen – lade sie stattdessen direkt",
+            "Konnte die Karte nicht als Ressource eintragen, lade sie stattdessen direkt",
             exc_info=True,
         )
         add_extra_js_url(hass, versioned)
 
 
 async def async_set_sidebar(hass: HomeAssistant, enabled: bool) -> None:
-    """📌 Einkaufsliste als eigener Eintrag in der Seitenleiste (Option, standardmäßig aus)."""
+    """Einkaufsliste als eigener Eintrag in der Seitenleiste (Option, standardmäßig aus)."""
     from homeassistant.components import frontend, panel_custom  # noqa: PLC0415
 
     if not enabled:
