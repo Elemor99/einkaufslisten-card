@@ -1,4 +1,4 @@
-"""Barcode nachschlagen: erst im eigenen Gedächtnis, dann bei Open Food Facts & Co."""
+"""Barcode nachschlagen"""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def guess_category(tags: list[str], source: str, categories: list[dict[str, Any]
     return None
 
 
-# 🏷️ Eigenmarken: gibt's nur in einer Kette. Stehen in data/eigenmarken.json (nach Land) – ohne Python ergänzbar.
+# Eigenmarken gibt's nur in einer Kette. Stehen in data/eigenmarken.json (nach Land) ohne Python ergänzbar.
 _BRANDS_FILE = Path(__file__).parent / "data" / "eigenmarken.json"
 
 
@@ -74,7 +74,7 @@ def load_private_labels(path: Path = _BRANDS_FILE) -> dict[str, dict[str, tuple[
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as err:
-        _LOGGER.error("🏷️ Eigenmarken-Liste %s nicht lesbar: %s", path, err)
+        _LOGGER.error("Eigenmarken-Liste %s nicht lesbar: %s", path, err)
         return {}
     out: dict[str, dict[str, tuple[str, ...]]] = {}
     for country, chains in raw.items():
@@ -91,18 +91,14 @@ PRIVATE_LABELS_BY_COUNTRY = load_private_labels()  # einmal beim Laden der Integ
 
 
 def private_label_lists(country: str | None) -> list[dict[str, tuple[str, ...]]]:
-    """🌍 Erst die Eigenmarken des eigenen Landes, danach alle anderen Länder.
-
-    Für Doofe: Ein Schweizer findet so zuerst Coop-/Migros-Marken, aber Aldi-/Lidl-Marken (Milbona …),
-    die nur unter DE stehen, werden trotzdem noch erkannt.
-    """
+    """Erst die Eigenmarken des eigenen Landes, danach alle anderen Länder."""
     own = (country or "").upper()
     first = [PRIVATE_LABELS_BY_COUNTRY[own]] if own in PRIVATE_LABELS_BY_COUNTRY else []
     return first + [chains for c, chains in PRIVATE_LABELS_BY_COUNTRY.items() if c != own]
 
 
 def private_labels(country: str | None) -> dict[str, tuple[str, ...]]:
-    """Eigenmarken fürs Land aus den HA-Einstellungen – kennt die Liste das Land nicht, gelten alle zusammen."""
+    """Eigenmarken fürs Land aus den HA-Einstellungen"""
     if country and country.upper() in PRIVATE_LABELS_BY_COUNTRY:
         return PRIVATE_LABELS_BY_COUNTRY[country.upper()]
     merged: dict[str, tuple[str, ...]] = {}
@@ -113,11 +109,11 @@ def private_labels(country: str | None) -> dict[str, tuple[str, ...]]:
 
 
 def private_label_store(manager: Any, brands: str | None, stores_tags: list[str] | None = None) -> tuple[str | None, str | None]:
-    """(Geschäfts-ID, Geschäfts-Name) für eine Eigenmarke – oder (None, None).
+    """(Geschäfts-ID, Geschäfts-Name) für eine Eigenmarke oder (None, None).
 
     1. Eigene Marken, die beim Geschäft in ⚙️ eingetragen sind.
-    2. Die eingebaute Eigenmarken-Liste (nur wenn es das Geschäft in deiner Liste gibt).
-    3. Die Produkt-Datenbank kennt genau EIN Geschäft, und das gibt es bei dir.
+    2. Die eingebaute Eigenmarken-Liste.
+    3. Die Produkt-Datenbank kennt genau ein Geschäft, und das gibt es bei dir.
     """
     wanted = [b.strip().lower() for b in (brands or "").split(",") if b.strip()]
     stores = manager.stores
@@ -142,7 +138,7 @@ def private_label_store(manager: Any, brands: str | None, stores_tags: list[str]
 
 
 def _product_name(product: dict[str, Any]) -> tuple[str | None, str | None]:
-    """(Name, Marke) – die Marke kommt als Notiz: „Pizza Salami · Wagner“."""
+    """(Name, Marke)"""
     name = " ".join(
         (
             product.get("product_name_de")
@@ -170,19 +166,19 @@ def _product_name(product: dict[str, Any]) -> tuple[str | None, str | None]:
 
 
 def _check_privacy(manager: Any) -> None:
-    """🔒 Datenschutz an: nichts ins Internet schicken (auch nicht, wenn jemand die Schnittstelle direkt aufruft)."""
+    """Datenschutz aktivieren, Internetzugriff sperren."""
     if getattr(manager, "privacy", False):
-        raise ValueError("🔒 Der Datenschutz ist an – deshalb wird nichts aus dem Internet geholt.")
+        raise ValueError("Datenschutz aktiv, kein Internetzugriff.")
 
 
 async def async_lookup(hass: HomeAssistant, manager: Any, code: str, fresh: bool = False) -> dict[str, Any]:
-    """Barcode nachschlagen. Gibt immer ein Ergebnis zurück (found True/False).
+    """Barcode nachschlagen
 
-    fresh=True: das Gemerkte überspringen und die Datenbank selbst fragen
-    (für „Daten aus der Datenbank nachladen“)."""
+    fresh=True: Gemerkte überspringen, Datenbank laden
+    (für „Daten aus Datenbank laden“)."""
     code = _clean_code(code)
     if not code:
-        raise ValueError("Das ist kein gültiger Barcode.")
+        raise ValueError("Kein gültiger Barcode.")
 
     known = None if fresh else manager.barcodes.get(code)
     if known:
@@ -245,7 +241,7 @@ TYPE_FIELDS = "generic_name_de,generic_name,categories_tags,product_name_de,prod
 
 
 def product_type(product: dict[str, Any], name: str | None = None) -> str | None:
-    """🔀 Produkttyp für die Angebote-Suche („Proteinriegel“) – steht oft nicht im Namen („Eat Me! Erdbeer Max Balance“).
+    """Produkttyp für die Angebote-Suche („Proteinriegel“) steht oft nicht im Namen („Eat Me! Erdbeer Max Balance“).
 
     Erst der allgemeine deutsche Name der Datenbank, sonst die genaueste deutsche Kategorie. Zu lange oder
     gleich lautende Angaben zählen nicht."""
@@ -331,7 +327,7 @@ async def _image_url(session: aiohttp.ClientSession, code: str) -> str | None:
 
 
 async def _download_photo(hass: HomeAssistant, code: str) -> bytes | None:
-    """Das ganze Produktfoto zu einem Barcode holen – None, wenn es keins gibt oder es unvollständig ankam."""
+    """Das ganze Produktfoto zu einem Barcode holen (None, falls keins oder unvollständig)"""
     session = async_get_clientsession(hass)
     url = await _image_url(session, code)
     if not url:
@@ -352,9 +348,9 @@ async def _download_photo(hass: HomeAssistant, code: str) -> bytes | None:
 
 
 async def async_auto_photo(hass: HomeAssistant, manager: Any, code: str, name: str) -> bool:
-    """📸 Produktfoto aus der Datenbank holen – aber nur, wenn es noch kein eigenes Foto gibt."""
+    """Produktfoto aus Datenbank laden"""
     code = _clean_code(code)
-    if getattr(manager, "privacy", False):  # 🔒 läuft im Hintergrund: einfach nichts holen
+    if getattr(manager, "privacy", False):  # läuft im Hintergrund: einfach nichts holen
         return False
     if not code or not name or manager.photos.get(name.strip().lower()):
         return False
@@ -380,24 +376,23 @@ async def async_auto_photo(hass: HomeAssistant, manager: Any, code: str, name: s
 
 
 async def async_refresh_photo(hass: HomeAssistant, manager: Any, key: str, only_missing: bool = False, replace: bool = False) -> dict[str, Any]:
-    """🔄 Foto zu einem Produkt neu aus der Datenbank holen (abgeschnittene alte Fotos werden ersetzt).
+    """Produktfoto neu aus der Datenbank laden.
 
-    replace=True („Alle Fotos neu holen“): das Datenbank-Foto wird durch das aktuelle ersetzt, eigene bleiben.
-    only_missing=True („Alle Fotos neu holen“): ganze Fotos bleiben unangetastet, es kommt nichts doppelt dazu –
-    nur abgeschnittene Fotos fliegen raus, und ein neues Foto kommt nur, wenn danach keins mehr da ist.
+    replace=True („Alle Fotos neu laden“): Datenbank-Foto durch aktuelle ersetzen
+    only_missing=True („Alle Fotos neu laden“): abgeschnittene Fotos ersetzen
     """
     _check_privacy(manager)
     key = (key or "").strip().lower()
     codes = manager.barcodes_for(key)
     if not codes:
-        raise ValueError("Dieses Produkt hat keinen Barcode – darum weiß die Datenbank nicht, welches Foto gemeint ist.")
+        raise ValueError("Dieses Produkt hat keinen Barcode.")
     raw = None
     for code in codes:
         raw = await _download_photo(hass, code)
         if raw:
             break
     if raw is None:
-        raise ValueError("Die Datenbank hat zu diesem Barcode kein (vollständiges) Foto, oder sie ist gerade nicht erreichbar.")
+        raise ValueError("Kein (vollständiges) Foto vorhanden.")
     dropped = await manager.async_drop_cut_photos(key)  # kaputte alte Fotos raus
     if replace:  # „Alle Fotos neu holen“: Datenbank-Foto ersetzen, eigene Fotos bleiben
         status = await manager.async_replace_db_photo(key, raw)
@@ -417,12 +412,12 @@ MAX_THUMB = 300 * 1024  # Vorschaubild (klein) – größere werden verworfen
 
 
 def _image_ok(url: Any) -> bool:
-    """Nur https und nur von den offiziellen Bild-Servern der Datenbanken."""
+    """Nur https und von offiziellen Bild-Servern der Datenbanken."""
     return isinstance(url, str) and url.startswith("https://") and urlparse(url).hostname in IMAGE_HOSTS
 
 
 async def _fetch_image(session: aiohttp.ClientSession, url: str, limit: int) -> bytes | None:
-    """Ein Bild ganz laden – None, wenn es nicht geht, zu groß oder unvollständig ist."""
+    """Bild laden"""
     try:
         async with asyncio.timeout(20):
             resp = await session.get(url, headers={"User-Agent": USER_AGENT})
@@ -441,7 +436,7 @@ def _mime(raw: bytes) -> str:
     return "image/png" if raw[:4] == b"\x89PNG" else "image/webp" if raw[8:12] == b"WEBP" else "image/jpeg"
 
 
-NEW_SEARCH = "https://search.openfoodfacts.org/search"  # 🔎 neue Open-Food-Facts-Suche (findet deutlich mehr als cgi/search.pl)
+NEW_SEARCH = "https://search.openfoodfacts.org/search"  # neue Open-Food-Facts-Suche (findet deutlich mehr als cgi/search.pl)
 SEARCH_PAGE = 24  # so viele Treffer pro Suche durchsehen (die mit Foto werden herausgesucht)
 MAX_CODE_LOOKUPS = 6  # Treffer ohne Bild-Adresse: so oft das Foto über den Barcode nachschlagen
 
@@ -461,7 +456,7 @@ async def _get_json(session: aiohttp.ClientSession, url: str, params: dict[str, 
 
 
 async def async_search_photos(hass: HomeAssistant, manager: Any, query: str, extra: str | None = None) -> dict[str, Any]:
-    """🔎 Bis zu 4 Produktfotos zum Namen aus Open Food Facts & Co. holen (zum Aussuchen).
+    """Bis zu 4 Produktfotos zum Namen aus Open Food Facts & Co.
 
     Reihenfolge: erst der Name allein, dann (falls noch Platz) Name + Notiz/Marke (extra).
     Pro Suche: zuerst die neue Open-Food-Facts-Suche, die alte cgi/search.pl nur als Ersatz,
@@ -470,7 +465,7 @@ async def async_search_photos(hass: HomeAssistant, manager: Any, query: str, ext
     _check_privacy(manager)
     query = " ".join(str(query or "").replace("|", " ").split())[:80]
     if len(query) < 2:
-        raise ValueError("Bitte mindestens 2 Buchstaben zum Suchen eingeben.")
+        raise ValueError("Mindestens 2 Buchstaben zum Suchen eingeben.")
     extra = " ".join(str(extra or "").replace("|", " ").split())[:60]
     queries = [query] + ([f"{query} {extra}"] if extra and extra.lower() not in query.lower() else [])
     session = async_get_clientsession(hass)
@@ -533,7 +528,7 @@ async def async_search_photos(hass: HomeAssistant, manager: Any, query: str, ext
 
 
 async def async_take_search_photo(hass: HomeAssistant, manager: Any, name: str, url: str) -> dict[str, Any]:
-    """🔎 Ausgesuchtes Foto zum Produkt speichern – kommt immer DAZU, eigene Fotos bleiben.
+    """Ausgesuchtes Foto zum Produkt speichern – kommt immer DAZU, eigene Fotos bleiben.
 
     name = wie bei einkaufsliste/photo/set (Name bzw. „Name|Notiz“ in Originalschreibweise)."""
     _check_privacy(manager)
@@ -541,7 +536,7 @@ async def async_take_search_photo(hass: HomeAssistant, manager: Any, name: str, 
     if not name:
         raise ValueError("Zu welchem Produkt gehört das Foto?")
     if not _image_ok(url):
-        raise ValueError("Dieses Foto kommt nicht von der Produkt-Datenbank.")
+        raise ValueError("Foto stammt nicht aus Produkt-Datenbank.")
     raw = await _fetch_image(async_get_clientsession(hass), url, MAX_IMAGE)
     if raw is None:
         raise ValueError("Das Foto ließ sich nicht (vollständig) laden – bitte nochmal probieren.")
@@ -550,7 +545,7 @@ async def async_take_search_photo(hass: HomeAssistant, manager: Any, name: str, 
     return {"name": name, "count": result.get("count", 1)}
 
 
-# ℹ️ Produkt-Infos (nur auf Nachfrage: beim Draufdrücken aufs Produkt)
+# Produkt-Infos (nur auf Nachfrage: beim Draufdrücken aufs Produkt)
 INFO_FIELDS = "product_name,product_name_de,brands,quantity,nutriscore_grade,nova_group,allergens_tags,traces_tags,labels_tags,ingredients_text_de,ingredients_text"
 ALLERGENS_DE = {
     "gluten": "Gluten", "milk": "Milch", "eggs": "Eier", "nuts": "Schalenfrüchte (Nüsse)",
