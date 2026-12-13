@@ -2,35 +2,35 @@ add_item:
   fields:
     name:
       required: true
-      example: "Milch"
+      example: 
       selector:
         text:
     store:
-      example: "Aldi"
+      example: 
       selector:
         text:
     category:
-      example: "Kühlregal & Milch"
+      example: 
       selector:
         text:
     quantity:
-      example: "2 Liter"
+      example: 
       selector:
         text:
     note:
-      example: "Bio"
+      example: 
       selector:
         text:
     for_whom:
-      example: "Oma"
+      example: 
       selector:
         text:
     added_by:
-      example: "Oma"
+      example: 
       selector:
         text:
     not_in:
-      example: "dm"
+      example: 
       selector:
         text:
           multiple: true
@@ -51,7 +51,7 @@ get_items:
             - "history"
           translation_key: get_status
     store:
-      example: "Aldi"
+      example: 
       selector:
         text:
 
@@ -59,35 +59,35 @@ update_item:
   fields:
     name:
       required: true
-      example: "Milch"
+      example: 
       selector:
         text:
     store:
-      example: "Aldi"
+      example: 
       selector:
         text:
     new_name:
-      example: "Hafermilch"
+      example: 
       selector:
         text:
     new_store:
-      example: "Lidl"
+      example: 
       selector:
         text:
     category:
-      example: "Kühlregal & Milch"
+      example: 
       selector:
         text:
     quantity:
-      example: "2 Liter"
+      example: 
       selector:
         text:
     note:
-      example: "Bio"
+      example: 
       selector:
         text:
     for_whom:
-      example: "Oma"
+      example: 
       selector:
         text:
 
@@ -95,11 +95,11 @@ add_store:
   fields:
     name:
       required: true
-      example: "Edeka"
+      example: 
       selector:
         text:
     icon:
-      example: "mdi:cart"
+      example: 
       selector:
         icon:
     color:
@@ -111,11 +111,11 @@ add_category:
   fields:
     name:
       required: true
-      example: "Tierbedarf"
+      example: 
       selector:
         text:
     icon:
-      example: "mdi:dog"
+      example: 
       selector:
         icon:
     color:
@@ -127,11 +127,11 @@ check_item:
   fields:
     name:
       required: true
-      example: "Milch"
+      example: 
       selector:
         text:
     store:
-      example: "Aldi"
+      example: 
       selector:
         text:
 
@@ -139,11 +139,11 @@ remove_item:
   fields:
     name:
       required: true
-      example: "Milch"
+      example: 
       selector:
         text:
     store:
-      example: "Aldi"
+      example: 
       selector:
         text:
     all:
@@ -155,11 +155,11 @@ add_recipe:
   fields:
     name:
       required: true
-      example: "Freitags Fisch"
+      example: 
       selector:
         text:
     added_by:
-      example: "Oma"
+      example: 
       selector:
         text:
 
@@ -194,6 +194,6 @@ angebote_melden:
       selector:
         boolean:
     country:
-      example: "CH"
+      example: 
       selector:
         text:
