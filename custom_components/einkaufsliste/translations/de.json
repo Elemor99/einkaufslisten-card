@@ -24,7 +24,6 @@
           "sidebar": "In der Seitenleiste anzeigen"
         },
         "data_description": {
-          "reset_pin": "",
           "sidebar": "Legt in der Seitenleiste einen Eintrag „Einkaufsliste“ an."
         }
       }
@@ -57,7 +56,6 @@
         },
         "create_missing": {
           "name": "Fehlendes anlegen",
-          "description": "Geschäft/Kategorie hinzufügen."
         },
         "not_in": {
           "name": "Nicht in",
@@ -79,7 +77,6 @@
     },
     "update_item": {
       "name": "Artikel ändern",
-      "description":,
       "fields": {
         "name": {
           "name": "Name",
@@ -132,7 +129,7 @@
         },
         "color": {
           "name": "Farbe",
-          "description": hex-code
+          "description": "#"
         }
       }
     },
