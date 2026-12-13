@@ -13,7 +13,7 @@ _FILE = Path(__file__).parent / "data" / "kategorien.json"
 
 
 def load_dictionary(path: Path = _FILE) -> list[dict[str, Any]]:
-    """📖 Wörterbuch aus data/kategorien.json – jeder kann es ergänzen, ohne Python anzufassen.
+    """Wörterbuch aus data/kategorien.json – jeder kann es ergänzen, ohne Python anzufassen.
 
     Pro Kategorie: "match" = Stichworte im Namen DEINER Kategorie, "words" = Produkte je Sprache.
     "de" darf in zusammengesetzten Wörtern stecken („Vollmilch“), alle anderen Sprachen nur als ganzes Wort.
@@ -21,7 +21,7 @@ def load_dictionary(path: Path = _FILE) -> list[dict[str, Any]]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as err:
-        _LOGGER.error("📖 Kategorie-Wörterbuch %s nicht lesbar: %s", path, err)
+        _LOGGER.error("Kategorie-Wörterbuch %s nicht lesbar: %s", path, err)
         return []
     out = []
     for cat in raw.get("categories", []):
