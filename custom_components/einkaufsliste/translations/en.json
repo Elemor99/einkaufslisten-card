@@ -15,7 +15,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Options",
+        "title": "Shopping list – options",
         "data": {
           "reset_pin": "Reset the settings PIN",
           "sidebar": "Show in sidebar"
@@ -28,31 +28,31 @@
       "name": "Add item",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Store",
+          "name": "Store"
         },
         "category": {
-          "name": "Category",
+          "name": "Category"
         },
         "quantity": {
-          "name": "Quantity",
+          "name": "Quantity"
         },
         "note": {
-          "name": "Note",
+          "name": "Note"
         },
         "for_whom": {
-          "name": "For",
+          "name": "For whom"
         },
         "added_by": {
-          "name": "Added by",
+          "name": "Added by"
         },
         "create_missing": {
-          "name": "Create missing",
+          "name": "Create missing"
         },
         "not_in": {
-          "name": "Not at",
+          "name": "Not at"
         }
       }
     },
@@ -60,10 +60,10 @@
       "name": "Get items",
       "fields": {
         "status": {
-          "name": "Items",
+          "name": "Which items"
         },
         "store": {
-          "name": "Store",
+          "name": "Store"
         }
       }
     },
@@ -71,28 +71,28 @@
       "name": "Update item",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Store",
+          "name": "Store"
         },
         "new_name": {
-          "name": "New name",
+          "name": "New name"
         },
         "new_store": {
-          "name": "New store",
+          "name": "New store"
         },
         "category": {
-          "name": "Category",
+          "name": "Category"
         },
         "quantity": {
-          "name": "Quantity",
+          "name": "Quantity"
         },
         "note": {
-          "name": "Note",
+          "name": "Note"
         },
         "for_whom": {
-          "name": "For",
+          "name": "For whom"
         }
       }
     },
@@ -100,30 +100,27 @@
       "name": "Add store",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "icon": {
-          "name": "Icon",
+          "name": "Icon"
         },
         "color": {
-          "name": "Color",
-          "description": #
+          "name": "Color"
         }
       }
     },
     "add_category": {
       "name": "Add category",
-      "description":,
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "icon": {
-          "name": "Icon",
+          "name": "Icon"
         },
         "color": {
-          "name": "Color",
-          "description": #
+          "name": "Color"
         }
       }
     },
@@ -131,10 +128,10 @@
       "name": "Check item",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Store",
+          "name": "Store"
         }
       }
     },
@@ -142,13 +139,13 @@
       "name": "Remove item",
       "fields": {
         "name": {
-          "name": "Name",
+          "name": "Name"
         },
         "store": {
-          "name": "Store",
+          "name": "Store"
         },
         "all": {
-          "name": "All matches",
+          "name": "All matches"
         }
       }
     },
@@ -156,10 +153,10 @@
       "name": "Add recipe",
       "fields": {
         "name": {
-          "name": "Recipe",
+          "name": "Recipe"
         },
         "added_by": {
-          "name": "Added by",
+          "name": "Added by"
         }
       }
     },
@@ -167,27 +164,27 @@
       "name": "Cleanup",
       "fields": {
         "force": {
-          "name": "Check everything",
+          "name": "Check everything"
         },
         "min_age_days": {
-          "name": "Minimum age (days)",
+          "name": "Minimum age (days)"
         }
       }
     },
     "angebote_melden": {
-      "name": "Add offers",
+      "name": "Report offers",
       "fields": {
         "offers": {
-          "name": "Offers",
+          "name": "Offers"
         },
         "source": {
-          "name": "Source",
+          "name": "Source"
         },
         "replace": {
-          "name": "Replace",
+          "name": "Replace"
         },
         "country": {
-          "name": "Country",
+          "name": "Country"
         }
       }
     }
@@ -236,16 +233,16 @@
   },
   "issues": {
     "grocy_key": {
-      "title": "Shopping list: Grocy rejects the API key",
+      "title": "Shopping list: Grocy rejects the API key"
     },
     "grocy_unreachable": {
-      "title": "Shopping list: Grocy is not reachable",
+      "title": "Shopping list: Grocy is not reachable"
     },
     "offers_down": {
-      "title": "Shopping list: offers (Marktguru) not available",
+      "title": "Shopping list: offers (Marktguru) not available"
     },
     "recalls_down": {
-      "title": "Shopping list: recall warning not reachable",
+      "title": "Shopping list: recall warning not reachable"
     }
   }
 }
