@@ -21,7 +21,7 @@ from .const import (
 
 
 def _schema(values: dict[str, Any]) -> vol.Schema:
-    # 🧹 Aufräumen (Tag, Uhrzeit, an/aus) stellt man jetzt in der Karte ein: ⚙️ → Aufräumen
+    # Aufräumen (Tag, Uhrzeit, an/aus) stellt man jetzt in der Karte ein: Einstellungen → Aufräumen
     return vol.Schema(
         {
             vol.Optional(CONF_SIDEBAR, default=bool(values.get(CONF_SIDEBAR, False))): BooleanSelector(),
@@ -58,7 +58,7 @@ class EinkaufslisteOptionsFlow(OptionsFlow):
         manager = self.hass.data.get(DOMAIN, {}).get("manager")
         if user_input is not None:
             if user_input.get("reset_pin") and manager is not None:
-                manager.clear_pin()  # 🔒 PIN vergessen? Hier setzt ein Admin sie zurück
+                manager.clear_pin()  # PIN vergessen? Hier setzt ein Admin sie zurück
             return self.async_create_entry(data=_normalize(user_input, dict(self.config_entry.options)))
         values = {**DEFAULT_OPTIONS, **self.config_entry.options}
         values = {k: values[k] for k in DEFAULT_OPTIONS}
