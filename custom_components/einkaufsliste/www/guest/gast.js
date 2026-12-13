@@ -1,4 +1,4 @@
-// 🎫 Gast-Seite: PIN eingeben, offene Artikel sehen, abhaken. Spricht nur mit /api/einkaufsliste/gast.
+// Gast-Seite: PIN eingeben, offene Artikel sehen, abhaken. Spricht nur mit /api/einkaufsliste/gast.
 // Der Schlüssel steht hinter „#“ im Link – der Browser schickt diesen Teil nie von selbst mit (kein Server-Protokoll).
 (() => {
   "use strict";
@@ -8,8 +8,8 @@
   let lang = /^de/i.test(navigator.language || "de") ? "de" : "en";
   let sid = null, timer = null, busy = false;
   const TXT = {
-    de: { sub: "Gast-Zugang", ask: "Bitte die PIN eingeben, die du bekommen hast.", wrong: "Die PIN stimmt nicht.", gone: "Dieser Link ist abgelaufen oder wurde gesperrt.", pause: "Zu viele falsche Versuche. Bitte in {} Minuten noch einmal.", net: "Keine Verbindung – ich versuche es gleich noch einmal.", empty: "Alles erledigt – nichts mehr offen. 🎉", until: "Gilt bis {}", any: "Egal wo", title: "Einkaufsliste", hint: "Antippen = abgehakt · nochmal antippen = zurück", nolink: "Der Link ist unvollständig – bitte ganz kopieren." },
-    en: { sub: "Guest access", ask: "Please enter the PIN you were given.", wrong: "The PIN is wrong.", gone: "This link has expired or was locked.", pause: "Too many wrong attempts. Please try again in {} minutes.", net: "No connection – trying again shortly.", empty: "All done – nothing left. 🎉", until: "Valid until {}", any: "Anywhere", title: "Shopping list", hint: "Tap = checked off · tap again = undo", nolink: "The link is incomplete – please copy all of it." },
+    de: { sub: "Gast-Zugang", ask: "Bitte PIN eingeben.", wrong: "Falsche PIN.", gone: "Link ist abgelaufen oder wurde gesperrt.", pause: "Zu viele falsche Versuche. Bitte in {} Minuten noch einmal.", net: "Keine Verbindung.", empty: "Alles erledigt.", until: "Gilt bis {}", any: "Egal wo", title: "Einkaufsliste", hint: "Antippen = abgehakt · nochmal antippen = zurück", nolink: "Link unvollständig." },
+    en: { sub: "Guest access", ask: "Please enter the PIN you were given.", wrong: "Incorrect PIN.", gone: "This link has expired or was locked.", pause: "Too many wrong attempts. Please try again in {} minutes.", net: "No connection – trying again shortly.", empty: "All done", until: "Valid until {}", any: "Anywhere", title: "Shopping list", hint: "Tap = checked off · tap again = undo", nolink: "Link incomplete." },
   };
   const t = (k, v) => TXT[lang][k].replace("{}", v ?? "");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
