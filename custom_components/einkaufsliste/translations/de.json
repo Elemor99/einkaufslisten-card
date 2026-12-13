@@ -3,7 +3,6 @@
     "step": {
       "user": {
         "title": "Einkaufsliste einrichten",
-        "description": ,
         "data": {
           "sidebar": "In Seitenleiste anzeigen"
         },
@@ -20,7 +19,6 @@
     "step": {
       "init": {
         "title": "Optionen",
-        "description": ".",
         "data": {
           "reset_pin": "PIN für Einstellungen zurücksetzen",
           "sidebar": "In der Seitenleiste anzeigen"
@@ -35,35 +33,27 @@
   "services": {
     "add_item": {
       "name": "Artikel hinzufügen",
-      "description":,
       "fields": {
         "name": {
           "name": "Name",
-          "description": 
         },
         "store": {
           "name": "Geschäft",
-          "description": 
         },
         "category": {
           "name": "Kategorie",
-          "description":
         },
         "quantity": {
           "name": "Menge",
-          "description": 
         },
         "note": {
           "name": "Notiz",
-          "description": 
         },
         "for_whom": {
           "name": "Für",
-          "description": 
         },
         "added_by": {
           "name": "Hinzugefügt von",
-          "description":
         },
         "create_missing": {
           "name": "Fehlendes anlegen",
@@ -81,11 +71,9 @@
       "fields": {
         "status": {
           "name": "Artikel",
-          "description": 
         },
         "store": {
           "name": "Geschäft",
-          "description":
         }
       }
     },
@@ -95,67 +83,52 @@
       "fields": {
         "name": {
           "name": "Name",
-          "description":
         },
         "store": {
           "name": "Geschäft",
-          "description":
         },
         "new_name": {
           "name": "Neuer Name",
-          "description":
         },
         "new_store": {
           "name": "Neues Geschäft",
-          "description":
         },
         "category": {
           "name": "Kategorie",
-          "description":
         },
         "quantity": {
           "name": "Menge",
-          "description":
         },
         "note": {
           "name": "Notiz",
-          "description":
         },
         "for_whom": {
           "name": "Für",
-          "description":
         }
       }
     },
     "add_store": {
       "name": "Geschäft anlegen",
-      "description":,
       "fields": {
         "name": {
           "name": "Name",
-          "description":
         },
         "icon": {
           "name": "Symbol",
-          "description":
         },
         "color": {
           "name": "Farbe",
-          "description":
         }
       }
     },
     "add_category": {
       "name": "Kategorie anlegen",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
-          "description":
         },
         "icon": {
           "name": "Symbol",
-          "description":
         },
         "color": {
           "name": "Farbe",
@@ -165,83 +138,65 @@
     },
     "check_item": {
       "name": "Artikel abhaken",
-      "description": ,
       "fields": {
         "name": {
           "name": "Name",
-          "description":
         },
         "store": {
           "name": "Geschäft",
-          "description":
         }
       }
     },
     "remove_item": {
       "name": "Artikel löschen",
-      "description":,
       "fields": {
         "name": {
           "name": "Name",
-          "description":
         },
         "store": {
           "name": "Geschäft",
-          "description":
         },
         "all": {
           "name": "Alle Treffer",
-          "description":
         }
       }
     },
     "add_recipe": {
       "name": "Zutaten auf Einkaufsliste",
-      "description":,
       "fields": {
         "name": {
           "name": "Rezept",
-          "description":
         },
         "added_by": {
           "name": "Hinzugefügt von",
-          "description":
         }
       }
     },
     "cleanup": {
       "name": "Alte Artikel abhaken",
-      "description":,
       "fields": {
         "force": {
           "name": "Alles abhaken",
-          "description":
         },
         "min_age_days": {
           "name": "Mindestalter (Tage)",
-          "description":
         }
       }
     },
     "angebote_melden": {
       "name": "Angebote eintragen",
-      "description": ,
       "fields": {
         "offers": {
           "name": "Angebote",
-          "description":
         },
         "source": {
           "name": "Quelle",
-          "description":
         },
         "replace": {
           "name": "Ersetzen",
-          "description":
         },
         "country": {
           "name": "Land",
-          "description": 
         }
       }
     }
