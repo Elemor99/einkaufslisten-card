@@ -43,8 +43,8 @@ SCHEMA_ADD = vol.Schema(
         vol.Optional("note"): cv.string,
         vol.Optional("for_whom"): cv.string,
         vol.Optional("added_by"): cv.string,
-        vol.Optional("not_in"): vol.All(cv.ensure_list, [cv.string]),  # 🚫 „Nicht bei …“ (Geschäftsnamen, nur bei „Egal wo“)
-        # 🆕 Fehlendes Geschäft / fehlende Kategorie gleich mit anlegen (nur auf Wunsch – sonst bleibt der Tippfehler-Schutz)
+        vol.Optional("not_in"): vol.All(cv.ensure_list, [cv.string]),  # „Nicht bei …“ (Geschäftsnamen, nur bei „Egal wo“)
+        #Fehlendes Geschäft / fehlende Kategorie gleich mit anlegen (nur auf Wunsch, sonst bleibt der Tippfehler-Schutz)
         vol.Optional("create_missing", default=False): cv.boolean,
     }
 )
@@ -80,7 +80,7 @@ SCHEMA_REMOVE = vol.Schema(
     {
         vol.Required("name"): cv.string,
         vol.Optional("store"): cv.string,
-        vol.Optional("all", default=False): cv.boolean,  # 🧹 alle Treffer löschen statt nur den ersten
+        vol.Optional("all", default=False): cv.boolean,  #alle Treffer löschen statt nur den ersten
     }
 )
 SCHEMA_RECIPE = vol.Schema(
@@ -114,7 +114,7 @@ SCHEMA_OFFER = vol.Schema(
         vol.Optional("description"): vol.Any(None, _txt),
         vol.Optional("currency"): vol.Any(None, _txt),
         vol.Optional("url"): vol.Any(None, _txt),
-        vol.Optional("country"): vol.Any(None, _txt),  # 🌍 Land des Angebots (z. B. CH)
+        vol.Optional("country"): vol.Any(None, _txt),  # Land des Angebots (z. B. CH)
     },
     extra=vol.REMOVE_EXTRA,
 )
@@ -123,7 +123,7 @@ SCHEMA_REPORT_OFFERS = vol.Schema(
         vol.Required("offers"): vol.All(cv.ensure_list, [SCHEMA_OFFER]),
         vol.Optional("source", default="extern"): cv.string,
         vol.Optional("replace", default=True): cv.boolean,
-        vol.Optional("country"): vol.Any(None, _txt),  # 🌍 Land für alle Angebote dieses Aufrufs
+        vol.Optional("country"): vol.Any(None, _txt),  # Land für alle Angebote dieses Aufrufs
     }
 )
 SCHEMA_CLEANUP = vol.Schema(
@@ -139,7 +139,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.data.setdefault(DOMAIN, {})
 
     # Die Dashboard-Karte wird direkt von der Integration ausgeliefert und
-    # automatisch als Ressource eingetragen – nichts von Hand nötig.
+    # automatisch als Ressource eingetragen, nichts von Hand nötig.
     await async_setup_frontend(hass)
 
     ws.async_register(hass)
@@ -153,17 +153,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async_register_views(hass)  # 💾 Sicherung herunterladen / einspielen
     hass.data[DOMAIN]["manager"] = manager
     manager.async_start_scheduler()
-    manager.sync = TodoSync(hass, manager)  # 🔁 To-do-Liste (z. B. von Alexa) automatisch herüberholen
+    manager.sync = TodoSync(hass, manager)  # To-do-Liste (z. B. von Alexa) automatisch herüberholen
     manager.sync.start()
-    manager.mail = MailImport(hass, manager)  # 📧 Produkte per E-Mail (über die IMAP-Integration)
+    manager.mail = MailImport(hass, manager)  # Produkte per E-Mail (über die IMAP-Integration)
     manager.mail.start()
-    manager.offers = Offers(hass, manager)  # 🏷️ Angebote aus Prospekten (inoffiziell, standardmäßig aus)
+    manager.offers = Offers(hass, manager)  # Angebote aus Prospekten (inoffiziell, standardmäßig aus)
     manager.offers.start()
-    manager.recalls = Recalls(hass, manager)  # ⚠️ Rückruf-Warnung von lebensmittelwarnung.de (standardmäßig aus)
+    manager.recalls = Recalls(hass, manager)  # Rückruf-Warnung von lebensmittelwarnung.de (standardmäßig aus)
     manager.recalls.start()
-    manager.grocy_sync = GrocySync(hass, manager)  # 🛒 Dauerabgleich mit Grocy (standardmäßig aus)
+    manager.grocy_sync = GrocySync(hass, manager)  # Dauerabgleich mit Grocy (standardmäßig aus)
     manager.grocy_sync.start()
-    handler = error_log.attach(manager)  # 🐞 Fehler-Protokoll
+    handler = error_log.attach(manager)  # Fehler-Protokoll
     entry.async_on_unload(lambda: error_log.detach(handler))
     entry.async_on_unload(manager.async_stop)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
@@ -183,7 +183,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Integration ganz entfernt: 🩺 Reparatur-Hinweise mit wegräumen."""
+    """Integration ganz entfernt: Reparatur-Hinweise mit wegräumen."""
     from .repairs import clear_issues  # noqa: PLC0415
 
     clear_issues(hass)
@@ -217,7 +217,7 @@ def _register_services(hass: HomeAssistant) -> None:
         try:
             name = call.data["name"]
             hist = m.history_for(name) or {}
-            if call.data["create_missing"]:  # 🆕 fehlende Geschäfte/Kategorien anlegen
+            if call.data["create_missing"]:  # fehlende Geschäfte/Kategorien anlegen
                 if "store" in call.data:
                     m.ensure_group("stores", call.data["store"])
                 if "category" in call.data:
@@ -237,7 +237,7 @@ def _register_services(hass: HomeAssistant) -> None:
             if m.category_by_id(cat_id) is None:
                 cat_id = m.guess_category(name) if "category" not in call.data else None
             who = call.data.get("added_by") or await _caller_name(hass, call)
-            # 🚫 „Nicht bei …“: Geschäftsnamen -> IDs (Tippfehler = Fehlermeldung, wie beim Geschäft)
+            # „Nicht bei …“: Geschäftsnamen -> IDs (Tippfehler = Fehlermeldung, wie beim Geschäft)
             not_in = [m.find_store(nm) for nm in call.data["not_in"]] if "not_in" in call.data else None
             item = m.add_item(
                 name,
@@ -292,7 +292,7 @@ def _register_services(hass: HomeAssistant) -> None:
             raise HomeAssistantError(str(err)) from err
 
     async def add_category(call: ServiceCall) -> ServiceResponse:
-        """🗂️ Kategorie anlegen (gibt es den Namen schon, passiert nichts)."""
+        """Kategorie anlegen (gibt es den Namen schon, passiert nichts)."""
         try:
             return _get_manager(hass).ensure_group(
                 "categories", call.data["name"], call.data.get("color"), call.data.get("icon")
@@ -313,7 +313,7 @@ def _register_services(hass: HomeAssistant) -> None:
         m = _get_manager(hass)
         try:
             store_id = m.find_store(call.data.get("store"))
-            if call.data.get("all"):  # 🧹 alle Treffer (z. B. Cola bei Aldi UND Cola „Egal wo“)
+            if call.data.get("all"):  # alle Treffer (z. B. Cola bei Aldi UND Cola „Egal wo“)
                 for item in m.find_items(call.data["name"], store_id):
                     m.remove_item(item["id"])
             else:
