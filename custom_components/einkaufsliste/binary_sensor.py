@@ -28,7 +28,7 @@ async def async_setup_entry(
     manager: EinkaufslisteManager = hass.data[DOMAIN]["manager"]
     async_add_entities([EtwasZuKaufenSensor(manager, entry)])
 
-    # 🕒 Ein „offen?“-Sensor pro Geschäft – neue Geschäfte bekommen ihn automatisch, gelöschte verschwinden
+    # Ein „offen?“-Sensor pro Geschäft – neue Geschäfte bekommen ihn automatisch, gelöschte verschwinden
     known: dict[str, GeschaeftOffenSensor] = {}
 
     @callback
