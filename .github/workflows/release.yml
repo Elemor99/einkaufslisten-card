@@ -1,7 +1,7 @@
 name: Release automatisch anlegen
 
 # Sobald die Version in manifest.json erhöht wird, legt GitHub selbst ein
-# Release an (z. B. v1.1.5). HACS zeigt dann diese Versionsnummer an.
+# Release an. HACS zeigt dann diese Versionsnummer an.
 # Erst NACHDEM „Prüfen“ (HACS, hassfest, Tests) grün durchgelaufen ist –
 # so will es HACS für die Aufnahme in die offizielle Liste.
 on:
@@ -64,7 +64,7 @@ jobs:
           if [ "$BRANCH" = "beta" ] && [ -z "$PRE" ]; then echo "Auf beta nur -beta-Versionen – nichts zu tun."; exit 0; fi
           if [ "$BRANCH" != "beta" ] && [ -n "$PRE" ]; then echo "-beta gehört auf den Zweig beta – nichts zu tun."; exit 0; fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # Release gibt es schon: fehlt die ZIP (z. B. Lauf abgebrochen), wird sie nachgereicht
+            # Release gibt es schon: fehlt die ZIP, wird sie nachgereicht
             if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx 'einkaufsliste.zip'; then
               echo "Release $TAG gibt es schon (mit ZIP) – nichts zu tun."
             else

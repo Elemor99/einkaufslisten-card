@@ -1739,7 +1739,7 @@ async def test_last_quantity_remembered(hass, setup):
 
 
 async def test_delete_product_and_barcode(hass, setup, hass_ws_client):
-    """Produkt ganz löschen (Liste + Fotos + Barcodes, Rezepte bleiben mit Hinweis); ▥ Barcode einzeln löschen."""
+    """Produkt ganz löschen (Liste + Fotos + Barcodes, Rezepte bleiben mit Hinweis); Barcode einzeln löschen."""
     import base64
 
     client = await hass_ws_client(hass)
@@ -2755,7 +2755,7 @@ async def test_import_text_by_store(hass: HomeAssistant, setup) -> None:
 
 
 async def test_add_product_with_barcode(hass: HomeAssistant, setup) -> None:
-    """▥ Neues Produkt im Katalog direkt mit Barcode anlegen."""
+    """Neues Produkt im Katalog direkt mit Barcode anlegen."""
     m = mgr(hass)
     p = m.add_product("Nudeln", barcode="4001 234-567890")
     assert p["barcodes"] == ["4001234567890"]
@@ -3769,14 +3769,14 @@ async def test_catalog_csv_import(hass, setup, hass_ws_client, hass_read_only_ac
 
 
 async def test_barcode_twins(hass, setup):
-    """▥ Derselbe Barcode mit anderen Nullen: wird beim Zuordnen abgelehnt und in „Alles ok?“ gemeldet."""
+    """Derselbe Barcode mit anderen Nullen: wird beim Zuordnen abgelehnt und in „Alles ok?“ gemeldet."""
     m = mgr(hass)
     a = m.add_product("Cola")
     b = m.add_product("Fanta")
     m.add_product_barcode(a["key"], "0012345678905")
     with pytest.raises(ValueError, match="anderen Nullen"):
         m.add_product_barcode(b["key"], "12345678905")
-    # über alte Daten (z. B. Sicherung) trotzdem vorhanden -> Fund
+    # über alte Daten trotzdem vorhanden -> Fund
     m.learn_barcode("12345678905", "Fanta", None, None)
     res = await m.async_check()
     ids = [f["id"] for f in res["items"]]
@@ -4923,7 +4923,7 @@ async def test_remove_item_alle_treffer(hass, setup) -> None:
 
 
 async def test_geschaeft_nicht_unter_alle(hass, setup, hass_ws_client) -> None:
-    """Pro Geschäft: nicht unter „Alle“ zeigen (z. B. Baumarkt, Issue #23)."""
+    """Pro Geschäft: nicht unter „Alle“ zeigen (Issue #23)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -5119,7 +5119,7 @@ async def test_war_nicht_da(hass, setup, hass_ws_client) -> None:
 
 
 async def test_angebote_melden(hass, setup) -> None:
-    """Dienst „angebote_melden“: eigene Automation meldet Angebote (z. B. Denner, CHF) – die Karte zeigt sie am Artikel."""
+    """Dienst „angebote_melden“: eigene Automation meldet Angebote – die Karte zeigt sie am Artikel."""
     m = mgr(hass)
     apfel = m.add_item("Äpfel")
     m.add_item("Milch")
@@ -5503,7 +5503,7 @@ async def test_recipe_basic_mark_goes_to_central_list(hass, setup):
 
 
 def test_mealie_export_with_underscores():
-    """Echter Mealie-Export (Felder mit Unterstrich, z. B. „recipe_ingredient“) – Rudis Lasagne aus Issue #24."""
+    """Echter Mealie-Export – Rudis Lasagne aus Issue #24."""
     import json
     from custom_components.einkaufsliste.recipe_import import parse_recipe_file
 
@@ -5711,7 +5711,7 @@ async def test_timer_notify(hass, setup) -> None:
     m._timer_due(t["id"])
     await hass.async_block_till_done()
     assert len(calls_a) == 2 and len(calls_b) == 1
-    # Starter ohne Handy (z. B. Fire TV): keine Meldung (2.76.30-beta.6, Marcos Wunsch)
+    # Starter ohne Handy: keine Meldung (2.76.30-beta.6, Marcos Wunsch)
     t = m.start_timer(60, "Reis", by_id="u9")
     m._timer_due(t["id"])
     await hass.async_block_till_done()

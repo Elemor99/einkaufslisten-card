@@ -1,14 +1,14 @@
 /*
- * Einkaufsliste Card – die Familien-Einkaufsliste für Home Assistant
+ * Einkaufsliste Card
  * Wird automatisch von der Integration "einkaufsliste" geladen.
  */
 const EL_VERSION = "2.76.31";
-// Was ist neu (deutsch, englisch) – NUR echte neue Funktionen; bei reinen Fehlerbehebungen bleibt es unverändert (EL_NEWS_VERSION nicht anfassen)
-const EL_NEWS_VERSION = "2.76.31"; // Version der letzten ECHTEN Neuerung – kleine Fehlerbehebungen kommen nicht hierher (stehen in den GitHub-Release-Hinweisen)
+// Was ist neu (deutsch, englisch) NUR echte neue Funktionen; bei reinen Fehlerbehebungen bleibt es unverändert (EL_NEWS_VERSION nicht anfassen)
+const EL_NEWS_VERSION = "2.76.31"; // Version der letzten ECHTEN Neuerung kleine Fehlerbehebungen kommen nicht hierher (stehen in den GitHub-Release-Hinweisen)
 // Die Anleitung (neu): nur, was jeder beim Benutzen braucht. Einstellungen (Einstellungen) stehen in EL_HELP weiter unten.
 // Jeder Eintrag: icon, Farbe, [Titel de, en], Untertitel [de, en], Punkte [[de…], [en…]]
 const EL_GUIDE = [
-  { id: "add", icon: "✍️", c: "#43a047", t: ["Eintragen", "Adding things"], s: ["Name tippen, Haken, fertig", "Type a name, tick, done"], open: true,
+  { id: "add", icon: "", c: "#43a047", t: ["Eintragen", "Adding things"], s: ["Name tippen, Haken, fertig", "Type a name, tick, done"], open: true,
     de: [
       "Oben ins Feld tippen, dann den grünen Haken. <b>Eine Eingabe ist immer ein Produkt</b>.",
       "Beim Tippen kommen <b>Vorschläge</b>. Antippen übernimmt alles vom letzten Mal. Schon nach 1–2 Buchstaben schlägt die Liste auch gängige Produkte vor, die du noch nie gekauft hast. Dein Eigenes steht immer vorn.",
@@ -23,14 +23,14 @@ const EL_GUIDE = [
       "While typing you get <b>suggestions</b>. Tapping one takes over everything from last time. After just 1–2 letters the list also suggests common products you never bought. Your own come first.",
       "<b>Quantity:</b> write it right away or tap. Without one it is <b>1x</b>. The list remembers the unit.",
       "<b>Store and category</b> are below. Usually they are already right . “+ New store …” creates one.",
-      "The small buttons under the field: quantity · own note · for · photo · ★ all favourites onto the list · shopping note from a photo · clear everything. <b>Press and hold an icon</b> to see briefly what it does.",
+      "The small buttons under the field: quantity · own note · for · photo · ★ all favourites onto the list · shopping note from a photo · clear everything. <b>Press and hold an icon</b> to see what it does.",
       "<b>Typo?</b> The list asks “Did you mean …?” and learns what you confirm. “Tomato” and “tomatoes” both on the list? It asks “Merge?”.",
       "Already open at <b>another store</b>? The list asks: <b>Cancel</b>, <b>Additionally</b> or <b>Move</b>.",
     ] },
   { id: "check", icon: "", c: "#00897b", t: ["Abhaken & Erledigt", "Checking off & Done"], s: ["Kreis antippen oder wischen", "Tap the circle or swipe"],
     de: [
       "<b>Kreis antippen</b> = gekauft. Am Handy geht auch <b>Wischen</b>: Zeile <b>nach links</b> = abhaken ✓, eine erledigte Zeile <b>nach rechts</b> = wieder auf die Liste ↩.",
-      "Gekauftes rutscht nach unten zu <b>„Erledigt – schon mal gekauft“</b>. Dort wischen oder antippen = wieder auf der Liste, ohne neu zu tippen.",
+      "Gekauftes rutscht nach unten zu <b>„Erledigt schon mal gekauft“</b>. Dort wischen oder antippen = wieder auf der Liste, ohne neu zu tippen.",
       "Im <b>Laden-Modus</b> steht dort <b>„Gerade abgehakt“</b> mit großem <b>↩️</b>: aus Versehen abgehakt? Antippen, und es ist samt Notiz und Menge zurück.",
       "<b>↩️ Versehentlich?</b> Unten steht 3 Sekunden „Rückgängig“.",
       "Die Liste ist nach <b>Kategorien</b> sortiert. Jedes Geschäft kann seine eigene Reihenfolge und eigene Kategorien haben. Bei „Erledigt“ klappst du jede Kategorie einzeln ein. Tippst du ins Eingabefeld, filtert das auch „Erledigt“.",
@@ -39,7 +39,7 @@ const EL_GUIDE = [
     ],
     en: [
       "<b>Tap the circle</b> = bought. On a phone you can also <b>swipe</b>: a row <b>to the left</b> = check off ✓, a done row <b>to the right</b> = back on the list ↩.",
-      "Bought things slide down to <b>“Done – bought before”</b>. Swipe or tap there = back on the list, nothing to retype.",
+      "Bought things slide down to <b>“Done bought before”</b>. Swipe or tap there = back on the list, nothing to retype.",
       "In <b>store mode</b> it says <b>“Just ticked off”</b> there with a big <b>↩️</b>: ticked something by mistake? Tap it and it is back with its note and quantity.",
       "<b>↩️ By mistake?</b> “Undo” shows for 3 seconds at the bottom.",
       "The list is sorted by <b>category</b>. Every store can have its own order and its own categories. Under “Done” you collapse each category separately. Typing in the input field also filters “Done”.",
@@ -93,11 +93,11 @@ const EL_GUIDE = [
       "<b>Öffnungszeiten:</b> in Einstellungen → Geschäfte → Geschäft. Hat es zu, wird sein Reiter grau. Den Namen oben gedrückt halten zeigt die Zeiten. Mehrere Zeitfenster am Tag, „auf Tage…“ und „An Feiertagen zu“ gehen auch.",
       "<b>Aus dem Netz:</b> „Zeiten aus OpenStreetMap“ holt Zeiten, Adresse und Telefon auf Knopfdruck.",
       "<b>Filialen</b>: Einstellungen → Geschäfte → „Filialen ändern“. Pro Filiale <b>Bearbeiten</b>: Name, Adresse, Telefon, Tipps und eigene Zeiten. Erst Speichern schreibt alles weg.",
-      "<b>Drucken & Teilen</b>: als Zettel drucken, als <b>PDF</b> speichern oder teilen oder als <b>QR-Code</b> zum Scannen mit einem anderen Handy. Admins finden dort auch den <b>Gast-Link</b> – nur nach Eingabe der Einstellungen-PIN.",
+      "<b>Drucken & Teilen</b>: als Zettel drucken, als <b>PDF</b> speichern oder teilen oder als <b>QR-Code</b> zum Scannen mit einem anderen Handy. Admins finden dort auch den <b>Gast-Link</b> nur nach Eingabe der Einstellungen-PIN.",
       "<b>Prospekt-Link:</b> Unter Einstellungen → Geschäfte → Geschäft kannst die Adresse eines Prospekts eintragen. Den Namen oben gedrückt halten, dann Prospekt öffnen",
       "<b>Bildschirm immer an:</b> Im Laden-Modus erscheint ein Glühbirnen-Icon. Antippen = der Bildschirm bleibt an. In der HA-App klappt das nur mit der App-Einstellung „Bildschirm anlassen“.",
       "<b>Automatisch:</b> Ist „Laden-Modus automatisch“ in Einstellungen an, geht er von selbst an, sobald dein Handy in die Zone eines Geschäfts kommt, und wieder aus, wenn du gehst. Was du selbst ein- oder ausschaltest, lässt die Automatik in Ruhe.",
-      "Bist du laut Standort im Geschäft, <b>hakt ▥ das gescannte Produkt ab</b>.",
+      "Bist du laut Standort im Geschäft, <b>hakt das gescannte Produkt ab</b>.",
     ],
     en: [
       "The <b>store icon at the far right</b> switches on <b>store mode</b>: big rows, only checking off, only the essentials. Tap again = back to normal. It is remembered on this device.",
@@ -108,56 +108,56 @@ const EL_GUIDE = [
       "<b>From the internet:</b> “Times from OpenStreetMap” fetches hours, address and phone at the push of a button.",
       "<b>Branches</b>: Einstellungen → Stores → “Edit branches”. Per branch <b>Edit</b>: name, address, phone, tips and own hours. Only Save stores it.",
       "<b>Flyer link:</b> in Einstellungen → Stores → store you can save the address of a flyer. Hold the name at the top, then “Open flyer”. Only the address is stored, nothing is fetched by itself.",
-      "<b>Print & share</b> : print as a sheet, save or share as <b>PDF</b> or show a <b>QR code</b> to scan with another phone. Admins also find the <b>guest link</b> there – only after entering the settings PIN.",
+      "<b>Print & share</b> : print as a sheet, save or share as <b>PDF</b> or show a <b>QR code</b> to scan with another phone. Admins also find the <b>guest link</b> only after entering the settings PIN.",
       "<b>Screen always on:</b> in store mode a light-bulb icon appears. Tap = the screen stays on. In the HA app this needs the app setting “Keep screen on”.",
       "<b>Automatic:</b> If “Store mode automatic” is on in Einstellungen, it switches on by itself when your phone enters a store's zone, and off when you leave. Whatever you switch yourself, the automation leaves alone.",
-      "If your location says you are in a store, <b>▥ checks off the scanned product</b>.",
+      "If your location says you are in a store, <b>checks off the scanned product</b>.",
     ] },
   { id: "photo", icon: "", c: "#00acc1", t: ["Fotos", "Photos"], s: ["Produkt-Fotos, drehen, mehrere", "Product photos, rotate, several"],
     de: [
-      "<b>Produkt-Foto:</b> Beim Eintragen auf das <b></b> unter dem Feld tippen – oder später den Artikel <b>lange drücken → Foto</b>. Das Foto gehört zum Produkt und ist beim nächsten Mal wieder da. Am Artikel zeigt das kleine es groß, wischen = blättern. Bis zu <b>6 Fotos</b> pro Produkt.",
-      "<b>Woher?</b> Am Handy: <b>Kamera</b> · <b>Galerie</b> · <b>Einfügen</b> · <b>Foto suchen</b>. Am PC: Bild <b>reinziehen</b>, <b>Strg + V</b>, klicken oder <b>Foto suchen</b>. Vor dem Speichern kannst du <b>drehen und zuschneiden</b>.", "<b>Foto suchen</b> (nur bei Produkten): Home Assistant sucht bei Open Food Facts nach dem Namen und zeigt bis zu 4 Fotos – antippen = übernehmen. Praktisch für Produkte ohne Barcode. Findet es nichts, den Namen ändern und nochmal .",
+      "<b>Produkt-Foto:</b> Beim Eintragen auf das <b></b> unter dem Feld tippen oder später den Artikel <b>lange drücken → Foto</b>. Das Foto gehört zum Produkt und ist beim nächsten Mal wieder da. Am Artikel zeigt das kleine es groß, wischen = blättern. Bis zu <b>6 Fotos</b> pro Produkt.",
+      "<b>Woher?</b> Am Handy: <b>Kamera</b> · <b>Galerie</b> · <b>Einfügen</b> · <b>Foto suchen</b>. Am PC: Bild <b>reinziehen</b>, <b>Strg + V</b>, klicken oder <b>Foto suchen</b>. Vor dem Speichern kannst du <b>drehen und zuschneiden</b>.", "<b>Foto suchen</b> (nur bei Produkten): Home Assistant sucht bei Open Food Facts nach dem Namen und zeigt bis zu 4 Fotos antippen = übernehmen. Praktisch für Produkte ohne Barcode. Findet es nichts, den Namen ändern und nochmal .",
       "<b>Ohne Netz:</b> Fotos aus der Offline-App werden vorgemerkt und hochgeladen, sobald wieder Netz da ist (sehr große Fotos, über ca. 3 MB, gehen nur mit Netz).",
       "<b>Verwalten:</b> Reihenfolge, Hauptfoto und einzeln löschen geht in Einstellungen → Produkte.",
       "Ist <b>Datenschutz</b> an (Einstellungen → Datenschutz), gibt es keine Kamera und keine Fotos.",
     ],
     en: [
-      "<b>Product photo:</b> when adding, tap the <b></b> under the field – or later <b>press and hold the item → Photo</b>. The photo belongs to the product and is there again next time. On the item the small shows it large, swipe = browse. Up to <b>6 photos</b> per product.",
-      "<b>Where from?</b> On a phone: <b>Camera</b> · <b>Gallery</b> · <b>Paste</b> · <b>Search photo</b>. On a PC: <b>drag in</b> an image, <b>Ctrl + V</b>, click or <b>Search photo</b>. Before saving you can <b>rotate and crop</b>.", "<b>Search photo</b> (products only): Home Assistant searches Open Food Facts by name and shows up to 4 photos – tap = take it. Handy for products without a barcode. Nothing found? Change the name and again.",
+      "<b>Product photo:</b> when adding, tap the <b></b> under the field or later <b>press and hold the item → Photo</b>. The photo belongs to the product and is there again next time. On the item the small shows it large, swipe = browse. Up to <b>6 photos</b> per product.",
+      "<b>Where from?</b> On a phone: <b>Camera</b> · <b>Gallery</b> · <b>Paste</b> · <b>Search photo</b>. On a PC: <b>drag in</b> an image, <b>Ctrl + V</b>, click or <b>Search photo</b>. Before saving you can <b>rotate and crop</b>.", "<b>Search photo</b> (products only): Home Assistant searches Open Food Facts by name and shows up to 4 photos tap = take it. Handy for products without a barcode. Nothing found? Change the name and again.",
       "<b>Offline:</b> photos taken in the offline app are queued and uploaded when the network is back (very large photos, over about 3 MB, need a connection).",
       "<b>Managing:</b> order, main photo and deleting single ones is in Einstellungen → Products.",
       "If <b>Privacy</b> is on (Einstellungen → Privacy), there is no camera and no photos.",
     ] },
-  { id: "barcode", icon: "▥", c: "#546e7a", t: ["Barcodes", "Barcodes"], s: ["Scannen, mehrere scannen", "Scan, scan several"],
+  { id: "barcode", icon: "", c: "#546e7a", t: ["Barcodes", "Barcodes"], s: ["Scannen, mehrere scannen", "Scan, scan several"],
     de: [
-      "<b>Wo scannt man?</b> Auf das <b>▥</b> oben links tippen (nur in der HA-App und in der Offline-App). Packung in den Rahmen halten.",
+      "<b>Wo scannt man?</b> Auf das <b></b> oben links tippen (nur in der HA-App und in der Offline-App). Packung in den Rahmen halten.",
       "<b>Zu Hause:</b> Die Liste schaut in der Produkt-Datenbank nach und <b>füllt das Eingabefeld</b> aus: Name, Marke als Notiz, Kategorie und bei Eigenmarken das Geschäft. Mit dem grünen Haken kommt es auf die Liste. Das Foto aus der Datenbank wird automatisch geholt, wenn du noch keins hast.",
-      "<b>Noch unbekannt?</b> Das Feld bleibt leer: Namen tippen, – die Liste merkt sich den Barcode. Ein neues Produkt mit eigenem Namen legst du mit dem <b>▥ mit Plus</b> an.",
+      "<b>Noch unbekannt?</b> Das Feld bleibt leer: Namen tippen, die Liste merkt sich den Barcode. Ein neues Produkt mit eigenem Namen legst du mit dem <b>mit Plus</b> an.",
       "<b>Mehrere scannen:</b> Der Scanner bleibt offen, <b>jede Packung kommt sofort auf die Liste</b>. Mit „✓ Fertig“ beendest du; „↩️ Rückgängig“ gilt kurz für die zuletzt gescannte Packung.",
-      "<b> Im Laden:</b> Zeigt dein Standort ein Geschäft, hakt ▥ ab: Packung scannen, steht sie offen auf der Liste, ist sie abgehakt. Im <b>Laden-Modus</b> geht das auch ohne Standort: dann gilt der gewählte Geschäft-Reiter (und „Egal wo“), unter „Alle“ die ganze Liste. Steht eine Packung bei mehreren Geschäften, hakt die Liste sie nicht auf Verdacht ab.",
+      "<b> Im Laden:</b> Zeigt dein Standort ein Geschäft, hakt ab: Packung scannen, steht sie offen auf der Liste, ist sie abgehakt. Im <b>Laden-Modus</b> geht das auch ohne Standort: dann gilt der gewählte Geschäft-Reiter (und „Egal wo“), unter „Alle“ die ganze Liste. Steht eine Packung bei mehreren Geschäften, hakt die Liste sie nicht auf Verdacht ab.",
       "<b>Nachträglich zuordnen:</b> Artikel lange drücken → <b>Barcode</b>. Heißt das Produkt in der Datenbank anders, wählst du einzeln, ob Name und/oder Notiz übernommen werden.",
       "<b>Datenschutz:</b> Beim Scannen geht nur die Nummer an Open Food Facts. Ohne Netz kennt die Liste nur schon gespeicherte Barcodes. Ist Datenschutz an, gibt es keinen Scanner (Nummer nur von Hand).",
     ],
     en: [
-      "<b>Where to scan?</b> Tap the <b>▥</b> at the top left (only in the HA app and the offline app). Hold the pack in the frame.",
+      "<b>Where to scan?</b> Tap the <b></b> at the top left (only in the HA app and the offline app). Hold the pack in the frame.",
       "<b>At home:</b> the list looks it up in the product database and <b>fills the input field</b>: name, brand as note, category and, for store brands, the store. The green tick puts it on the list. The database photo is fetched automatically if you have none yet.",
-      "<b>Still unknown?</b> The field stays empty: type the name, – the list remembers the barcode. A new product with your own name you create with the <b>▥ with plus</b>.",
-      "<b>Scan several:</b> the scanner stays open, <b>every pack goes onto the list at once</b>. “✓ Done” ends it; “↩️ Undo” applies briefly to the last pack.",
-      "<b> In the store:</b> if your location shows a store, ▥ checks off: scan the pack, if it is open on the list it is checked off. In <b>store mode</b> this also works without a location: the chosen store tab (and “anywhere”) counts, under “All” the whole list. If a pack is on the list for several stores, it is not checked off on a guess.",
+      "<b>Still unknown?</b> The field stays empty: type the name, the list remembers the barcode. A new product with your own name you create with the <b>with plus</b>.",
+      "<b>Scan several:</b> the scanner stays open, <b>every pack goes onto the list at once</b>. “✓ Done” ends it; “↩️ Undo” applies to the last pack.",
+      "<b> In the store:</b> if your location shows a store, checks off: scan the pack, if it is open on the list it is checked off. In <b>store mode</b> this also works without a location: the chosen store tab (and “anywhere”) counts, under “All” the whole list. If a pack is on the list for several stores, it is not checked off on a guess.",
       "<b>Assign later:</b> press and hold an item → <b>Barcode</b>. If the product has another name in the database, you choose separately whether name and/or note are taken over.",
       "<b>Privacy:</b> when scanning only the number goes to Open Food Facts. Offline the list only knows barcodes it has stored. If Privacy is on there is no scanner (type the number by hand).",
     ] },
   { id: "bon", icon: "", c: "#3949ab", t: ["Einkaufszettel & Kassenbon", "Shopping note & receipt"], s: ["Zettel lesen, Protokoll", "read a note, log"],
     de: [
-      "<b>Einkaufszettel aus Foto:</b> fotografieren, Text prüfen, auf die Liste. Gedruckt klappt gut, Handschrift nur mit Glück – darum kannst du den Text vorher korrigieren. Eine Zeile wie <b>„Aldi:“</b> ordnet die Artikel darunter diesem Geschäft zu.",
-      "<b>Einkaufs-Protokoll</b> (nur wenn in Einstellungen → Extras eingeschaltet, gilt für alle): Der-Knopf oben öffnet es. <b>+ Eintragen</b>: Geschäft, Betrag, Datum – wer und wann setzt die Liste selbst. <b>Auswertung</b>: pro Geschäft und pro Monat, mit Filtern. Falsch eingetragen? Beim Einkauf auf <b>✕</b>.",
-      "<b>Kassenbon lesen:</b> im Protokoll „Kassenbon lesen“ (Foto) oder „ PDF einlesen“ (digitaler Bon). Geschäft, Datum und Summe werden vorgeschlagen – bitte kurz prüfen, dann „Speichern“. Das Foto bzw. PDF bleibt auf deinem Gerät.",
-      "<b> Automatisch fragen</b> (Option in Einstellungen): Ist alles abgehakt, geht „Einkauf eintragen“ von selbst auf – höchstens alle 10 Minuten.",
+      "<b>Einkaufszettel aus Foto:</b> fotografieren, Text prüfen, auf die Liste. Gedruckt klappt gut, Handschrift nur mit Glück darum kannst du den Text vorher korrigieren. Eine Zeile wie <b>„Aldi:“</b> ordnet die Artikel darunter diesem Geschäft zu.",
+      "<b>Einkaufs-Protokoll</b> (nur wenn in Einstellungen → Extras eingeschaltet, gilt für alle): Der-Knopf oben öffnet es. <b>+ Eintragen</b>: Geschäft, Betrag, Datum wer und wann setzt die Liste selbst. <b>Auswertung</b>: pro Geschäft und pro Monat, mit Filtern. Falsch eingetragen? Beim Einkauf auf <b>✕</b>.",
+      "<b>Kassenbon lesen:</b> im Protokoll „Kassenbon lesen“ (Foto) oder „ PDF einlesen“ (digitaler Bon). Geschäft, Datum und Summe werden vorgeschlagen bitte kurz prüfen, dann „Speichern“. Das Foto bzw. PDF bleibt auf deinem Gerät.",
+      "<b> Automatisch fragen</b> (Option in Einstellungen): Ist alles abgehakt, geht „Einkauf eintragen“ von selbst auf höchstens alle 10 Minuten.",
     ],
     en: [
-      "<b>Shopping note from a photo:</b> take a photo, check the text, put it on the list. Printed works well, handwriting only with luck – so you can correct the text first. A line like <b>“Aldi:”</b> assigns the items below it to that store.",
-      "<b>Purchase log</b> (only if switched on in Einstellungen → Extras, applies to everyone): the button at the top opens it. <b>+ Add</b>: store, amount, date – who and when the list sets itself. <b>Statistics</b>: per store and per month, with filters. Wrong entry? Tap <b>✕</b> on the purchase.",
-      "<b>Read a receipt:</b> in the log “Read receipt” (photo) or “ Read PDF” (digital receipt). Store, date and total are suggested – please check briefly, then “Save”. The photo or PDF stays on your device.",
+      "<b>Shopping note from a photo:</b> take a photo, check the text, put it on the list. Printed works well, handwriting only with luck so you can correct the text first. A line like <b>“Aldi:”</b> assigns the items below it to that store.",
+      "<b>Purchase log</b> (only if switched on in Einstellungen → Extras, applies to everyone): the button at the top opens it. <b>+ Add</b>: store, amount, date who and when the list sets itself. <b>Statistics</b>: per store and per month, with filters. Wrong entry? Tap <b>✕</b> on the purchase.",
+      "<b>Read a receipt:</b> in the log “Read receipt” (photo) or “ Read PDF” (digital receipt). Store, date and total are suggested – please check, then “Save”. The photo or PDF stays on your device.",
       "<b> Ask automatically</b> (option in Einstellungen): when everything is checked off, “Add purchase” opens by itself – at most every 10 minutes.",
     ] },
   { id: "recipes", icon: "", c: "#e53935", t: ["Rezepte", "Recipes"], s: ["Auf die Liste, Kochen, Gar-Zeiten", "To the list, cook, cooking times"],
@@ -211,13 +211,13 @@ const EL_GUIDE = [
     ] },
   { id: "signs", icon: "", c: "#8e24aa", t: ["Die Zeichen oben", "The symbols at the top"], s: ["Leiste, Wagen, Zahnrad, neue Version", "Bar, cart, gear, new version"],
     de: [
-      "<b>Einkaufswagen</b> (oder das Maskottchen) links = <b>zurück zur Einkaufsliste</b>, egal wo du bist. Daneben die <b>Zahl</b> (so viel ist offen), <b>▥ Barcode</b> (nur mit Scanner) und <b></b> (nur wenn das Protokoll an ist). Rechts: <b>Kochmütze</b> = Rezepte, <b>Geschäft</b> = Laden-Modus.",
+      "<b>Einkaufswagen</b> (oder das Maskottchen) links = <b>zurück zur Einkaufsliste</b>, egal wo du bist. Daneben die <b>Zahl</b> (so viel ist offen), <b>Barcode</b> (nur mit Scanner) und <b></b> (nur wenn das Protokoll an ist). Rechts: <b>Kochmütze</b> = Rezepte, <b>Geschäft</b> = Laden-Modus.",
       "Die <b>schmale Leiste ganz oben</b> auf jeder Seite: links <b>verbunden</b> (<b>orange</b> = Änderungen warten aufs Netz, <b></b> = keine Verbindung; antippen bringt dich zur Liste). Rechts: <b></b> sperrt das Einstellungen sofort (nur mit PIN), das <b>Einstellungen Zahnrad</b> öffnet die Einstellungen und die Versionsnummer.",
       "Ganz unten: <b>Anleitung</b> (diese hier) und <b>Ansicht</b>.",
       "Ein <b>blauer Balken</b> oben = es gibt eine neue Version. Tippe auf <b>„Neu laden“</b>. Nur wenn dort steht, dass die Karte neuer ist als Home Assistant, muss ein Admin Home Assistant neu starten.",
     ],
     en: [
-      "<b>Shopping cart</b> (or the mascot) at the left = <b>back to the shopping list</b>, wherever you are. Next to it the <b>number</b> (how many are open), <b>▥ barcode</b> (only with a scanner) and <b></b> (only if the log is on). At the right: <b>chef's hat</b> = recipes, <b>store</b> = store mode.",
+      "<b>Shopping cart</b> (or the mascot) at the left = <b>back to the shopping list</b>, wherever you are. Next to it the <b>number</b> (how many are open), <b>barcode</b> (only with a scanner) and <b></b> (only if the log is on). At the right: <b>chef's hat</b> = recipes, <b>store</b> = store mode.",
       "The <b>slim bar at the very top</b> on every page: at the left <b>connected</b> (<b>orange</b> = changes are waiting for the network, <b></b> = no connection; tap to go to the list). At the right: <b></b> locks the Einstellungen at once (only with a PIN), the <b>Einstellungen gear</b> opens the settings and the version number.",
       "At the very bottom: <b>Guide</b> (this one) and <b>View</b>.",
       "A <b>blue bar</b> at the top = a new version exists. Tap <b>“Reload”</b>. Only if it says the card is newer than Home Assistant, an admin has to restart Home Assistant.",
@@ -251,12 +251,12 @@ const EL_HELP = {
   products: ["list", [
     "<b>Alle Produkte:</b> antippen = ändern oder ganz löschen (Umbenennen zieht Fotos, Barcodes und Rezepte mit). Die Suche findet Name, Notiz, Spitzname, Barcode, Kategorie und Geschäft – auch bei kleinen Tippfehlern. Filter gibt es auch (ohne Kategorie, ohne Foto, nach Geschäft …). Das <b>Radiergummi</b> am Suchfeld leert die Suche. Die Liste zeigt zuerst 80 Produkte; darunter holt <b>+ 10 weitere</b> immer 10 dazu und <b>Alle anzeigen</b> den ganzen Rest. Verlässt du die Seite, sind Suche und Filter wieder weg.",
     "<b>Im Produkt:</b> Name, Notiz (nur lesbar, aus dem Barcode), <b>Eigene Notiz</b>, <b>Spitznamen</b> (für alle Produkte möglich), Kategorie, Standard-Geschäft, <b>gelernte Tippfehler</b> (mit „Vergessen“), Barcodes, Fotos (Reihenfolge, ★ Hauptfoto), <b>Zusammenführen</b> (aus zwei Namen einen) und „Ganz löschen“.",
-    "<b>Neu gescannt:</b> Name prüfen, dann ✓ Passt. <b>+ Neues Produkt / ▥ Per Barcode</b> legt ein Produkt im Katalog an. <b>Alles neu holen</b> (Wolke) holt Foto, Name und/oder Notiz aus der Datenbank; eigene Fotos und deine Eigene Notiz bleiben.",
+    "<b>Neu gescannt:</b> Name prüfen, dann ✓ Passt. <b>+ Neues Produkt / Per Barcode</b> legt ein Produkt im Katalog an. <b>Alles neu holen</b> (Wolke) holt Foto, Name und/oder Notiz aus der Datenbank; eigene Fotos und deine Eigene Notiz bleiben.",
     "<b>Einkaufsliste Produkte löschen</b> löscht Artikel endgültig von der Liste (Barcode und Vorschlag bleiben). <b>Seit 3 Monaten nicht gekauft</b> zeigt alte Produkte, auf Wunsch „Alle löschen“.",
   ], [
     "<b>All products:</b> tap = change or delete completely (renaming takes photos, barcodes and recipes along). The search finds name, note, nickname, barcode, category and store – even with small typos. There are filters too (no category, no photo, by store …). The <b>eraser</b> at the search field clears the search. The list first shows 80 products; below it <b>+ 10 more</b> adds 10 each time and <b>Show all</b> brings the rest. When you leave the page, search and filter are reset.",
     "<b>In a product:</b> name, note (read-only, from the barcode), <b>own note</b>, <b>nicknames</b> (possible for every product), category, default store, <b>learned typos</b> (with “Forget”), barcodes, photos (order, ★ main photo), <b>merge</b> (two names into one) and “Delete completely”.",
-    "<b>Newly scanned:</b> check the name, then ✓ OK. <b>+ New product / ▥ By barcode</b> creates a product in the catalogue. <b>Fetch all again</b> (cloud) gets photo, name and/or note from the database; your own photos and your own note stay.",
+    "<b>Newly scanned:</b> check the name, then ✓ OK. <b>+ New product / By barcode</b> creates a product in the catalogue. <b>Fetch all again</b> (cloud) gets photo, name and/or note from the database; your own photos and your own note stay.",
     "<b>Delete shopping list products</b> removes items from the list for good (barcode and suggestion stay). <b>Not bought for 3 months</b> shows old products, with “Delete all” if you like.",
   ]],
   recipes: ["list", [
@@ -329,7 +329,7 @@ const EL_HELP = {
     "A shopping cart with a face instead of the cart symbol. It has moods (happy, busy, full, asleep) and wears a costume by season. Tap = back to the shopping list. Applies to everyone.",
   ]],
   labels: ["view", [
-    "Zeigt unter den kleinen Icons einen kurzen Text. Gilt für alle Geräte. Auch ohne den Schalter: <b>länger auf ein Icon drücken</b> zeigt, was es macht.",
+    "Zeigt unter den kleinen Icons einen Text. Gilt für alle Geräte. Auch ohne den Schalter: <b>länger auf ein Icon drücken</b> zeigt, was es macht.",
   ], [
     "Shows a short text under the small icons. Applies to all devices. Even without the switch: <b>press and hold an icon</b> to see what it does.",
   ]],
@@ -453,7 +453,7 @@ const SET_COLORS = { // Icon-Kästchen in den Einstellungen (wie im Handy-Menü)
 const EL_NEWS = [
   ["⠿ <b>Sortieren per Ziehen statt Pfeilen (#50):</b> Geschäfte, Kategorien, Personen, Rezeptgruppen, die eigene Kategorien-Folge eines Geschäfts und die Filialen haben jetzt vorne einen Griff ⠿ – gedrückt halten und an die neue Stelle ziehen, mit Finger oder Maus. Bei langen Listen scrollt die Seite am Rand von selbst mit, daneben scrollt sie ganz normal. Die ⌃⌄-Pfeile sind weg; am PC geht es weiter per Tastatur: ⠿ antippen und ↑ ↓ drücken. Danke an hamic77 für die Idee!",
    "⠿ <b>Sort by dragging instead of arrows (#50):</b> stores, categories, people, recipe groups, a store's own category order and the branches now have a ⠿ handle at the front – hold it and drag to the new spot, with finger or mouse. In long lists the page scrolls along by itself at the edge, elsewhere it scrolls as usual. The ⌃⌄ arrows are gone; on a PC the keyboard still works: tap ⠿ and press ↑ ↓. Thanks to hamic77 for the idea!"],
-  [" <b>Ziehen läuft jetzt flüssig:</b> Beim Verschieben mit ⠿ zieht die Zeile sofort an ihren neuen Platz und die anderen rücken nach – kein schwebender Geist und kein blauer Strich mehr. Beim Loslassen bleibt alles stehen, gespeichert wird im Hintergrund; nichts springt mehr kurz zurück. Das Mitscrollen am Rand bleibt.",
+  [" <b>Ziehen läuft jetzt flüssig:</b> Beim Verschieben mit ⠿ zieht die Zeile sofort an ihren neuen Platz und die anderen rücken nach – kein schwebender Geist und kein blauer Strich mehr. Beim Loslassen bleibt alles stehen, gespeichert wird im Hintergrund; nichts springt mehr zurück. Das Mitscrollen am Rand bleibt.",
    " <b>Dragging is smooth now:</b> when moving with ⠿, the row jumps to its new spot right away and the others make room – no floating ghost and no blue line anymore. When you let go everything stays put and is saved in the background; nothing jumps back for a moment. Scrolling along at the edge stays."],
   ["<b>Kochmodus-Restzeit läuft am Fire TV weiter:</b> „noch X Min“ wird jetzt zusätzlich bei jedem Lebenszeichen von Home Assistant neu gerechnet – am schwachen Fire TV blieb die Zeit sonst manchmal stehen · <b>Kochmodus geht von selbst aus:</b> Steht das Rezept auf dem letzten Schritt, geht die Kochmodus-Anzeige nach 30 Minuten von allein aus – läuft noch ein Timer, erst 30 Minuten nach dessen Ende ·  <b>Download-Zahl in den Credits:</b> Unter Credits steht jetzt „rund N Downloads“. Die Zahl schreibt GitHub beim Release in die ZIP – die Karte fragt nichts im Internet nach",
    "<b>Cooking mode time left keeps running on Fire TV:</b> “X min left” is now also recalculated on every sign of life from Home Assistant – on the weak Fire TV the time sometimes froze · <b>Cooking mode switches itself off:</b> when the recipe is on its last step, the cooking mode display turns off by itself after 30 minutes – if a timer is still running, 30 minutes after it ends ·  <b>Download count in the credits:</b> under Credits you now see “about N downloads”. GitHub writes the number into the ZIP at release time – the card asks nothing on the internet"],
@@ -554,7 +554,7 @@ const EL_NEWS = [
    "<b>Recipe from link in one go:</b> Einstellungen → Recipes → “Recipe from link”: name, ingredients, steps, photo, time and source at once, then the editor for checking. In the editor a link now fetches the steps too."],
   ["<b>Mealie-Import:</b> Unter „Rezepte aus Datei“ die .zip oder die .json aus Mealie einlesen – auch das allgemeine schema.org-Format. Menge, Einheit, Zutat und Bemerkung bleiben getrennt.",
    "<b>Mealie import:</b> under “Recipes from file” read the .zip or the .json from Mealie – the general schema.org format works too. Quantity, unit, ingredient and note stay separate."],
-  ["<b>Backofen & Airfryer automatisch:</b> Beim Import werden Gerät, Grad, Minuten und Modus aus den Schritten in „Backofen & Co.“ eingetragen, verknüpft mit dem Schritt. Beim Airfryer kommt im Kochmodus der -Knopf. Bitte kurz prüfen.",
+  ["<b>Backofen & Airfryer automatisch:</b> Beim Import werden Gerät, Grad, Minuten und Modus aus den Schritten in „Backofen & Co.“ eingetragen, verknüpft mit dem Schritt. Beim Airfryer kommt im Kochmodus der -Knopf. Bitte prüfen.",
    "<b>Oven & air fryer automatically:</b> when importing, appliance, degrees, minutes and mode are taken from the steps into “Oven & co.”, linked to the step. For the air fryer, cook mode shows the  button. Please check."],
   ["Einstellungen<b>Zentrale Grundvorrat-Liste:</b> Einstellungen → Rezepte → Grundvorrat: Salz, Pfeffer, Olivenöl … gelten in allen Rezepten als „haben wir immer“, auch bei neu importierten. DerEinstellungen-Knopf im Rezept-Editor ändert dieselbe Liste.",
    "Einstellungen<b>Central pantry list:</b> Einstellungen → Recipes → Pantry staples: salt, pepper, olive oil … count as “always at home” in all recipes, also newly imported ones. TheEinstellungen button in the recipe editor changes the same list."],
@@ -588,7 +588,7 @@ const EL_NEWS = [
    " <b>PDF receipt with all pages:</b> if the receipt has several pages, up to 4 pages are joined into one receipt picture – before, only page 1 was kept."],
   ["<b>Essensplan erklärt:</b> In der Anleitung unter Rezepte steht jetzt, was „Planen“, Wunsch und Diese Woche machen, und unter Ansicht → Essensplan gibt es ein ⓘ.",
    "<b>Meal plan explained:</b> the guide under Recipes now says what “Plan”, Wish and This week do, and there is an ⓘ under View → Meal plan."],
-  ["<b>OSM-Nummer klappt auch bei vollen Servern:</b> Gibst du bei „Zeiten aus OpenStreetMap“ die Nummer oder den Link ein, fragt Home Assistant direkt bei openstreetmap.org statt bei den oft überlasteten Such-Servern. Sind die Such-Server voll, probiert es die Liste nach kurzer Pause nochmal, und die Meldung sagt genau, welcher Server was hatte.",
+  ["<b>OSM-Nummer klappt auch bei vollen Servern:</b> Gibst du bei „Zeiten aus OpenStreetMap“ die Nummer oder den Link ein, fragt Home Assistant direkt bei openstreetmap.org statt bei den oft überlasteten Such-Servern. Sind die Such-Server voll, probiert es die Liste nochmal, und die Meldung sagt genau, welcher Server was hatte.",
    "<b>OSM number works even when servers are full:</b> if you enter the number or link at “Times from OpenStreetMap”, Home Assistant asks openstreetmap.org directly instead of the often overloaded search servers. If the search servers are full, the list tries again after a short pause, and the message says exactly which server had what problem."],
   ["<b>OpenStreetMap-Suche besser sichtbar:</b> Nach „OK“ bleibt „Suche läuft …“ als eigene Seite stehen, bis wirklich eine Antwort da ist. Die Treffer erscheinen auf derselben Seite, und wenn etwas schiefgeht, steht dort, was los ist. Antwortet ein Server nicht, wird schneller der nächste gefragt.",
    "<b>OpenStreetMap search easier to see:</b> after “OK”, “Searching …” stays on its own page until an answer really arrives. The results appear on the same page, and if something goes wrong it says what happened. If a server doesn't answer, the next one is asked sooner."],
@@ -612,7 +612,7 @@ const EL_NEWS = [
    "The per-store sensor now has <b>“details”</b> and the <b>location</b>: adresse, plz, ort, land – for every branch too. Store and branch have a <b>“Country”</b> field."],
   ["🇨🇭 <b>Schweizer Eigenmarken</b> – gesucht wird erst im eigenen Land, danach in allen anderen. ✓️ Unter „Erledigt“ hat „War nicht da“ kein rotes X mehr vorne.",
    "🇨🇭 <b>Swiss private labels</b> – the own country is searched first, then all others. ✓️ Under “Done” “Was not there” no longer has a red X at the front."],
-  ["<b>Geschäfte mit Steckbrief:</b> Adresse, Telefon, Webseite und eigene Tipps pro Geschäft. Unter Einstellungen → Geschäfte → „Filialen ändern“ bekommt jede Filiale eigene Adresse, Telefon und Öffnungszeiten. Bekannte Ketten kriegen gleich ihre Logo-Farbe, neuer Sensor binary_sensor.einkaufsliste_&lt;geschäft&gt;_offen, und „Nicht unter Alle zeigen“ hält z. B. den Baumarkt aus dem Reiter „Alle“ raus.",
+  ["<b>Geschäfte mit Steckbrief:</b> Adresse, Telefon, Webseite und eigene Tipps pro Geschäft. Unter Einstellungen → Geschäfte → „Filialen ändern“ bekommt jede Filiale eigene Adresse, Telefon und Öffnungszeiten. Bekannte Ketten kriegen gleich ihre Logo-Farbe, neuer Sensor binary_sensor.einkaufsliste_&lt;geschäft&gt;_offen, und „Nicht unter Alle zeigen“ hält Baumarkt aus dem Reiter „Alle“ raus.",
    "<b>Stores with a profile:</b> address, phone, website and your own tips per store. Under Einstellungen → Stores → “Edit branches” every branch gets its own address, phone and opening hours. Well-known chains get their logo colour right away, new sensor binary_sensor.einkaufsliste_&lt;store&gt;_offen, and “Don't show under All” keeps e.g. the hardware store out of the “All” tab."],
   ["<b>Drucken &amp; Teilen</b> unter der Liste: drucken, als echte PDF-Datei teilen oder als QR-Code, den ein anderes Handy mit der Kamera liest – immer mit allen Artikeln, lange Listen in mehreren Teilen.",
    "<b>Print &amp; share</b> below the list: print, share as a real PDF file or as a QR code another phone reads with its camera – always with all items, long lists in several parts."],
@@ -628,14 +628,14 @@ const EL_NEWS = [
    "<b>Recall warning</b>: every 6 hours the official warnings from lebensmittelwarnung.de are compared with your purchases of the last 30 days. Matches arrive as a notification, the list shows a red !. If the item has a note, the list tells you whether exactly this brand is affected."],
   ["+ <b>Mehrere Rezepte gleichzeitig kochen:</b> Im Kochmodus mit + ein weiteres Rezept dazunehmen, oben mit Reitern wechseln; ein Tipp sagt, womit du anfängst. <b>Notiz nach dem Kochen</b> fürs nächste Mal – steht in der Kochmütze und bei „Wartet auf OK“.",
    "+ <b>Cook several recipes at once:</b> in cook mode add another recipe with + and switch with tabs at the top; a tip says which one to start with. <b>Note after cooking</b> for next time – shown in the chef's hat and under “Waiting for OK”."],
-  ["<b>Menge schneller ändern:</b> In der Mengen-Zeile über die ganze Breite wischen, − und ＋ reagieren sofort, jeder Schritt brummt kurz. Der Laden-Modus springt beim Wiederöffnen mitten im Einkauf zum ersten offenen Artikel.",
-   "<b>Change quantities faster:</b> swipe across the whole quantity row, − and ＋ react right away, every step vibrates briefly. When you reopen shop mode in the middle of shopping, it jumps to the first open item."],
+  ["<b>Menge schneller ändern:</b> In der Mengen-Zeile über die ganze Breite wischen, − und ＋ reagieren sofort, jeder Schritt brummt. Der Laden-Modus springt beim Wiederöffnen mitten im Einkauf zum ersten offenen Artikel.",
+   "<b>Change quantities faster:</b> swipe across the whole quantity row, − and ＋ react right away, every step vibrates. When you reopen shop mode in the middle of shopping, it jumps to the first open item."],
   ["<b>Timer-Laufband:</b> Neue Dashboard-Karte „Einkaufsliste – Timer-Laufband“. Ein Band läuft endlos durch und zeigt alle Kochtimer mit eigenem Symbol und „fertig um 18:30 Uhr“, am Ende FERTIG!. Jeder Text läuft gleich schnell. Läuft kein Timer, ist das Band aus.",
    "<b>Timer ticker:</b> new dashboard card “Shopping list – timer ticker”. A band runs in an endless loop and shows all cooking timers with their own icon and “done at 6:30 pm”, DONE! at the end. Every text runs at the same speed. With no timer running the band is hidden."],
   ["<b>Euer Jahr in Einkäufen</b>: Rückblick mit Top-Produkten, wer am meisten einträgt, Lieblingsgeschäft und stärkstem Monat – es zählt ab jetzt, nur Zahlen.",
    "<b>Your year in shopping</b>: a look back with top products, who adds the most, favourite store and busiest month – it counts from now on, numbers only."],
-  ["<b>Kundenkarte am Geschäft:</b> Beim Bearbeiten einer Karte ein Geschäft wählen – im Laden-Modus steht sie ganz oben (). ▥ Beim Scannen sagt die Liste „steht schon drauf“, wenn der Artikel schon draufsteht.",
-   "<b>Card at a store:</b> choose a store when editing a card – in shopping mode it is at the very top (). ▥ When scanning, the list says “already on it” if the item is already there."],
+  ["<b>Kundenkarte am Geschäft:</b> Beim Bearbeiten einer Karte ein Geschäft wählen – im Laden-Modus steht sie ganz oben (). Beim Scannen sagt die Liste „steht schon drauf“, wenn der Artikel schon draufsteht.",
+   "<b>Card at a store:</b> choose a store when editing a card – in shopping mode it is at the very top (). When scanning, the list says “already on it” if the item is already there."],
   ["<b>Kochmodus merkt sich den Schritt</b> pro Rezept und fragt, ob du dort weitermachen willst. Beim Import per Link merkt sich das Rezept die Quelle: <b>Original öffnen</b>.",
    "<b>Cook mode remembers the step</b> per recipe and asks whether you want to continue there. When imported from a link, the recipe remembers its source: <b>Open original</b>."],
   [" <b>Fritteuse:</b> Hat ein Schritt „Heißluftfritteuse“ mit Programm, Temperatur und Minuten, schickt das Airfryer-Control-Symbol im Kochmodus die Werte an die Fritteuse – für alle, nicht nur Admins. Gestartet wird am Gerät.",
@@ -654,22 +654,22 @@ const EL_NEWS = [
    "<b>Offer photo:</b> when you take an offer, the offer’s photo comes along as the product photo. The per-store sensor has the attribute “angebote” with price, valid from/to and retailer."],
   ["<b>Liste drucken:</b> Unter der Liste steht eine kleine Zeile „Liste drucken“. Geschäft wählen, Vorschau ansehen, dann als Papier oder PDF ausgeben: mit Kästchen zum Abhaken, nach Geschäft und Kategorie sortiert, mit Datum, Uhrzeit und wer es ausgedruckt hat. Es passt möglichst auf eine A4-Seite.",
    "<b>Print list:</b> below the list there is a small line “Print list”. Choose a store, check the preview, then print it or save it as PDF: with tick boxes, sorted by store and category, with date, time and who printed it. It tries to fit on one A4 page."],
-  ["▥ <b>Scannen &amp; Abhaken im Laden:</b> Im Laden-Modus geht es jetzt auch ohne Standortzone. Es gilt der gewählte Geschäft-Reiter, unter „Alle“ die ganze Liste. Steht eine Packung bei mehreren Geschäften auf der Liste, wird sie nicht auf Verdacht abgehakt.",
-   "▥ <b>Scan &amp; check off in the store:</b> in store mode it now also works without a location zone. The chosen store tab counts, under “All” the whole list. If a pack is on the list for several stores it is not checked off on a guess."],
+  ["<b>Scannen &amp; Abhaken im Laden:</b> Im Laden-Modus geht es jetzt auch ohne Standortzone. Es gilt der gewählte Geschäft-Reiter, unter „Alle“ die ganze Liste. Steht eine Packung bei mehreren Geschäften auf der Liste, wird sie nicht auf Verdacht abgehakt.",
+   "<b>Scan &amp; check off in the store:</b> in store mode it now also works without a location zone. The chosen store tab counts, under “All” the whole list. If a pack is on the list for several stores it is not checked off on a guess."],
   ["<b>Rezepte in aufklappbaren Kästen:</b> Einstellungen → Rezepte besteht aus Kästen wie die Einstellungen: Neues Rezept, Rezepte, Rezept-Gruppen, Rezepte aus Datei, Wartet auf OK und Wochenplan. Immer nur einer ist offen.",
    "<b>Recipes in collapsible boxes:</b> Einstellungen → Recipes consists of boxes like the settings: New recipe, Recipes, Recipe groups, Recipes from file, Waiting for OK and Weekly plan. Only one is open at a time."],
   ["<b>Kein Zoomen der Karte:</b> Die Karte lässt sich nicht mehr mit zwei Fingern zoomen. Fotos zoomen weiter. Auf der Angebote-Seite öffnet ein Tipp aufs Produktbild es einfach groß.",
    "<b>No zooming of the card:</b> the card can no longer be pinch-zoomed. Photos still zoom. On the offers page a tap on the product picture simply opens it large."],
-  ["<b>Lange drücken zeigt den Namen:</b> Lange auf einen Knopf ohne Text drücken zeigt seinen kurzen Namen – bei allen Symbol-Knöpfen, auch im Rezept-Editor.",
-   "<b>Press and hold shows the name:</b> pressing and holding a button without text shows its short name – on all icon buttons, also in the recipe editor."],
+  ["<b>Lange drücken zeigt den Namen:</b> Lange auf einen Knopf ohne Text drücken zeigt seinen Namen.",
+   "<b>Press and hold shows the name:</b> pressing and holding a button without text shows its name."],
   ["<b>„Laden verlassen“ schneller:</b> Die Pause dauert nur noch 2 Minuten statt 3 und zählt ab dem Moment, in dem Home Assistant dich als „weg“ gemeldet hat. Hat die Karte im Hintergrund geschlafen, schaltet sie beim Öffnen sofort um.",
    "<b>“Leaving the store” faster:</b> the pause is only 2 minutes instead of 3 and counts from the moment Home Assistant reported you as “away”. If the card slept in the background it switches right away when opened."],
   ["<b>Rezept vorschlagen:</b> In der Kochmütze steht neben „KI kochen“ eine Glühbirne. Jeder kann dort Name, Zutaten, Backofen &amp; Co., Zubereitung und ein Foto eintippen. Der Vorschlag wartet in Einstellungen → Rezepte → „Wartet auf OK“. Wer die PIN kennt, übernimmt oder lehnt ab. Das Zahnrad in der Kochmütze ist grau, solange gesperrt, grün nach der PIN und blinkt eine Minute vor dem Sperren rot.",
    "<b>Suggest a recipe:</b> in the chef-hat view there is a light bulb next to “AI cooking”. Anyone can type in name, ingredients, oven &amp; co., steps and a photo. The suggestion waits in Einstellungen → Recipes → “Waiting for OK”. Whoever knows the PIN accepts or rejects it. The gear in the chef-hat view is grey while locked, green after the PIN and blinks red one minute before it locks again."],
   ["<b>Rezept-Editor in klappbaren Kästen:</b> Eingaben, Zutaten, Backofen und Zubereitung lassen sich auf- und zuklappen. Zutaten und Schritte werden getrennt eingefügt, die Schritte auch per Link. Die Symbole zu den Schritten stehen unter dem Text.",
    "<b>Recipe editor in collapsible boxes:</b> inputs, ingredients, oven and steps can be opened and closed. Ingredients and steps are pasted separately, the steps also by link. The step icons sit below the text."],
-  ["🎂 <b>Formen als Einheit:</b> Im Rezept-Editor gibt es neben Personen und Blech jetzt auch Formen. Ein Link, den du bei den Zutaten oder bei der Zubereitung einträgst, wird für das andere Feld vorgemerkt – ausgewählt wird getrennt.",
-   "🎂 <b>Forms as a unit:</b> besides persons and trays the recipe editor now has forms. A link you enter for the ingredients or for the steps is remembered for the other field – you still choose them separately."],
+  ["<b>Formen als Einheit:</b> Im Rezept-Editor gibt es neben Personen und Blech jetzt auch Formen. Ein Link, den du bei den Zutaten oder bei der Zubereitung einträgst, wird für das andere Feld vorgemerkt – ausgewählt wird getrennt.",
+   "<b>Forms as a unit:</b> besides persons and trays the recipe editor now has forms. A link you enter for the ingredients or for the steps is remembered for the other field – you still choose them separately."],
   ["<b>Fotos zoomen:</b> Zwei Finger oder doppelt tippen, im Zoom mit einem Finger verschieben. Ungezoomt blätterst du wie bisher mit Wischen. Zum Schließen neben das Bild tippen.",
    "<b>Zoom photos:</b> two fingers or double-tap, then drag with one finger. Not zoomed, you still swipe to flip. Tap beside the photo to close it."],
   ["<b>Angebots-Zeichen in Gelb:</b> Im Angebot, ähnliche Angebote und der Preis in der Zeile sind jetzt gelb, die Angebote-Seite hat Linien-Symbole statt bunter Emojis.",
@@ -696,7 +696,7 @@ const EL_NEWS = [
    "<b>Greeting and mascot:</b> the top shows a greeting by time of day with your first name. The mascot yawns in the morning and sleeps from 9 pm, the pumpkin shows from 17 Oct to 7 Nov. The open lock blinks red in the last minute."],
   ["<b>Bild-Symbol für Fotos:</b> „Hier gibt es Fotos“ zeigt überall ein Bild-Symbol statt der Kamera, auch im Katalog mit den Filtern „Mit Foto“ und „Ohne Foto“. Der Mengen-Knopf zeigt die gewählte Zahl in Blau, und beim Tippen steht der genau getippte Name zuerst.",
    "<b>Picture icon for photos:</b> “there are photos” shows a picture icon everywhere instead of the camera, also in the catalogue with the filters “With photo” and “Without photo”. The quantity button shows the chosen number in blue, and while typing the name exactly as typed comes first."],
-  ["<b>Für eigene Automationen:</b> Neuer Sensor „Zuletzt gekauft“ und das Ereignis <code>einkaufsliste_item_bought</code> – es feuert bei jedem Abhaken einzeln, z. B. um den Artikel in ein Inventar zu schreiben. Ein Inventar ist bewusst nicht eingebaut.",
+  ["<b>Für eigene Automationen:</b> Neuer Sensor „Zuletzt gekauft“ und das Ereignis <code>einkaufsliste_item_bought</code>. Ein Inventar ist bewusst nicht eingebaut.",
    "<b>For your own automations:</b> new “Last bought” sensor and the event <code>einkaufsliste_item_bought</code> – it fires once per item when checked off. An inventory itself is deliberately not built in."],
   ["<b>Öffnungszeiten aus dem Netz:</b> Im Editor „Zeiten aus OpenStreetMap“ antippen – Home Assistant sucht das Geschäft und du übernimmst die Zeiten. Nur auf Knopfdruck.",
    "<b>Opening hours from the web:</b> tap “Times from OpenStreetMap” in the editor – Home Assistant looks the store up and you take over the times. Only on tap."],
@@ -724,10 +724,10 @@ const EL_NEWS = [
    "<b>Recipes tidied up:</b> the buttons under each recipe are now four equal icons – the name is no longer cut off. · The text shows with Einstellungen View → Labels or a long press. · The recipe editor is sorted more neatly. · Categories and people: colour, name and delete in one row, for categories the icon below."],
   ["<b>Kategorien</b> und <b>Personen</b> in den Einstellungen wie die Geschäfte: erst die Liste, antippen = nur diesen Eintrag ändern. · Ohne Netz sagt das Einstellungen Zahnrad gleich „Die Einstellungen gehen nur mit Netz“.",
    "<b>Categories</b> and <b>people</b> in the settings work like the stores: first the list, tap = change just that entry. · Without a connection the Einstellungen gear says “Settings only work with a connection”."],
-  ["<b>Anleitungen neu:</b> nach Themen sortiert, mit bunten Symbolen. In Einstellungen stehen die Erklärtexte <b>unter</b> den Schaltern jeder Zeile. · <b>Ansicht:</b> Schriftgröße einstellbar. · <b>Ausblendbar:</b> Geschäfte-Leiste, Eingabefeld, Geschäft- und Kategorie-Auswahl und Icon-Leiste. · Einstellungen <b>Zahnrad</b> jetzt oben neben dem , der Laden-Modus ganz rechts. · ✍️ <b>Eine Eingabe = ein Produkt</b>. · Ohne Menge ist es <b>1x</b>. · <b>Rezepte</b> und <b>Geschäfte</b> in der neuen Optik, mit Rahmen wie das Eingabefeld. · <b>Last</b> auch unter Ressourcen. · Der Hinweis „Gibt's auch hier“ ist weg.",
-   "<b>New guides:</b> sorted by topic, with coloured symbols. In Einstellungen the explanations sit <b>under</b> the switches of every row. · <b>View:</b> font size. · <b>Hideable:</b> store bar, input field, store and category choice and icon bar. · Einstellungen <b>Gear</b> now at the top next to the , store mode at the far right. · ✍️ <b>One entry = one product</b>. · Without a quantity it is <b>1x</b>. · <b>Recipes</b> and <b>stores</b> in the new look, framed like the input field. · <b>Load</b> also under Resources. · The “Also available here” hint is gone."],
-  ["Einstellungen <b>Einstellungen im neuen Look:</b> Jede Gruppe ist ein Kasten mit Vorschau, was drin ist – zum Einklappen wie bisher. Jede Zeile hat ein buntes Icon. · <b>Schalter direkt in der Zeile</b> für Maskottchen, Kundenkarten, Einkaufs-Protokoll, Laden-Modus automatisch und Beschriftungen – kein Umweg über „Einschalten“ mehr. · ← Zurück geht mit dem runden Pfeil oben. · ✍️ <b>Eingabefelder überall hell</b> mit feinem Rahmen statt grau – beim Eintragen, Bearbeiten, im Katalog und in den Einstellungen. · ✓️ <b>Abhaken mit Animation:</b> Haken wird grün, der Name durchgestrichen. · Kategorie-Überschriften mit Farbkreis, Geschäfte-Reiter blenden am Rand aus, wenn es weitergeht. · ★ Favorit ist ein Schalter, alle Knöpfe sehen gleich aus. · Der <b>Laden-Modus</b> hat oben rechts ein eigenes Bild. · <b>Wischen:</b> Zeile nach links = abhaken, erledigte Zeile nach rechts = wieder auf die Liste. · Mengen blau, „Erledigt“ als eigener Kasten mit vollen Häkchen, aktiver Reiter gut lesbar, Seiten blenden weich über.",
-   "Einstellungen <b>Settings with a new look:</b> each group is a box with a preview of what is inside – collapsible as before. Every row has a coloured icon. · <b>Switches right in the row</b> for mascot, loyalty cards, purchase log, shop mode automatic and labels – no more detour via “Switch on”. · ← Go back with the round arrow at the top. · ✍️ <b>Input fields are light everywhere</b> with a thin frame instead of grey – when adding, editing, in the catalogue and in the settings. · ✓️ <b>Ticking off with animation:</b> the tick turns green, the name is struck through. · Category headings with a colour circle, store tabs fade out at the edge when there are more. · ★ Favourite is a switch, all buttons look alike. · <b>Shop mode</b> has its own picture at the top right. · <b>Swipe:</b> a row to the left = tick off, a done row to the right = back on the list. · Quantities in blue, “Done” as its own box with full ticks, active tab easy to read, pages fade softly."],
+  ["<b>Anleitungen neu:</b> nach Themen sortiert, mit bunten Symbolen. In Einstellungen stehen die Erklärtexte <b>unter</b> den Schaltern jeder Zeile. · <b>Ansicht:</b> Schriftgröße einstellbar. · <b>Ausblendbar:</b> Geschäfte-Leiste, Eingabefeld, Geschäft- und Kategorie-Auswahl und Icon-Leiste. · Einstellungen <b>Zahnrad</b> jetzt oben neben dem , der Laden-Modus ganz rechts. · <b>Eine Eingabe = ein Produkt</b>. · Ohne Menge ist es <b>1x</b>. · <b>Rezepte</b> und <b>Geschäfte</b> in der neuen Optik, mit Rahmen wie das Eingabefeld. · <b>Last</b> auch unter Ressourcen. · Der Hinweis „Gibt's auch hier“ ist weg.",
+   "<b>New guides:</b> sorted by topic, with coloured symbols. In Einstellungen the explanations sit <b>under</b> the switches of every row. · <b>View:</b> font size. · <b>Hideable:</b> store bar, input field, store and category choice and icon bar. · Einstellungen <b>Gear</b> now at the top next to the , store mode at the far right. · <b>One entry = one product</b>. · Without a quantity it is <b>1x</b>. · <b>Recipes</b> and <b>stores</b> in the new look, framed like the input field. · <b>Load</b> also under Resources. · The “Also available here” hint is gone."],
+  ["Einstellungen <b>Einstellungen im neuen Look:</b> Jede Gruppe ist ein Kasten mit Vorschau, was drin ist – zum Einklappen wie bisher. Jede Zeile hat ein buntes Icon. · <b>Schalter direkt in der Zeile</b> für Maskottchen, Kundenkarten, Einkaufs-Protokoll, Laden-Modus automatisch und Beschriftungen – kein Umweg über „Einschalten“ mehr. · ← Zurück geht mit dem runden Pfeil oben. · <b>Eingabefelder überall hell</b> mit feinem Rahmen statt grau – beim Eintragen, Bearbeiten, im Katalog und in den Einstellungen. · ✓️ <b>Abhaken mit Animation:</b> Haken wird grün, der Name durchgestrichen. · Kategorie-Überschriften mit Farbkreis, Geschäfte-Reiter blenden am Rand aus, wenn es weitergeht. · ★ Favorit ist ein Schalter, alle Knöpfe sehen gleich aus. · Der <b>Laden-Modus</b> hat oben rechts ein eigenes Bild. · <b>Wischen:</b> Zeile nach links = abhaken, erledigte Zeile nach rechts = wieder auf die Liste. · Mengen blau, „Erledigt“ als eigener Kasten mit vollen Häkchen, aktiver Reiter gut lesbar, Seiten blenden weich über.",
+   "Einstellungen <b>Settings with a new look:</b> each group is a box with a preview of what is inside – collapsible as before. Every row has a coloured icon. · <b>Switches right in the row</b> for mascot, loyalty cards, purchase log, shop mode automatic and labels – no more detour via “Switch on”. · ← Go back with the round arrow at the top. · <b>Input fields are light everywhere</b> with a thin frame instead of grey – when adding, editing, in the catalogue and in the settings. · ✓️ <b>Ticking off with animation:</b> the tick turns green, the name is struck through. · Category headings with a colour circle, store tabs fade out at the edge when there are more. · ★ Favourite is a switch, all buttons look alike. · <b>Shop mode</b> has its own picture at the top right. · <b>Swipe:</b> a row to the left = tick off, a done row to the right = back on the list. · Quantities in blue, “Done” as its own box with full ticks, active tab easy to read, pages fade softly."],
   ["<b>Alle Eingabe-Masken gleich:</b> Eintragen, Bearbeiten und Katalog sehen gleich aus und können dasselbe, in derselben Reihenfolge. · Beim <b>Bearbeiten</b> steht „Für wen“ als Auswahl neben der Menge – so wie Geschäft neben Kategorie. · Im <b>Katalog</b> neu: <b>Foto</b> direkt im Produkt. · <b>„Ansicht“ und „Anleitung“</b> stehen als Knöpfe unter der Karte – wie in der Offline-App. Löschen, Zusammenführen & Co. bleiben in Einstellungen.",
    "<b>All input forms alike:</b> adding, editing and the catalogue look the same and can do the same, in the same order. · When <b>editing</b>, “for whom” is a picker next to the quantity – like store next to category. · New in the <b>catalogue</b>: <b>photo</b> right in the product. · <b>“View” and “Guide”</b> are buttons below the card – like in the offline app. Delete, merge & co. stay in Einstellungen."],
   ["<b>Leiste oben auf jeder Seite</b> – jetzt auch in der Home-Assistant-Karte: links „verbunden“, rechts das <b>Schloss</b> und die Versionsnummer. · <b>Meine Ansicht für jeden:</b> Was du beim Artikel sehen willst, stellst du jetzt ganz unten mit <b>„Ansicht“</b> ein – ganz ohne Zahnrad und PIN. In Einstellungen → Listenansicht steht nur noch der Standard „für alle“.",
@@ -742,18 +742,18 @@ const VIEW_OPTS = [
   ["qty", "Menge", ""],
   ["note", "Notiz", ""],
   ["own_note", "Eigene Notiz", ""],
-  ["for_whom", "Für wen", ""],
-  ["added_by", "✍️ Wer eingetragen hat", ""],
+  ["for_whom", "Für", ""],
+  ["added_by", " Hat eingetragen", ""],
   ["added_at", "Wann eingetragen", ""],
-  ["checked_by", "✓ Wer abgehakt hat", "“"],
+  ["checked_by", "Hat abgehakt", "“"],
   ["cleanup", "Aufräum-Tag", ""],
   ["store", "Geschäft", ""],
   ["recipe", "Rezept", ""],
   ["photo", "Foto-Knopf", ""],
   ["fav", "★ Favoriten-Stern", ""],
-  ["barcode", "▥ Barcode-Zeichen", ""],
+  ["barcode", "Barcode-Zeichen", ""],
   ["offer", "Angebote", "Preis und Schild"],
-  ["offer_price", "Angebotspreis neben ", ""],
+  ["offer_price", "Angebotspreis neben", ""],
   ["out", "⇄ „war aus“-Hinweis", ""],
   ["gone", "„War nicht da“-Knopf", ""],
   ["move", "⇄ Verschieben-Knopf", ""],
@@ -761,11 +761,11 @@ const VIEW_OPTS = [
   ["cat_color", "Farbe der Kategorie", ""],
   ["tabs", "Geschäfte-Leiste oben", ""],
   ["zone_here", "Jemand ist gerade dort", ""],
-  ["in_name", "✍️ Eingabefeld „Was brauchen wir?“", ""],
+  ["in_name", " Eingabefeld „Artikel eintragen“", ""],
   ["in_store", "Geschäft-Auswahl beim Eintragen", ""],
   ["in_cat", "Kategorie-Auswahl beim Eintragen", ""],
   ["in_icons", "Icon-Leiste unter dem Eingabefeld", ""],
-  ["done", "✓️ Bereich „Erledigt“", ""],
+  ["done", "Bereich „Erledigt“", ""],
   ["done_open", "„Erledigt“ startet aufgeklappt", ""],
 ];
 const VIEW_DEFAULT_OFF = new Set(["offer_price"]); // diese Häkchen sind am Anfang AUS
@@ -806,7 +806,7 @@ const EL_BASE = (() => { try { return /^\/einkaufsliste\/files\//.test(new URL(i
 
 const WD_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]; // Python: Montag = 0
 const LOG_ACT = {
-  add: { label: "✍️ eingetragen", verb: "hat % eingetragen" },
+  add: { label: " eingetragen", verb: "hat % eingetragen" },
   readd: { label: "wieder drauf", verb: "hat % wieder auf die Liste genommen" },
   check: { label: " abgehakt", verb: "hat % abgehakt" },
   edit: { label: "geändert", verb: "hat % geändert" },
@@ -823,7 +823,7 @@ const LOG_ACT = {
   buy: { label: "bezahlt", verb: "hat % bezahlt" },
   catalog: { label: "im Katalog angelegt", verb: "hat % im Katalog angelegt" },
 };
-const LOG_VIA = { guest: "", card: "✍️", scan: "▥", recipe: "", merge: "", cleanup: "", service: "", sync: "", mail: "" };
+const LOG_VIA = { guest: "", card: "", scan: "", recipe: "", merge: "", cleanup: "", service: "", sync: "", mail: "" };
 const WD_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const pyWd = (d) => (d.getDay() + 6) % 7;
 const DAY = 86400000;
@@ -1033,7 +1033,7 @@ function elListPdf(m, t = (x) => x) {
     y -= 6;
   }
   cur = "";
-  if (m.count) { // ✍️ Platz für Spontanes
+  if (m.count) { // Platz für Spontanes
     room(16 + 4 * 18);
     const x = x0();
     text(x, y - 9, elPdfChars(t("Sonstiges")), 9.5, true, [0.35, 0.35, 0.35]);
@@ -1167,7 +1167,7 @@ function elLoadDict() {
 // Linien-Symbol aus Home Assistant (Material Design Icons). Emojis sehen auf jedem Gerät anders aus, diese Symbole überall gleich.
 // Neues Emoji? Hier eintragen – ohne VS16-Zeichen (️) hinten. Was nicht in der Liste steht, bleibt wie es ist.
 const EL_EMOJI_ICONS = {
-  "": "mdi:tag-outline", "": "mdi:pencil-outline", "✍": "mdi:account-edit-outline", "": "mdi:camera-outline", "": "mdi:book-open-variant", "+": "mdi:plus",
+  "": "mdi:tag-outline", "": "mdi:pencil-outline", "": "mdi:account-edit-outline", "": "mdi:camera-outline", "": "mdi:book-open-variant", "+": "mdi:plus",
   "": "mdi:map-marker-outline", "": "mdi:eye-outline", "": "mdi:cart-outline", "": "mdi:check-circle-outline", "": "mdi:sync", "": "mdi:repeat",
   "": "mdi:alert-outline", "": "mdi:clipboard-text-outline", "": "mdi:chart-bar", "✓": "mdi:check", "Einstellungen": "mdi:shaker-outline", "": "mdi:timer-sand",
   "": "mdi:timer-sand", "": "mdi:store-outline", "": "mdi:email-outline", "↩": "mdi:undo-variant", "⇄": "mdi:swap-horizontal",
@@ -1179,11 +1179,11 @@ const EL_EMOJI_ICONS = {
   "": "mdi:package-variant-closed", "": "mdi:fire", "": "mdi:robot-happy-outline", "": "mdi:format-size", "": "mdi:cog-outline", "": "mdi:shape-outline",
   "": "mdi:map-outline", "": "mdi:brain", "": "mdi:microphone-outline", "": "mdi:web", "": "mdi:silverware-fork-knife", "": "mdi:file-document-outline",
   "": "mdi:calculator-variant-outline", "": "mdi:volume-high", "": "mdi:vibrate", "": "mdi:flag-outline", "": "mdi:hand-wave-outline", "": "mdi:key-outline",
-  "": "mdi:ruler", "✕": "mdi:close", "": "mdi:delete-outline", "▥": "mdi:barcode", "": "mdi:puzzle-outline", "": "mdi:toolbox-outline", "": "mdi:numeric", "": "mdi:palette-outline", "": "mdi:shuffle-variant", "✓": "mdi:check", "": "mdi:pizza", "": "mdi:pasta", "": "mdi:food-variant", "": "mdi:egg-outline", "": "mdi:carrot", "": "mdi:food-drumstick-outline", "": "mdi:fish", "": "mdi:pot-steam-outline", "": "mdi:weather-windy", "": "mdi:cake-variant-outline", "": "mdi:tune-variant", "": "mdi:content-save-outline", "": "mdi:stethoscope", "": "mdi:cellphone", "": "mdi:flask-outline", "": "mdi:chef-hat", "": "mdi:shopping-outline", "": "mdi:window-open-variant", "": "mdi:creation-outline", "": "mdi:gesture-tap", "": "mdi:credit-card-outline", "": "mdi:hand-heart-outline", "": "mdi:github", "": "mdi:bug-outline", "": "mdi:magnify", "": "mdi:tray-arrow-down", "": "mdi:history", "": "mdi:theme-light-dark", "": "mdi:shield-outline",
+  "": "mdi:ruler", "✕": "mdi:close", "": "mdi:delete-outline", "": "mdi:barcode", "": "mdi:puzzle-outline", "": "mdi:toolbox-outline", "": "mdi:numeric", "": "mdi:palette-outline", "": "mdi:shuffle-variant", "✓": "mdi:check", "": "mdi:pizza", "": "mdi:pasta", "": "mdi:food-variant", "": "mdi:egg-outline", "": "mdi:carrot", "": "mdi:food-drumstick-outline", "": "mdi:fish", "": "mdi:pot-steam-outline", "": "mdi:weather-windy", "": "mdi:cake-variant-outline", "": "mdi:tune-variant", "": "mdi:content-save-outline", "": "mdi:stethoscope", "": "mdi:cellphone", "": "mdi:flask-outline", "": "mdi:chef-hat", "": "mdi:shopping-outline", "": "mdi:window-open-variant", "": "mdi:creation-outline", "": "mdi:gesture-tap", "": "mdi:credit-card-outline", "": "mdi:hand-heart-outline", "": "mdi:github", "": "mdi:bug-outline", "": "mdi:magnify", "": "mdi:tray-arrow-down", "": "mdi:history", "": "mdi:theme-light-dark", "": "mdi:shield-outline",
 };
 // Farben zu den Symbolen (damit es nicht trist wird): nur außerhalb von Knöpfen/Links, dort gilt die Schriftfarbe des Knopfes
 const EL_EMOJI_COLORS = {
-  "": "#fb8c00", "✍": "#5c6bc0", "": "#e53935", "": "#d81b60", "": "#43a047", "": "#43a047", "": "#f9a825", "": "#607d8b", "": "#8d6e63",
+  "": "#fb8c00", "": "#5c6bc0", "": "#e53935", "": "#d81b60", "": "#43a047", "": "#43a047", "": "#f9a825", "": "#607d8b", "": "#8d6e63",
   "": "#3949ab", "": "#1e88e5", "★": "#f9a825", "": "#546e7a", "": "#546e7a", "": "#1e88e5", "": "#6d4c41", "": "#6d4c41", "": "#f9a825",
   "": "#ab47bc", "": "#ef6c00", "": "#546e7a", "": "#1e88e5", "": "#1e88e5", "": "#00897b", "Einstellungen": "#8d6e63", "": "#43a047", "": "#1e88e5",
   "": "#1e88e5", "": "#1e88e5", "": "#1e88e5", "": "#43a047", "": "#43a047", "": "#8e24aa", "": "#8e24aa", "": "#8e24aa", "": "#e53935",
@@ -1191,7 +1191,7 @@ const EL_EMOJI_COLORS = {
   "": "#fb8c00", "": "#fb8c00", "↩": "#1e88e5", "⇄": "#1e88e5", "": "#546e7a", "": "#fb8c00", "": "#43a047", "": "#1e88e5", "": "#8d6e63",
   "": "#fb8c00", "": "#546e7a", "": "#00897b", "": "#546e7a", "": "#e53935", "": "#fb8c00", "": "#546e7a", "": "#546e7a", "": "#8e24aa",
   "": "#e53935", "": "#43a047", "": "#1e88e5", "": "#f9a825", "": "#1e88e5", "": "#00acc1", "": "#ec407a", "": "#e53935", "": "#546e7a",
-  "": "#1e88e5", "": "#546e7a", "": "#546e7a", "": "#455a64", "": "#546e7a", "": "#1e88e5", "": "#ef6c00", "": "#26a69a", "▥": "#6d4c41", "": "#f9a825", "": "#8d6e63", "": "#fbc02d", "": "#43a047", "": "#bf6b3a", "": "#1e88e5", "": "#ef6c00", "": "#546e7a", "": "#8e24aa", "": "#546e7a", "": "#1e88e5", "": "#ec407a", "": "#1e88e5",
+  "": "#1e88e5", "": "#546e7a", "": "#546e7a", "": "#455a64", "": "#546e7a", "": "#1e88e5", "": "#ef6c00", "": "#26a69a", "": "#6d4c41", "": "#f9a825", "": "#8d6e63", "": "#fbc02d", "": "#43a047", "": "#bf6b3a", "": "#1e88e5", "": "#ef6c00", "": "#546e7a", "": "#8e24aa", "": "#546e7a", "": "#1e88e5", "": "#ec407a", "": "#1e88e5",
 };
 // Farben der großen Gruppen-Kästchen in den Einstellungen (Emoji der Gruppe → Farbe)
 const EL_GEM_COLORS = { "": "#1e88e5", "": "#8e24aa", "": "#43a047", "": "#e53935", "": "#00897b", "": "#3949ab" };
@@ -1205,7 +1205,7 @@ function elIconizeTree(root) {
   const nodes = [];
   if (root.nodeType === 3) nodes.push(root);
   else if (root.nodeType === 1 || root.nodeType === 11) { const w = document.createTreeWalker(root, 4 /* Text */); let n; while ((n = w.nextNode())) nodes.push(n); }
-  const GEN = /^\s*((?:\p{Extended_Pictographic}|[▥✓])[\uFE0F\u200D\p{Extended_Pictographic}]*)\s+/u;
+  const GEN = /^\s*((?:\p{Extended_Pictographic}|[✓])[\uFE0F\u200D\p{Extended_Pictographic}]*)\s+/u;
   if (EL_LANG === "de") { // Hinweistexte in Eingabefeldern: ohne Emoji (auf Englisch macht das die Übersetzung, nachdem sie den Text gefunden hat)
     const els = root.nodeType === 1 ? [root, ...root.querySelectorAll("[placeholder]")] : root.nodeType === 11 ? [...root.querySelectorAll("[placeholder]")] : [];
     for (const e of els) { const v = e.getAttribute?.("placeholder"); const g = v && GEN.exec(v); if (g) e.setAttribute("placeholder", v.slice(g[0].length)); }
@@ -1287,7 +1287,7 @@ function elTranslateNode(node) {
       const v = node.getAttribute(a);
       if (v) {
         let t = elT(v);
-        if (a === "placeholder" || a === "title") t = t.replace(/^\s*(?:\p{Extended_Pictographic}|[▥✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s+/u, ""); // ohne Emoji
+        if (a === "placeholder" || a === "title") t = t.replace(/^\s*(?:\p{Extended_Pictographic}|[✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s+/u, ""); // ohne Emoji
         if (t !== v) node.setAttribute(a, t);
       }
     }
@@ -1309,7 +1309,7 @@ function elWatch(root, keep = true) {
     for (const mu of muts) {
       if (mu.type === "childList") mu.addedNodes.forEach((x) => elIconizeTree(x)); // Emoji → Symbol (auch auf Deutsch)
       else if (mu.type === "attributes" && (mu.attributeName === "placeholder" || mu.attributeName === "title") && EL_LANG === "de") { // Hinweistext wurde später gesetzt: Emoji vorn weg
-        const an = mu.attributeName, v = mu.target.getAttribute(an), g = v && /^\s*(?:\p{Extended_Pictographic}|[▥✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s+/u.exec(v);
+        const an = mu.attributeName, v = mu.target.getAttribute(an), g = v && /^\s*(?:\p{Extended_Pictographic}|[✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s+/u.exec(v);
         if (g) mu.target.setAttribute(an, v.slice(g[0].length));
       }
     }
@@ -1616,7 +1616,7 @@ function editDistance(a, b) {
   return d[m][n];
 }
 
-// ✍️ Wann eingetragen: heute „vor 5 Min“, sonst der Wochentag „Mo.“ (älter als eine Woche: „Mo. 21.09.“)
+// Wann eingetragen: heute „vor 5 Min“, sonst der Wochentag „Mo.“ (älter als eine Woche: „Mo. 21.09.“)
 function fmtWhen(iso) {
   const d = new Date(iso);
   const diff = dayDiff(new Date(), d);
@@ -2940,7 +2940,7 @@ function askPin(title = "PIN eingeben", card = null) {
     document.addEventListener("keydown", onKey, true);
   });
 }
-// ✍️ Kleines Eingabefenster (statt prompt(), das in der HA-App nicht überall geht)
+// Kleines Eingabefenster (statt prompt(), das in der HA-App nicht überall geht)
 function askText(title, placeholder = "", value = "") {
   return new Promise((resolve) => {
     const ov = makeOverlay();
@@ -2959,7 +2959,7 @@ function askText(title, placeholder = "", value = "") {
     setTimeout(() => inp.focus(), 50);
   });
 }
-// ▥ Barcode eintippen (Enter bestätigt) oder – wenn möglich – scannen. Gibt Ziffern, "scan" oder null
+// Barcode eintippen (Enter bestätigt) oder – wenn möglich – scannen. Gibt Ziffern, "scan" oder null
 function askBarcode(title, canScan) {
   return new Promise((resolve) => {
     const ov = makeOverlay();
@@ -3198,7 +3198,7 @@ form.add .toolbar { grid-column: 1 / -1; display:flex; gap:4px; margin:-2px 0 0;
 .tool { background:none; border:0; border-radius:12px; padding:6px 10px; cursor:pointer; color:var(--secondary-text-color); display:inline-flex; align-items:center; line-height:0; position:relative; --mdc-icon-size:22px; }
 .tool:hover { background:var(--secondary-background-color, rgba(127,127,127,.1)); }
 .tool.on { color:var(--primary-color,#03a9f4); background:color-mix(in srgb, var(--primary-color,#03a9f4) 12%, transparent); }
-.tool.filled::after { content:""; position:absolute; top:5px; right:6px; width:7px; height:7px; border-radius:50%; background:var(--primary-color,#03a9f4); } /* ▥ etwas dran: kleiner blauer Punkt */
+.tool.filled::after { content:""; position:absolute; top:5px; right:6px; width:7px; height:7px; border-radius:50%; background:var(--primary-color,#03a9f4); } /* etwas dran: kleiner blauer Punkt */
 form.add .extras { grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px; }
 form.add .extras:not(:has(> :not([hidden]))) { display:none; }
 .tool.busy ha-icon { animation: pulse 1s infinite; }
@@ -3315,7 +3315,7 @@ input:focus, select:focus, textarea:focus { border-color:var(--primary-color,#03
 .pchip.sel { background:var(--pc) !important; border-color:var(--pc) !important; color:#fff; }
 .pchip.sel .pdot { background:#fff; }
 .item .meta { font-size:.75em; color:var(--secondary-text-color); display:flex; flex-wrap:wrap; gap:3px 6px; margin-top:2px; }
-/* 🩶 Wer, wann, Aufräum-Tag: leicht grau hinterlegt – gleiche Form wie die Geschäfts-Schildchen, aber ruhig */
+/* Wer, wann, Aufräum-Tag: leicht grau hinterlegt – gleiche Form wie die Geschäfts-Schildchen, aber ruhig */
 .item .meta > span:not([class]) { background:color-mix(in srgb, var(--primary-text-color, #000) 6%, transparent); border-radius:8px; padding:0 6px; }
 .item.done .meta > span:not([class]) { background:color-mix(in srgb, var(--primary-text-color, #000) 4%, transparent); }
 .chip { --c:#888; display:inline-flex; align-items:center; gap:4px; }
@@ -4621,7 +4621,7 @@ function showGarTable(card, tcard = null) {
   <div class="gar" translate="no">
     ${asPage || fromPage ? "" : `<div class="gh"><span class="gic"><ha-icon icon="mdi:pot-steam-outline"></ha-icon></span><div class="gt">${en ? "Cooking times" : "Gar-Zeiten"}</div><button type="button" class="gback" title="${en ? "Back" : "Zurück"}" aria-label="${en ? "Back" : "Zurück"}"><ha-icon icon="mdi:arrow-left"></ha-icon></button></div>`}
     <div class="gtimer"><button type="button" class="gtbtn" title="${en ? "Start a timer" : "Timer starten"}" aria-label="${en ? "Start a timer" : "Timer starten"}"><ha-icon icon="mdi:timer-outline"></ha-icon></button></div>
-    <div class="gsearch"><input type="search" placeholder="${en ? "Search" : "Suchen"}"><button type="button" class="gerase" hidden title="${en ? "Clear search" : "Suchtext löschen"}" aria-label="${en ? "Clear search" : "Suchtext löschen"}"><ha-icon icon="mdi:eraser"></ha-icon></button></div>
+    <div class="gsearch"><input type="search" placeholder="${en ? "Search" : "Suchen"}"><button type="button" class="gerase" hidden title="${en ? "Clear search" : "Suchtext löschen"}" aria-label="${en ? "Clear search" : "Suchtext löschen"}"><ha-icon icon=" "></ha-icon></button></div>
     <div class="gtabs"></div>
     <p class="sub devhint"></p>
     <div class="garlist"></div>
@@ -4629,7 +4629,7 @@ function showGarTable(card, tcard = null) {
   </div>`;
   let close = null;
   if (asPage) {
-    card._openPage({ key: "gar", title: en ? "Cooking times" : "Gar-Zeiten", icon: "mdi:pot-steam-outline", color: "#ef6c00", build: (body) => { host = body; body.innerHTML = html; } });
+    card._openPage({ key: "gar", title: en ? "Cooking times" : "Gar-Zeiten", color: "#ef6c00", build: (body) => { host = body; body.innerHTML = html; } });
   } else {
     ov = makeOverlay({ title: "" + (en ? "Cooking times" : "Gar-Zeiten") });
     if (ov.dataset.elpage) ov.innerHTML = html;
@@ -4829,7 +4829,7 @@ window.einkaufslisteQueue = {
     try { localStorage.setItem(QUEUE_KEY, JSON.stringify(elQueue)); } catch (_) { /* egal */ }
   },
 };
-// ▥ Barcode sofort am Produkt merken (auch ohne Netz), damit der nächste Scan ihn schon kennt
+// Barcode sofort am Produkt merken (auch ohne Netz), damit der nächste Scan ihn schon kennt
 function rememberCode(data, name, note, code) {
   const c = String(code || "").replace(/\D/g, "");
   if (!c || !name) return;
@@ -5004,7 +5004,7 @@ class EinkaufslisteCard extends HTMLElement {
     }
   }
 
-  // 🌙 Dunkles Design: auch die Aufklapp-Listen (select) dunkel – der Browser malt sie sonst hell
+  // Dunkles Design: auch die Aufklapp-Listen (select) dunkel – der Browser malt sie sonst hell
   _applyScheme(hass) {
     const key = `${hass?.themes?.darkMode}|${hass?.themes?.theme}|${hass?.selectedTheme?.theme || ""}`;
     if (key === this._schemeKey) return;
@@ -5023,7 +5023,7 @@ class EinkaufslisteCard extends HTMLElement {
     const el = this.$("greet"), wrap = this.$("greetWrap");
     if (!el || !wrap) return;
     const hr = now.getHours();
-    const base = hr >= 22 || hr < 5 ? "🌙 Gute Nacht" : hr < 10 ? "Guten Morgen" : hr < 12 ? "Mahlzeit" : hr < 18 ? "Grüß dich" : "🌆 Guten Abend";
+    const base = hr >= 22 || hr < 5 ? "Gute Nacht" : hr < 10 ? "Guten Morgen" : hr < 12 ? "Mahlzeit" : hr < 18 ? "Grüß dich" : "🌆 Guten Abend";
     const first = String(this._hass?.user?.name || "").trim().split(/\s+/)[0];
     const on = this._viewPrefs().greet !== false; // Meine Ansicht: Gruß abschaltbar
     const txt = !on ? "" : first ? `${elT(base)}, ${first}` : elT(base);
@@ -5151,7 +5151,7 @@ class EinkaufslisteCard extends HTMLElement {
       this._shopMode = false;
       this._shopSince = null;
       try { localStorage.setItem("einkaufsliste_shopmode", "0"); } catch (_) { /* egal */ }
-      this._toast("✍️ Laden-Modus aus – bis zum nächsten Einkauf");
+      this._toast(" Laden-Modus aus – bis zum nächsten Einkauf");
     }
     if (!near && this._hass?.states) {
       this._shopAuto = false;
@@ -5580,7 +5580,7 @@ class EinkaufslisteCard extends HTMLElement {
   }
 
   _toast(message) {
-    this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: elT(message).replace(/^\s*(?:\p{Extended_Pictographic}|[▥✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s*/u, "") }, bubbles: true, composed: true }));
+    this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: elT(message).replace(/^\s*(?:\p{Extended_Pictographic}|[✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s*/u, "") }, bubbles: true, composed: true }));
   }
 
   $(id) { return this.shadowRoot.getElementById(id); }
@@ -6141,7 +6141,7 @@ class EinkaufslisteCard extends HTMLElement {
     const known = m && EL_PAGE_ICONS.find(([re]) => re.test(text));
     if (ic && known) { ic.innerHTML = `<ha-icon icon="${known[1]}"></ha-icon>`; ic.style.setProperty("--ic", known[2]); } // einheitliche Linien-Symbole statt Emoji
     else if (ic && m) ic.innerHTML = `<span style="font-size:20px;line-height:1">${esc(m[1])}</span>`;
-    else if (ic && text.startsWith("▥")) { ic.innerHTML = `<ha-icon icon="mdi:barcode-scan"></ha-icon>`; if (h) h.textContent = text.replace(/^▥\s*/, ""); }
+    else if (ic && text.startsWith("")) { ic.innerHTML = `<ha-icon icon="mdi:barcode-scan"></ha-icon>`; if (h) h.textContent = text.replace(/^\s*/, ""); }
     return true;
   }
 
@@ -6714,16 +6714,16 @@ class EinkaufslisteCard extends HTMLElement {
     else if (!item.store_id && this._activeTab !== "none") meta.push(this._egalChip(item)); // überall zu haben
     // Reihenfolge unter dem Namen: Geschäft · Notiz · Barcode · wer eingetragen · wer abgehakt · (Rezept, Zeit)
     if (item.note && v.note) meta.push(this._noteChip(item.name, item.note));
-    if (item.own_note && v.own_note) meta.push(`<span class="inote iown" title="Eigene Notiz – bleibt beim Produkt">${esc(item.own_note)}</span>`);
-    if (!item.checked && item.from_offer && item.orig?.name) meta.push(`<span class="iinstead" title="Dein ursprüngliches Produkt ist abgehakt – es kommt zurück, wenn das Angebot ohne Kauf endet">↩️ <span>statt</span> <span translate="no">${esc(item.orig.name)}</span></span>`); // „statt Kaffee“
+    if (item.own_note && v.own_note) meta.push(`<span class="inote iown" title="Eigene Notiz">${esc(item.own_note)}</span>`);
+    if (!item.checked && item.from_offer && item.orig?.name) meta.push(`<span class="iinstead" title="Ursprüngliches Produkt abgehakt">↩️ <span>statt</span> <span translate="no">${esc(item.orig.name)}</span></span>`); // „statt Kaffee“
     const gone = item.gone_at ? new Date(item.gone_at) : null; // war nicht da (wird nicht mehr gebraucht)
-    if (gone && !item.checked) meta.push(`<span class="iout igone" title="Gab's nicht – wird am ${fmtDay(new Date(gone.getTime() + 2 * DAY))} ohne Kauf abgehakt">war nicht da (${WD_SHORT[pyWd(gone)]})</span>`);
-    else if (gone) meta.push(`<span class="iout igone" title="Gab's nicht – ohne Kauf erledigt">war nicht da</span>`);
+    if (gone && !item.checked) meta.push(`<span class="iout igone" title="Nicht verfügbar. Wird am ${fmtDay(new Date(gone.getTime() + 2 * DAY))} ohne Kauf abgehakt">war nicht da (${WD_SHORT[pyWd(gone)]})</span>`);
+    else if (gone) meta.push(`<span class="iout igone" title="Nicht verfügbar. ohne Kauf erledigt">war nicht da</span>`);
     else if (v.out && !item.checked && item.out_at && Date.now() - new Date(item.out_at) < 3 * DAY)
       meta.push(`<span class="iout" title="Beim letzten Einkauf nicht bekommen">⇄ war aus (${WD_SHORT[pyWd(new Date(item.out_at))]})</span>`);
     const pk = this._pk(item.name, item.note);
     const codes = this._barcodesOf(pk);
-    if (v.barcode && codes.length && !this._shopMode) meta.push(`<span class="bc" title="Barcode hinterlegt: ${esc(codes.join(", "))}">▥</span>`);
+    if (v.barcode && codes.length && !this._shopMode) meta.push(`<span class="bc" title="Barcode hinterlegt: ${esc(codes.join(", "))}"></span>`);
     const off = item.offer;
     let offBtn = "";
     if (!v.offer) { /* Angebote ausgeblendet */ } else if (!item.checked && off && off.p != null && !off.expired) meta.unshift(`<span class="offinfo" data-ecolor="#f9a825" title="${esc(off.r || "")}">${this._offerLabel(off)}</span>${this._offerLink(off, true)}`); // eigenes Feld: Preis und Tag, ganz vorn
@@ -6741,9 +6741,9 @@ class EinkaufslisteCard extends HTMLElement {
     if (this._shopMode && !offBtn && v.photo && this._hasPhoto(this._pk(item.name, item.note))) { // Laden-Modus: Foto-Symbol steht dort, wo sonst das Angebotszeichen war (gleiche Größe)
       offBtn = `<button class="iconbtn offtag shopphoto" data-act="photo-view" data-name="${esc(this._pk(item.name, item.note))}" title="Foto ansehen"><ha-icon icon="${this._photoIcon(this._pk(item.name, item.note))}"></ha-icon></button>`;
     }
-    // ✍️ Wer & wann: „✍️ Anna, Mo.“ (heute: „vor 5 Min“)
+    // Wer & wann: „ Anna, Mo.“ (heute: „vor 5 Min“)
     const when = c.show_dates && v.added_at && !item.checked && !this._shopMode && item.added_at ? fmtWhen(item.added_at) : "";
-    if (c.show_added_by && v.added_by && item.added_by) meta.push(`<span title="Eingetragen von"><span translate="no">✍️ ${esc(this._who(item.added_by))}</span>${when ? `, <span>${when}</span>` : ""}</span>`);
+    if (c.show_added_by && v.added_by && item.added_by) meta.push(`<span title="Eingetragen von"><span translate="no"> ${esc(this._who(item.added_by))}</span>${when ? `, <span>${when}</span>` : ""}</span>`);
     else if (when) meta.push(`<span>${when}</span>`);
     if (c.show_dates && v.checked_by && item.checked && !gone) { // antippen zeigt auch, wann abgehakt wurde
       const at = item.checked_at ? new Date(item.checked_at) : null;
@@ -7038,11 +7038,11 @@ class EinkaufslisteCard extends HTMLElement {
         <select id="edFor" title="Für">${this._personOptions(item.for_whom)}</select>
         ${item.note ? `${this._noteIsOwn(item.name, item.note) ? `<input class="full" id="edNote" value="${esc(item.note)}" placeholder="Notiz">` : `<input type="hidden" id="edNote" value="${esc(item.note)}">`}` : `<input type="hidden" id="edNote" value="">`}
         ${(item.note && this._noteIsOwn(item.name, item.note) ? `<input type="hidden" id="edOwn" value="${esc(item.own_note || "")}">` : `<input class="full" id="edOwn" value="${esc(item.own_note || "")}" maxlength="120" placeholder="Notiz" title="Bleibt beim Produkt">${this._tplChipsHtml(item.own_note || "")}`)}
-        <input class="full" id="edAliases" value="${esc(this._itemAliases(item).join(", "))}" data-orig="${esc(this._itemAliases(item).join(", "))}" placeholder="Spitznamen" title="Wer so etwas eintippt, landet bei diesem Produkt">
+        <input class="full" id="edAliases" value="${esc(this._itemAliases(item).join(", "))}" data-orig="${esc(this._itemAliases(item).join(", "))}" placeholder="Spitznamen">
         <select id="edStore">${this._selectOptions(d.stores, item.store_id, "Egal wo")}</select>
         <select id="edCat">${this._selectOptions(d.categories, item.category_id, "Ohne Kategorie")}</select>
         ${this._notInHtml(item)}
-        <label class="full favrow" title="Mit dem ★-Knopf unter dem Eingabefeld kommen alle Favoriten auf einmal auf die Liste"><input type="checkbox" class="swchk" id="edFav" ${this._isFav(this._pk(item.name, item.note)) ? "checked" : ""} data-orig="${this._isFav(this._pk(item.name, item.note)) ? 1 : 0}"> ★ Favorit</label>
+        <label class="full favrow"><input type="checkbox" class="swchk" id="edFav" ${this._isFav(this._pk(item.name, item.note)) ? "checked" : ""} data-orig="${this._isFav(this._pk(item.name, item.note)) ? 1 : 0}"> ★ Favorit</label>
         <div class="full photorow">
           <button type="button" class="btn" data-act="photo-take" data-name="${esc(this._pk(item.name, item.note))}" ${this._photoCount(this._pk(item.name, item.note)) >= 6 ? "disabled" : ""}><ha-icon icon="mdi:camera-plus-outline"></ha-icon>${this._photoCount(this._pk(item.name, item.note)) >= 6 ? "Fotos voll (6/6)" : this._hasPhoto(this._pk(item.name, item.note)) ? "Foto dazu" : "Foto"}</button>
           ${this._hasAppScanner() ? `<button type="button" class="btn" data-act="barcode-assign" data-id="${item.id}"><ha-icon icon="mdi:barcode-scan"></ha-icon>Barcode zuordnen</button>` : ""}
@@ -7106,7 +7106,7 @@ class EinkaufslisteCard extends HTMLElement {
         </select></div>
       ${own ? `<div class="catordlist">${this._data.categories.map((c) => `<label class="catord"><input type="checkbox" data-catset="${esc(c.id)}" data-store="${esc(store.id)}" ${store.cats.includes(c.id) ? "checked" : ""}><ha-icon icon="${esc(c.icon || "mdi:tag-outline")}"></ha-icon><span class="grow" translate="no">${esc(c.name)}</span></label>`).join("")}</div>
       <div class="srow"><input class="grow" id="catSetNew" placeholder="Neue Kategorie nur hier …" maxlength="40"><button type="button" class="btn" data-act="catset-new" data-store="${esc(store.id)}"><ha-icon icon="mdi:plus"></ha-icon>Neu</button></div>
-      <p class="hint">Nur angehakte Kategorien gibt es in diesem Geschäft: in der Liste dieses Reiters und beim Kategorie-Ändern. Artikel aus einer abgewählten Kategorie stehen hier unter „Ohne Kategorie“ (ihre Kategorie selbst bleibt unverändert). „Neu“ legt eine Kategorie an und hakt sie nur für dieses Geschäft an.</p>` : ""}
+      <p class="hint">Nur angehakte Kategorien gibt es in diesem Geschäft: in der Liste dieses Reiters und beim Kategorie-Ändern. Artikel aus einer abgewählten Kategorie stehen hier unter „Ohne Kategorie“. „Neu“ legt eine Kategorie an und hakt sie nur für dieses Geschäft an.</p>` : ""}
     </div>`;
   }
 
@@ -7194,7 +7194,7 @@ class EinkaufslisteCard extends HTMLElement {
 
     if (!open.length) {
       html.push(`<div class="empty"><ha-icon icon="mdi:cart-check"></ha-icon>${
-        items.length ? "Alles im Korb – nix mehr offen! " : "Noch nichts auf der Liste. Tipp oben rein, was fehlt! ✍️"}</div>`);
+        items.length ? "Alles im Korb" : "Noch nichts auf der Liste."}</div>`);
     } else {
       html.push(this._groupedHtml(open, row, byName).replace(/ghead subhead/g, "ghead"));
     }
@@ -7450,7 +7450,7 @@ ${S(".pw.l3 .pr")}{padding:1.5px 5px;gap:7px}${S(".pw.l3 .pm")}{font-size:10.5px
         for (const st of d.stores || []) { const n = open.filter((i) => i.store_id === st.id).length; if (n) rows.push({ id: st.id, name: st.name, n, color: st.color || "#888" }); }
         const loose = open.filter((i) => !i.store_id || !this._store(i.store_id)).length;
         if (loose) rows.push({ id: "none", name: elT("Ohne Geschäft"), n: loose, color: "#888" });
-        body.innerHTML = `<div style="font:600 16px Roboto,sans-serif;margin:2px 0 6px">${esc(elT("Welches Geschäft?"))}</div>
+        body.innerHTML = `<div style="font:600 16px Roboto,sans-serif;margin:2px 0 6px">${esc(elT("Geschäft"))}</div>
           <div class="prchoice">${rows.map((r) => `<button type="button" class="btn" data-pr="${esc(r.id)}"><span style="width:10px;height:10px;border-radius:50%;background:${esc(r.color)};flex:none"></span><span translate="no">${esc(r.name)}</span><span class="n">${r.n}</span></button>`).join("")}</div>
           <div style="margin-top:8px"><button type="button" class="btn" data-prhow>${esc(elT("◀ Zurück"))}</button></div>`;
         body.querySelectorAll("[data-pr]").forEach((b) => { b.onclick = () => (mode === "qr" ? qr(b.dataset.pr) : show(b.dataset.pr)); });
@@ -7723,7 +7723,7 @@ ${S(".pw.l3 .pr")}{padding:1.5px 5px;gap:7px}${S(".pw.l3 .pm")}{font-size:10.5px
         <ol>
           <li><span>Deine Geschäfte ansehen und anpassen</span><button class="tipbtn" data-act="wizard-go" data-to="stores">Öffnen</button></li>
           <li><span>Ein Geschäft mit dem Standort verknüpfen (optional)</span><button class="tipbtn" data-act="wizard-go" data-to="stores">Öffnen</button></li>
-          <li><span>Das erste Produkt eintragen</span><button class="tipbtn" data-act="wizard-go" data-to="add">✍️ Los</button></li>
+          <li><span>Das erste Produkt eintragen</span><button class="tipbtn" data-act="wizard-go" data-to="add"> Los</button></li>
           <li><span>Die Anleitung durchblättern</span><button class="tipbtn" data-act="wizard-go" data-to="guide">Lesen</button></li>
         </ol>
         <div class="btnrow"><button class="btn" data-act="wizard-done">Fertig – nicht mehr zeigen</button></div>`;
@@ -7781,12 +7781,12 @@ ${S(".pw.l3 .pr")}{padding:1.5px 5px;gap:7px}${S(".pw.l3 .pm")}{font-size:10.5px
     const next = new Date(s.next_cleanup);
     f.innerHTML = skipTab ? `<ha-icon icon="mdi:broom"></ha-icon><span>Hier wird nicht automatisch aufgeräumt – alles bleibt offen</span>`
       : (s.cleanup_on === false ? `<ha-icon icon="mdi:broom"></ha-icon><span>Automatisches Aufräumen ist aus</span>`
-      : `<ha-icon icon="mdi:broom"></ha-icon><span>Nächstes Aufräumen: <b>${fmtDay(next)} ${s.cleanup_time}</b> – was ${s.min_age_days} Tage oder länger drauf steht, wird abgehakt</span>`);
+      : `<ha-icon icon="mdi:broom"></ha-icon><span>Nächstes Aufräumen: <b>${fmtDay(next)} ${s.cleanup_time}</b></span>`);
     // Ansicht + Anleitung unter der Karte (Offline-App: dort in ihrer eigenen Knopfreihe neben „Abmelden“)
     const fb = this.$("footBtns");
     if (fb) {
       fb.hidden = !!window.__elOfflineApp || !!this._page; // auf Seiten (Gar-Zeiten, Fotos, Karten …) keine Knöpfe unten
-      if (!fb.hidden) fb.innerHTML = shop ? `<button type="button" class="${this._speaking ? "on" : ""}" data-act="speak" title="Die offenen Artikel vorlesen (nochmal antippen = Stopp)">${this._speaking ? "⏹ Stopp" : "Vorlesen"}</button>` : `<button type="button" class="${this._myViewOpen ? "on" : ""}" data-act="myview" title="Meine Ansicht – was ich beim Artikel sehe (nur für mich, ohne PIN)">Ansicht</button><button type="button" class="${this._speaking ? "on" : ""}" data-act="speak" title="Die offenen Artikel vorlesen (nochmal antippen = Stopp)">${this._speaking ? "⏹ Stopp" : "Vorlesen"}</button><button type="button" data-act="guide" title="Anleitung fürs Einkaufen und die Rezepte">Anleitung</button>`;
+      if (!fb.hidden) fb.innerHTML = shop ? `<button type="button" class="${this._speaking ? "on" : ""}" data-act="speak" title="Die offenen Artikel vorlesen (nochmal antippen = Stopp)">${this._speaking ? "Stopp" : "Vorlesen"}</button>` : `<button type="button" class="${this._myViewOpen ? "on" : ""}" data-act="myview" title="Meine Ansicht – was ich beim Artikel sehe (nur für mich, ohne PIN)">Ansicht</button><button type="button" class="${this._speaking ? "on" : ""}" data-act="speak" title="Die offenen Artikel vorlesen (nochmal antippen = Stopp)">${this._speaking ? "Stopp" : "Vorlesen"}</button><button type="button" data-act="guide" title="Anleitung fürs Einkaufen und die Rezepte">Anleitung</button>`;
     }
   }
 
@@ -7876,7 +7876,7 @@ ${S(".pw.l3 .pr")}{padding:1.5px 5px;gap:7px}${S(".pw.l3 .pm")}{font-size:10.5px
       btnB.title = btnB.ariaLabel = deeper ? "Zurück" : "Schließen";
     }
   }
-  _renderSettings() { // danach Kopfzeile (🧑‍, ✕/←) nachziehen – beim Antippen eines Bereichs wird nur dieser Teil neu gebaut
+  _renderSettings() { // danach Kopfzeile (, ✕/←) nachziehen – beim Antippen eines Bereichs wird nur dieser Teil neu gebaut
     if (this._ds) { this._ds.pending = true; return; } // ⠿ beim Ziehen nicht neu zeichnen (sonst reißt das Ziehen ab) – kommt danach
     try { return this._renderSettingsInner(); } finally { this._syncRecipesBtn(); }
   }
@@ -8159,7 +8159,7 @@ ${(() => {
         <div class="btnrow"><button class="btn primary" data-act="app-copy"><ha-icon icon="mdi:content-copy"></ha-icon>Kopieren</button></div>
         <p class="hint">Kopieren, im Handy-Browser einfügen, fertig. Die Adresse funktioniert zu Hause und unterwegs.</p>`
           : `<p class="hint">Home Assistant kennt keine https-Adresse für unterwegs. Mit <b>Nabu Casa</b> (Einstellungen → Home Assistant Cloud → Fernzugriff) oder einer eigenen https-Adresse (Einstellungen → System → Netzwerk) klappt es.</p>
-        <p class="hint">✍️ <b>Selbst eintippen:</b> Hast du eine eigene externe Adresse, tippe sie im Handy-Browser ein und hänge <code>/einkaufsliste/app/</code> an – also <code>https://mein-zuhause.de/einkaufsliste/app/</code>.</p>`}` },
+        <p class="hint"> <b>Selbst eintippen:</b> Hast du eine eigene externe Adresse, tippe sie im Handy-Browser ein und hänge <code>/einkaufsliste/app/</code> an – also <code>https://mein-zuhause.de/einkaufsliste/app/</code>.</p>`}` },
       { key: "notetpl", icon: "mdi:text-box-multiple-outline", title: "Notiz-Vorlagen", info: (this._data.settings?.note_templates || []).slice(0, 3).join(", ") || "keine", html: () => `
         <p class="hint">Kleine Knöpfe unter dem <b>Eigene Notiz</b>-Feld (beim Eintragen, beim Bearbeiten und im Katalog): ein Tipp setzt den Text ein. Ein Text pro Zeile. Gilt für alle Geräte.</p>
         <textarea id="tplText" rows="8" placeholder="Bio&#10;ohne Laktose&#10;große Packung">${esc((this._data.settings?.note_templates || []).join("\n"))}</textarea>
@@ -8189,22 +8189,22 @@ ${(() => {
         <p class="hint">Der Schalter gilt für alle. Ist es an, sehen und pflegen es alle in der Familie – den-Knopf oben in der Karte und hier im Verlauf.</p>
         ${this._data.settings?.spend ? `<div class="btnrow"><button class="btn" data-act="spend"><ha-icon icon="mdi:open-in-new"></ha-icon>Öffnen</button></div>
         ${this._swHtml("spend-auto-toggle", !!this._data.settings?.spend_auto, "Automatisch fragen", "wenn alles abgehakt ist")}
-        <p class="hint">Wenn alles auf der Liste abgehakt ist, geht der Einkauf-eintragen-Dialog von selbst auf – mit dem Geschäft schon ausgewählt. Gilt für alle.</p>` : ""}
+        <p class="hint">Wenn alles auf der Liste abgehakt ist, geht der Einkauf-eintragen-Dialog von selbst auf. Gilt für alle.</p>` : ""}
         <p class="hint">Ausschalten versteckt nur die Anzeige – die bisherigen Einträge bleiben gespeichert.</p>` },
-      ...(window.__elOfflineApp ? [{ key: "theme", icon: "mdi:theme-light-dark", title: "Hell / Dunkel", info: { light: "Hell", dark: "🌙 Dunkel" }[elAppTheme()] || " Automatisch", html: () => `
-        <p class="hint">Nur für die Offline-App auf diesem Gerät. „Automatisch“ richtet sich nach dem Handy – so wie Home Assistant auch.</p>
-        <div class="btnrow themebtns">${[["auto", " Automatisch"], ["light", "Hell"], ["dark", "🌙 Dunkel"]].map(([v, l]) =>
+      ...(window.__elOfflineApp ? [{ key: "theme", icon: "mdi:theme-light-dark", title: "Hell / Dunkel", info: { light: "Hell", dark: "Dunkel" }[elAppTheme()] || " Automatisch", html: () => `
+        <p class="hint">Nur für die Offline-App auf diesem Gerät. „Automatisch“ richtet sich nach dem Handy.</p>
+        <div class="btnrow themebtns">${[["auto", " Automatisch"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) =>
           `<button class="btn ${elAppTheme() === v ? "primary" : ""}" data-act="app-theme" data-v="${v}">${l}</button>`).join("")}</div>` }] : []),
       { key: "labels", icon: "mdi:format-text", title: "Beschriftungen", info: this._data.settings?.labels ? "an – für alle" : "aus", html: () => `
         ${this._swHtml("labels-toggle", !!this._data.settings?.labels, "Beschriftungen anzeigen")}
-        <p class="hint">Zeigt unter den kleinen Icons (① Menge, Notiz, Aus Foto …) einen kurzen Text. Handys haben ja keine Tooltips. Der Schalter gilt für <b>alle</b> – auf allen Handys, im Dashboard und in der App. Auch ohne den Schalter gilt: <b>Länger auf ein Icon drücken</b> zeigt kurz, was es macht.</p>
+        <p class="hint">Zeigt unter den kleinen Icons einen kurzen Text. Der Schalter gilt für <b>alle</b></p>
 ` },
       { key: "pin", icon: this._data.settings?.pin ? "mdi:lock-outline" : "mdi:lock-open-variant-outline", title: "Schutz", info: this._data.settings?.pin ? "PIN ist an" : "PIN fürs Zahnrad", html: () => this._pinHtml() },
       { key: "log", icon: "mdi:history", title: "Verlauf", info: "wer, wann, was, wie", html: () => this._logSectionHtml() },
       { key: "cleanup", icon: "mdi:broom", title: "Aufräumen", info: s.cleanup_on === false ? "automatisch: aus" : `${WD_SHORT[s.cleanup_weekday]} ${s.cleanup_time} Uhr`, html: () => `
         <div class="xaccs">
         ${this._acc("clean", "auto", "mdi:calendar-sync", "#43a047", "Automatisch aufräumen", s.cleanup_on === false ? "aus" : `${WD_LONG[s.cleanup_weekday]} um ${s.cleanup_time} Uhr`, `
-        <p class="hint">Einmal pro Woche hakt die Liste von selbst alte Artikel ab. Gelöscht wird nichts – du kannst sie später mit einem Tipp wieder auf die Liste nehmen. Gilt für alle.</p>
+        <p class="hint">Einmal pro Woche hakt die Liste von selbst alte Artikel ab.</p>
         ${this._swHtml("cleanup-toggle", s.cleanup_on !== false, "Automatisch aufräumen")}
         ${s.cleanup_on === false ? "" : `
         <div class="srow"><ha-icon class="prev" icon="mdi:calendar-week"></ha-icon><select class="grow" id="clDay" title="Aufräum-Tag">${WD_LONG.map((w, i) => `<option value="${i}" ${i === s.cleanup_weekday ? "selected" : ""}>${w}</option>`).join("")}</select></div>
@@ -8516,7 +8516,7 @@ ${(() => {
   // Aufklapper-Kasten (Import „Aus anderen Apps“, Aufräumen): immer nur einer pro Gruppe g offen
   _acc(g, k, icon, color, title, sub, inner) {
     const on = (this._accOpen || {})[g] === k;
-    const emo = { "mdi:sync": "", "mdi:import": "", "mdi:clipboard-text-outline": "", "mdi:file-delimited-outline": "", "mdi:calendar-sync": "", "mdi:broom": "", "mdi:delete-sweep-outline": "", "mdi:delete-forever-outline": "", "mdi:nuke": "", "mdi:format-text": "", "mdi:check": "✓️", "mdi:format-size": "", "mdi:view-dashboard-outline": "", "mdi:eye-outline": "", "mdi:download": "⬇️", "mdi:backup-restore": "", "mdi:cloud-download-outline": "", "mdi:sync-circle": "", "mdi:information-outline": "🛈", "mdi:email-edit-outline": "✉️", "mdi:chart-donut": "", "mdi:speedometer": "", "mdi:meditation": "", "mdi:palette-outline": "", "mdi:map-marker-outline": "", "mdi:clock-outline": "", "mdi:format-list-bulleted": "", "mdi:tag-outline": "" }[icon] || "";
+    const emo = { "mdi:sync": "", "mdi:import": "", "mdi:clipboard-text-outline": "", "mdi:file-delimited-outline": "", "mdi:calendar-outline": "", "": "", "": "", "mdi:delete-forever-outline": "", "": "", "mdi:format-text": "", "mdi:check": "✓️", "mdi:format-size": "", "mdi:view-dashboard-outline": "", "mdi:eye-outline": "", "mdi:download-outline": "⬇️", "": "", "mdi:cloud-download-outline": "", "mdi:sync-circle": "", "mdi:information-outline": "🛈", "mdi:email-edit-outline": "", "mdi:chart-donut": "", "mdi:speedometer": "", "mdi:meditation": "", "mdi:palette-outline": "", "mdi:map-marker-outline": "", "mdi:clock-outline": "", "mdi:format-list-bulleted": "", "mdi:tag-outline": "" }[icon] || "";
     // exakt die gleichen Bauteile wie die Hauptgruppen der Einstellungen (lgbox / lgroup / gem) – sieht darum überall genau so aus wie sie
     return `<div class="lgbox xacc ${on ? "open" : ""}" data-k="${k}"><button type="button" class="lgroup xacc-h" data-act="acc-toggle" data-g="${g}" data-k="${k}" aria-expanded="${on}"><span class="gem" style="--gc:${color}">${emo}</span><span class="grow"><b>${title}</b><small>${sub}</small></span><ha-icon class="chev" icon="mdi:chevron-down"></ha-icon></button><div class="xacc-b" ${on ? "" : "hidden"}>${inner}</div></div>`;
   }
@@ -8680,7 +8680,7 @@ ${(() => {
     if (!it) return false;
     return !!it.basic || this._basicHit(it.name);
   }
-  //Einstellungen Einstellungen → Rezepte → Grundvorrat
+  //Einstellungen → Rezepte → Grundvorrat
   _basicsHtml() {
     const st = this._data?.settings || {};
     const pantry = (st.ai_pantry || []).filter((x) => !(st.basics || []).some((b) => b.toLowerCase() === x.toLowerCase()));
@@ -8834,7 +8834,7 @@ ${(() => {
     const intro = `<p class="hint">„Was kann ich kochen?“: Du schreibst auf, was du da hast (auch Dinge, die nicht im Katalog stehen) – ein <b>KI-Assistent aus Home Assistant</b> schlägt Gerichte vor. Das Fehlende kommt mit einem Tipp auf die Einkaufsliste, oder das Gericht wird als Rezept gespeichert. Der Knopf sitzt oben bei den <b>Rezepten</b>, links neben den Gar-Zeiten.</p>
       <p class="hint">Dafür gehen die <b>Namen der Zutaten</b> an den Assistenten, den du hier wählst – bei einem Cloud-Assistenten also ins Internet, bei einem lokalen geht <b>das ganze Foto</b> an den Assistenten. Bei eingeschaltetem <b>Datenschutz</b> geht nichts raus. Die Antworten einer KI können falsch sein – bitte kurz prüfen.</p>`;
     if (!admin) return `${intro}<p><b>${on ? "KI-Kochen ist an." : "KI-Kochen ist aus."}</b> Ein Admin kann es hier ändern.</p>`;
-    if (!agents.length) return `${intro}<p class="hint">In Home Assistant ist noch kein Assistent eingerichtet. Unter Einstellungen → Geräte &amp; Dienste z. B. <b>OpenAI</b>, <b>Google Generative AI</b>, <b>Anthropic</b> oder <b>Ollama</b> hinzufügen – danach taucht er hier auf.</p>`;
+    if (!agents.length) return `${intro}<p class="hint">In Home Assistant ist noch kein Assistent eingerichtet. Unter Einstellungen → Geräte &amp; Dienste hinzufügen.</p>`;
     return `${intro}<p><b>${on ? "KI-Kochen ist an." : "KI-Kochen ist aus."}</b></p>
       <div class="srow"><ha-icon class="prev" icon="mdi:robot-outline"></ha-icon><select class="grow" id="aiAgent">
       ${cur ? "" : `<option value="" selected>Assistent wählen …</option>`}${agents.map((a) => `<option value="${esc(a)}" ${a === cur ? "selected" : ""}>${esc(this._hass.states[a]?.attributes?.friendly_name || a)}</option>`).join("")}
@@ -9045,10 +9045,10 @@ ${(() => {
       <p class="hint"><b>Aus Grocy</b>: Holt deine Produkte aus Grocy in den Katalog – <b>Name</b>, <b>Barcodes</b> und die <b>Produktgruppe</b> (wird zur Kategorie). Lagerbestand, Haltbarkeit und Standorte bleiben draußen. Was es hier schon gibt, wird nicht überschrieben.</p>
       <ul class="hint xferfmt">
         <li>In Grocy: oben rechts auf deinen Benutzer → <b>API-Schlüssel verwalten</b> → neuen Schlüssel anlegen und kopieren.</li>
-        <li>Die Adresse ist die, mit der du Grocy im Browser öffnest, z. B. <code>http://192.168.1.20:9283</code>. Home Assistant muss Grocy erreichen können.</li>
+        <li>Brwseradresse von Grocy</code>. Home Assistant muss Grocy erreichen können.</li>
         <li>Bei der einmaligen Abfrage wird der Schlüssel <b>nicht gespeichert</b>. Nur wenn du unten den <b>Dauerabgleich</b> einschaltest, legt Home Assistant ihn auf dem Server ab – nie auf Handys, nie in Sicherungen.</li>
       </ul>
-      <div class="srow"><ha-icon class="prev" icon="mdi:web"></ha-icon><input class="grow" id="grocyUrl" value="${esc(url)}" placeholder="Grocy-Adresse, z. B. http://192.168.1.20:9283" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="srow"><ha-icon class="prev" icon="mdi:web"></ha-icon><input class="grow" id="grocyUrl" value="${esc(url)}" placeholder="Grocy-Adresse" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="srow"><ha-icon class="prev" icon="mdi:key-outline"></ha-icon><input class="grow" id="grocyKey" type="password" value="${esc(this._grocyKey || "")}" placeholder="API-Schlüssel" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="btnrow"><button class="btn primary" data-act="grocy-fetch"><ha-icon icon="mdi:cloud-download-outline"></ha-icon>Produkte holen</button></div>
       <div id="grocyOut">${this._grocyOutHtml()}</div>
@@ -9142,7 +9142,7 @@ ${(() => {
     return `
       <p class="hint"><b>${g.rows.length}</b> Produkte gefunden${already ? ` – ${already} davon gibt es hier schon (nicht angehakt)` : ""}${g.inactive ? ` · ${g.inactive} inaktive übersprungen` : ""}${g.bad_codes ? ` · ${g.bad_codes} Barcodes ohne Ziffern/zu kurz übersprungen` : ""}.</p>
       <div class="btnrow"><button class="btn" data-act="grocy-all" data-on="1">Alle anhaken</button><button class="btn" data-act="grocy-all" data-on="0">Keine</button></div>
-      <div class="grocylist">${shown.map((r) => `<label class="grocyrow ${r.exists ? "have" : ""}"><input type="checkbox" data-act="grocy-pick" data-gid="${esc(r.id)}" ${g.on.has(r.id) ? "checked" : ""}><span class="grow"><b translate="no">${esc(r.name)}</b>${r.group ? ` <small translate="no">· ${esc(r.group)}</small>` : ""}</span>${r.barcodes.length ? `<small title="Barcodes">▥ ${r.barcodes.length}</small>` : ""}${r.exists ? `<small>schon da</small>` : ""}</label>`).join("")}</div>
+      <div class="grocylist">${shown.map((r) => `<label class="grocyrow ${r.exists ? "have" : ""}"><input type="checkbox" data-act="grocy-pick" data-gid="${esc(r.id)}" ${g.on.has(r.id) ? "checked" : ""}><span class="grow"><b translate="no">${esc(r.name)}</b>${r.group ? ` <small translate="no">· ${esc(r.group)}</small>` : ""}</span>${r.barcodes.length ? `<small title="Barcodes">${r.barcodes.length}</small>` : ""}${r.exists ? `<small>schon da</small>` : ""}</label>`).join("")}</div>
       ${g.rows.length > shown.length ? `<p class="hint">… und ${g.rows.length - shown.length} weitere, hier nicht angezeigt – sie werden mit übernommen, solange sie angehakt sind (Standard: alle neuen).</p>` : ""}
       <label class="favrow"><input type="checkbox" id="grocyCats" data-act="grocy-cats" ${g.makeCats ? "checked" : ""}> Produktgruppen als Kategorien anlegen, falls es sie hier noch nicht gibt</label>
       <div class="btnrow"><button class="btn primary" data-act="grocy-go" id="grocyGo" ${n ? "" : "disabled"}><ha-icon icon="mdi:import"></ha-icon>${n} Produkte übernehmen</button></div>`;
@@ -9284,8 +9284,8 @@ ${(() => {
     let cls = "ok", icon = "", title = "Alles in Ordnung", sub = "Keine kaputten Einträge gefunden.", sec = "check";
     if (n < 0) { cls = "wait"; icon = ""; title = "Konnte nicht prüfen"; sub = "Tippen, um es noch einmal zu versuchen."; }
     else if (n > 5) { cls = "bad"; icon = ""; title = `${n} Sachen brauchen einen Blick`; sub = "Tippen – dort kannst du alles reparieren."; }
-    else if (n > 0) { cls = "warn"; icon = "🟡"; title = n === 1 ? "1 kleine Sache gefunden" : `${n} kleine Sachen gefunden`; sub = "Tippen – dort kannst du es reparieren."; }
-    else if (recent) { cls = "warn"; icon = "🟡"; title = recent === 1 ? "1 Fehlermeldung in den letzten 24 Stunden" : `${recent} Fehlermeldungen in den letzten 24 Stunden`; sub = "Tippen, um sie zu lesen."; sec = "errors"; }
+    else if (n > 0) { cls = "warn"; icon = "🟡"; title = n === 1 ? "1 Fehler" : `${n} Fehler`; sub = ""; }
+    else if (recent) { cls = "warn"; icon = "🟡"; title = recent === 1 ? "1 Fehlermeldung in den letzten 24 Stunden" : `${recent} Fehlermeldungen in den letzten 24 Stunden`; sub = ""; sec = "errors"; }
     box.className = `health ${cls}`;
     box.dataset.sec = sec;
     box.innerHTML = `<span style="font-size:1.4em">${icon}</span><span><b>${title}</b><small>${sub}</small></span>`;
@@ -9340,7 +9340,7 @@ ${(() => {
         <select id="logDays" style="width:auto">${[7, 30, 90, 180, 365].map((n) => `<option value="${n}" ${n === days ? "selected" : ""}>${n} Tage</option>`).join("")}</select>
       </div>
       <div class="btnrow"><button class="btn" data-act="log-clear"><ha-icon icon="mdi:delete-sweep-outline"></ha-icon>Verlauf leeren</button></div>
-      <p class="hint">Zeichen: ✍️ in der Karte · ▥ gescannt · Rezept · zusammengelegt · automatisch aufgeräumt · von einer anderen Liste geholt · per E-Mail · Automation/Dienst</p>`;
+      <p class="hint">Zeichen: in der Karte · gescannt · Rezept · zusammengelegt · automatisch aufgeräumt · von einer anderen Liste geholt · per E-Mail · Automation/Dienst</p>`;
   }
 
   // Euer Jahr in Einkäufen: Zahlen holen und als Karten, Balken und Monats-Säulen zeigen
@@ -9376,7 +9376,7 @@ ${(() => {
     if (tab === "items") body = r.items.length ? `<h4>🏆 ${T("Meistgekauft", "Bought most")}</h4>${bar(r.items)}` : empty;
     if (tab === "stores") body = r.stores.length ? `<h4>${T("Einkäufe je Geschäft", "Purchases per store")}</h4>${bar(r.stores.map((x) => [x.name, x.n, x.eur != null ? `${eur(x.eur)} (${x.trips || 0} ${T("Einkäufe", "trips")})` : ""]), "×")}${r.spend ? "" : none(T("Mit dem Einkaufs-Protokoll (Einstellungen → Extras) stehen hier auch die Beträge.", "With the purchase log (Einstellungen → Extras) the amounts show here too."))}` : empty;
     if (tab === "people") body = r.buyers.length || r.adders.length
-      ? `${r.buyers.length ? `<h4>${T("Wer kauft ein (hakt ab)?", "Who shops (checks off)?")}</h4>${bar(r.buyers)}` : ""}${r.adders.length ? `<h4>✍️ ${T("Wer trägt ein?", "Who adds?")}</h4>${bar(r.adders)}` : ""}` : empty;
+      ? `${r.buyers.length ? `<h4>${T("Wer kauft ein (hakt ab)?", "Who shops (checks off)?")}</h4>${bar(r.buyers)}` : ""}${r.adders.length ? `<h4> ${T("Wer trägt ein?", "Who adds?")}</h4>${bar(r.adders)}` : ""}` : empty;
     if (tab === "months") {
       const max = Math.max(1, ...r.months.map((x) => x.n));
       body = r.months.some((x) => x.n || x.eur) ? `<h4>${T("Gekaufte Artikel je Monat", "Items bought per month")}</h4><div class="yrmonths">${r.months.map((x, i) => `<span class="${i === r.months.length - 1 ? "best" : ""}" title="${esc(MS[x.m - 1])} ${x.y}: ${x.n}${r.spend ? ` · ${eur(x.eur)}` : ""}"><i style="height:${Math.round((x.n / max) * 100)}%"></i>${MS[x.m - 1]}</span>`).join("")}</div>
@@ -9443,7 +9443,7 @@ ${(() => {
     return `${chips}
       <div class="yrtop"><div class="yrbig"><b>${r.bought}</b><small>${T("Artikel gekauft", "items bought")}</small></div><div class="yrbig"><b>${r.added}</b><small>${T("Artikel eingetragen", "items added")}</small></div></div>
       ${r.items.length ? `<h4>🏆 ${T("Eure Top-Produkte", "Your top products")}</h4>${bar(r.items)}` : ""}
-      ${r.who.length ? `<h4>✍️ ${T("Wer trägt am meisten ein?", "Who adds the most?")}</h4>${r.who.map(([nm, n], i) => `<div class="yrrow"><span class="nm">${medals[i] || ""} ${esc(nm)}</span><span class="grow"></span><span class="n">${n}×</span></div>`).join("")}` : ""}
+      ${r.who.length ? `<h4> ${T("Wer trägt am meisten ein?", "Who adds the most?")}</h4>${r.who.map(([nm, n], i) => `<div class="yrrow"><span class="nm">${medals[i] || ""} ${esc(nm)}</span><span class="grow"></span><span class="n">${n}×</span></div>`).join("")}` : ""}
       ${r.stores.length ? `<h4>${T("Lieblingsgeschäft", "Favourite store")}</h4>${bar(r.stores)}` : ""}
       ${best ? `<h4>${T("Stärkster Monat", "Busiest month")}: ${esc(best)}</h4>${months}` : ""}
       <p class="hint">${T("Gezählt wird seit", "Counting since")} ${since || "–"}${T(" – die Zahlen sind ungefähr (Rückgängig und Löschen zählen nicht zurück).", " – numbers are approximate (undo and delete do not count back).")}</p>`;
@@ -9502,7 +9502,7 @@ ${(() => {
       && (!f.act || e.a === f.act)
       && (!q || String(e.n || "").toLowerCase().includes(q)));
     if (!list.length) {
-      box.innerHTML = `<p class="hint">${this._logData.entries.length ? "Nichts gefunden – probier einen anderen Filter. " : "Noch nichts passiert. Sobald jemand etwas einträgt, steht es hier. ✍️"}</p>`;
+      box.innerHTML = `<p class="hint">${this._logData.entries.length ? "Nichts gefunden – probier einen anderen Filter. " : "Noch nichts passiert. Sobald jemand etwas einträgt, steht es hier."}</p>`;
       return;
     }
     const max = this._logMax || 150;
@@ -9544,7 +9544,7 @@ ${(() => {
     const opt = (v, l) => `<option value="${esc(v)}" ${v === f ? "selected" : ""}>${l}</option>`;
     return opt("", "Alle Produkte") + opt("~nocat", "Ohne Kategorie") + opt("~nostore", "Ohne Geschäft")
       + opt("~open", "Steht auf der Liste") + opt("~photo", "Mit Foto") + opt("~nophoto", "Ohne Foto")
-      + opt("~barcode", "▥ Mit Barcode") + opt("~nobarcode", "▥ Ohne Barcode") + opt("~old3m", "Seit 3 Monaten nicht gekauft")
+      + opt("~barcode", "Mit Barcode") + opt("~nobarcode", "Ohne Barcode") + opt("~old3m", "Seit 3 Monaten nicht gekauft")
       + `<optgroup label="Geschäft">${d.stores.map((st) => opt(`s:${st.id}`, `${esc(st.name)}`)).join("")}</optgroup>`
       + `<optgroup label="Kategorie">${d.categories.map((c) => opt(`c:${c.id}`, `${esc(c.name)}`)).join("")}</optgroup>`;
   }
@@ -9744,7 +9744,7 @@ ${(() => {
         st ? `<span class="chip" style="--c:${esc(st.color)}">${esc(st.name)}</span>` : "",
         cat ? `<span>${esc(cat.name)}</span>` : "",
         (p.aliases || []).length ? `<span title="Spitznamen">${esc(this._capAliases(p.aliases).join(", "))}</span>` : "",
-        p.barcodes.length ? `<span>▥ ${p.barcodes.length}</span>` : "",
+        p.barcodes.length ? `<span>${p.barcodes.length}</span>` : "",
         p.photos ? `<span class="pphotos" title="Fotos"><ha-icon icon="${p.photos > 1 ? "mdi:image-multiple" : "mdi:image"}"></ha-icon>${p.photos}${p.photos >= 6 ? " (voll)" : ""}</span>` : "", // ein Bild, bei mehreren gestapelte Bilder
         p.open ? `<span>steht drauf</span>` : "",
         this._prodSel === "~old3m" ? `<span>${p.last_bought ? "zuletzt gekauft" : "zuletzt eingetragen"} ${this._prodAgo(p)}</span>` : "",
@@ -9764,7 +9764,7 @@ ${(() => {
           <label class="favrow full" title="Mit dem ★-Knopf unter dem Eingabefeld kommen alle Favoriten auf einmal auf die Liste"><input type="checkbox" class="swchk" id="peFav" ${p.favorite ? "checked" : ""} data-orig="${p.favorite ? 1 : 0}"> ★ Favorit</label>
           ${(() => { const t = Object.entries(this._data.typos || {}).filter(([, r]) => r.toLowerCase() === p.name.toLowerCase()).map(([w]) => w);
             return t.length ? `<div class="bclist" title="Diese Tippfehler korrigiert die Liste von selbst">${t.map((w) => `<span class="bcchip">${esc(w)}<button type="button" class="iconbtn" data-act="typo-forget" data-w="${esc(w)}" title="Vergessen"><ha-icon icon="mdi:close"></ha-icon></button></span>`).join("")}</div>` : ""; })()}
-          ${p.barcodes.length ? `<div class="bclist">${p.barcodes.map((code) => `<span class="bcchip">▥ ${esc(code)}<button type="button" class="iconbtn" data-act="bc-remove" data-code="${esc(code)}" title="Diesen Barcode löschen"><ha-icon icon="mdi:delete-outline"></ha-icon></button></span>`).join("")}</div>` : ""}
+          ${p.barcodes.length ? `<div class="bclist">${p.barcodes.map((code) => `<span class="bcchip">${esc(code)}<button type="button" class="iconbtn" data-act="bc-remove" data-code="${esc(code)}" title="Diesen Barcode löschen"><ha-icon icon="mdi:delete-outline"></ha-icon></button></span>`).join("")}</div>` : ""}
           ${this._prodMerge === p.key ? `<div class="pemerge">
             <span class="hint" style="width:100%">„${esc(p.name)}${p.note ? ` · ${esc(p.note)}` : ""}“ geht in diesem Produkt auf – Artikel, Rezepte, Fotos und Barcodes ziehen mit um, der alte Name wird ein Spitzname:</span>
             <select id="peMerge">${this._products.filter((x) => x.key !== p.key).map((x) => `<option value="${esc(x.key)}">${esc(x.name)}${x.note ? ` · ${esc(x.note)}` : ""}</option>`).join("")}</select>
@@ -10316,7 +10316,7 @@ ${(() => {
         <div id="rHeat"></div>
         <div class="btnrow"><button class="btn" data-act="heat-add"><ha-icon icon="mdi:plus"></ha-icon>Einstellung (Grad, Minuten …)</button></div>
         `)}
-        <p class="hint rhint">Eintragen geht wie in der Liste: Name tippen (mit Vorschlägen), Menge, Eigene Notiz, Spitzname, Foto, ▥ Barcode – dann ✓. „Wie zuletzt“ = Geschäft &amp; Kategorie vom letzten Mal.</p>
+        <p class="hint rhint">Eintragen geht wie in der Liste: Name tippen (mit Vorschlägen), Menge, Eigene Notiz, Spitzname, Foto, Barcode – dann ✓. „Wie zuletzt“ = Geschäft &amp; Kategorie vom letzten Mal.</p>
         <div class="rfoot">
           ${dr.id ? `<button class="btn danger" data-act="recipe-delete" title="Rezept löschen" aria-label="Rezept löschen"><ha-icon icon="mdi:trash-can-outline"></ha-icon></button>` : ""}
           <button class="btn" data-act="recipe-cancel">Abbrechen</button>
@@ -11089,7 +11089,7 @@ ${(() => {
         `<span class="chip" style="--c:${esc(st?.color || "#888")}">${esc(st?.name || "Wie zuletzt")}</span>`,
         this._noteChip(it.name, it.note),
         this._ownChip(it),
-        it.barcode || this._barcodesOf(pk).length ? `<span class="bc">▥</span>` : "",
+        it.barcode || this._barcodesOf(pk).length ? `<span class="bc"></span>` : "",
         this._isBasic(it) ? `<span>EinstellungenGrundvorrat</span>` : "",
         cat ? `<span>${esc(cat.name)}</span>` : "",
       ].filter(Boolean).join("");
@@ -11283,7 +11283,7 @@ ${(() => {
   }
 
   // ---------------------------------------------------------------- Fotos
-  // Neu seit deinem letzten Blick
+  //
   _mySeen() {
     const uid = this._hass?.user?.id;
     return (uid && this._data?.seen?.[uid]) || null;
@@ -11416,7 +11416,7 @@ ${(() => {
   // Eigene Notiz der Zutat (gehört zum Produkt) als Chip – für Rezepte
   _ownChip(it) {
     const t = it.own_note != null ? it.own_note : this._ownNote(it.name, it.note);
-    return t ? `<span class="inote iown" title="Eigene Notiz – bleibt beim Produkt">${esc(t)}</span>` : "";
+    return t ? `<span class="inote iown" title="Eigene Notiz ">${esc(t)}</span>` : "";
   }
 
   _noteChip(name, note) {
@@ -11512,7 +11512,7 @@ ${(() => {
   async _searchPhoto(target) {
     if (!target?.name || this._privacyBlock()) return;
     if (this._hass?.connected === false) { this._toast("Ohne Netz geht die Suche nicht – später nochmal probieren"); return; }
-    if (this._photoCount(target.name) >= 6) { this._toast("Schon 6 Fotos – voll. Erst eins in den Einstellungen Einstellungen löschen."); return; }
+    if (this._photoCount(target.name) >= 6) { this._toast("Schon 6 Fotos – voll. Erst eins in den Einstellungen löschen."); return; }
     const ov = makeOverlay();
     if (!ov.dataset.elpage) ov.style.background = "rgba(0,0,0,.8)";
     ov.innerHTML = `<div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:12px;padding:16px;box-sizing:border-box;background:#222;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.5)">
@@ -11926,25 +11926,6 @@ ${(() => {
     box.hidden = false;
   }
 
-  // Beispiel für das Mengen-Feld, passend zum Produkt: zuletzt benutzte Menge, gemerkte Einheit, sonst eine Stichwort-Schätzung, sonst „2 L“
-  _qtyExample(name) {
-    const eg = EL_LANG === "de" ? "z. B." : "e.g.";
-    const low = String(name || "").trim().toLowerCase();
-    const num = { L: 2, ml: 500, g: 500, kg: 1, x: 6, EL: 2, TL: 1, "Pck.": 2 };
-    const fmt = (u) => (u === "x" ? `${num.x}x` : `${num[u] || 2} ${u}`);
-    if (low) {
-      const h = (this._data?.history || []).find((x) => x.name.toLowerCase() === low);
-      if (h?.qty) return `${eg} ${h.qty}`;
-      const u = (h?.unit && QTY_DEFS.some((d) => d[0] === h.unit) ? h.unit : null) || this._recipeUnit(low);
-      if (u) return `${eg} ${fmt(u)}`;
-      const guess = [["nudel", "500 g"], ["spaghetti", "500 g"], ["haferflocken", "500 g"], ["eier", "10x"], ["milch", "2 L"], ["saft", "1 L"], ["wasser", "6x"],
-        ["öl", "1 L"], ["mehl", "1 kg"], ["zucker", "1 kg"], ["reis", "1 kg"], ["kartoffel", "2 kg"], ["zwiebel", "1 kg"], ["apfel", "1 kg"], ["äpfel", "1 kg"],
-        ["banane", "1 kg"], ["butter", "250 g"], ["käse", "200 g"], ["wurst", "200 g"], ["schinken", "200 g"], ["hack", "500 g"]].find(([k]) => low.includes(k));
-      if (guess) return `${eg} ${guess[1]}`;
-    }
-    return `${eg} 2 L`;
-  }
-
   _curUnit() {
     return this._qtyUnit || unitOf(this.$("inQty").value) || this._learnedUnit() || "x";
   }
@@ -12062,7 +12043,7 @@ ${(() => {
       this._toast("Foto wird gespeichert …");
       const add = target.add ?? this._hasPhoto(target.name); // nie ersetzen, immer dazu
       if (add && this._photoCount(target.name) >= 6) {
-        this._toast("Schon 6 Fotos – voll. Erst eins in den Einstellungen Einstellungen löschen.");
+        this._toast("Schon 6 Fotos – voll. Erst eins in den Einstellungen löschen.");
         return;
       }
       await this._ws({ type: "einkaufsliste/photo/set", name: target.name, data, add: !!add });
@@ -12129,7 +12110,7 @@ ${(() => {
     const row = document.createElement("div");
     Object.assign(row.style, { display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" });
     const bAdd = ovButton("+ Foto dazu"), bDel = ovButton("Dieses löschen"), bClose = ovButton("Schließen", true);
-    // Löschen nur in Einstellungen Einstellungen und im Rezept-Editor – nicht in der Liste und nicht bei der Kochmütze
+    // Löschen nur in Einstellungen und im Rezept-Editor – nicht in der Liste und nicht bei der Kochmütze
     const canDelete = this._view === "settings" || this._view === "recipe";
     // ↔️ Reihenfolge und ★ Hauptfoto – auch nur dort, wo man ändern darf
     const bLeft = ovButton("◀ nach vorne"), bMain = ovButton("★ Als Hauptfoto"), bRight = ovButton("nach hinten ▶");
@@ -12153,7 +12134,7 @@ ${(() => {
       cap.textContent = label + (idx === 0 && n > 1 ? " · ★ Hauptfoto" : "");
       bAdd.style.display = n >= 6 ? "none" : "";
       // Foto-Grenze sichtbar machen
-      full.textContent = n >= 6 ? `${n}/6 – voll. Für ein neues Foto erst eins löschen${canDelete ? "" : " (in den Einstellungen Einstellungen)"}.` : "";
+      full.textContent = n >= 6 ? `${n}/6 – voll. Für ein neues Foto erst eins löschen${canDelete ? "" : " (in den Einstellungen)"}.` : "";
       full.style.display = n >= 6 ? "" : "none";
       sort.style.display = canDelete && n > 1 ? "flex" : "none";
       bLeft.style.display = idx > 0 ? "" : "none";
@@ -12245,19 +12226,19 @@ ${(() => {
       const [from, to] = range();
       let body;
       if (cur === "add") {
-        body = `${autoAsk ? `<p class="sp-hint"><b> Alles abgehakt – Einkauf eintragen?</b></p>` : ""}<p class="sp-hint">Nach dem Einkauf: Wo warst du und wie viel hat es gekostet? Wer und wann trägt die Liste selbst ein.</p>
+        body = `${autoAsk ? `<p class="sp-hint"><b> Einkauf eintragen?</b></p>` : ""}
           <label class="sp-l">Geschäft</label>
           <select id="spStore">${stores.map((st) => opt(st.id, st.name, start)).join("")}</select>
           <label class="sp-l">${esc(elT("Betrag in {}").replace("{}", elCurSym()))}</label>
-          <input id="spAmount" inputmode="decimal" placeholder="${esc(elT("z. B. {}").replace("{}", elNum(23.4)))}" autocomplete="off">
+          <input id="spAmount" inputmode="decimal"
           <div class="sp-row" style="margin-top:8px"><button class="sp-q" data-sp="scan" style="flex:1">Kassenbon lesen</button><button class="sp-q" data-sp="pdf" style="flex:1"> PDF einlesen</button></div>
           <input type="file" id="spPdf" accept="application/pdf,.pdf" hidden>
           <div class="sp-row" id="spAlts" style="margin-top:6px" hidden></div>
-          <div class="sp-hint" id="spBon">${bon ? "📎 Bon-Foto ist dabei – wird mitgespeichert." : "Tipp: Bon fotografieren oder als PDF einlesen – Betrag, Datum und Geschäft werden vorgeschlagen."}</div>
+          <div class="sp-hint" id="spBon">${bon ? "Bon-Foto ist dabei." : "Tipp: Bon fotografieren oder als PDF einlesen."}</div>
           <label class="sp-l">Datum</label>
           <input id="spDay" type="date" value="${iso(new Date())}" max="${iso(new Date())}">
           <div class="sp-err" id="spErr" hidden></div>
-          <button class="sp-main" data-sp="save">✓ Speichern</button>`;
+          <button class="sp-main" data-sp="save">Speichern</button>`;
       } else if (!loaded) {
         body = `<p class="sp-hint">Lade …</p>`;
       } else {
@@ -12547,9 +12528,9 @@ ${(() => {
       "The bar at the very top shows the <b>health light</b>. Tap it to open “All OK?”.",
     ] : [
       "Die Einstellungen sind eine <b>Liste mit Gruppen</b> (jede Gruppe ein Kasten, jede Zeile mit buntem Icon): Gruppe antippen (sie klappt auf, die vorherige zu), Zeile antippen, etwas ändern, mit dem runden <b>←</b> oben wieder zurück.",
-      "Das <b>Suchfeld</b> oben findet Zeilen nach Name oder Thema, z. B. „Foto“, „Mail“, „Sicherung“ oder „Sensor“.",
-      "<b>Unter den Schaltern jeder Zeile</b> stehen die Erklärtexte – dieselben wie hier.",
-      "Der Balken ganz oben zeigt die <b>Gesundheits-Ampel</b>. Antippen öffnet „Alles ok?“.",
+      " ",
+      " ",
+      " ",
     ];
     const rows = (g) => g[4].map((k) => {
       const t = EL_HELP_TITLES[k];
@@ -12618,7 +12599,7 @@ ${(() => {
       <p class="hint"><b>${t("Das bleibt in deinem Home Assistant", "This stays in your Home Assistant")}</b>: ${t(
         "deine Liste, Rezepte, Fotos, Verlauf, Einstellungen und Sicherungen. Es gibt keine Cloud vom Entwickler, keine Werbung und kein Tracking.",
         "your list, recipes, photos, history, settings and backups. There is no developer cloud, no ads and no tracking.")}</p>
-      <p class="hint">▥ <b>${t("Barcode nachschlagen", "Barcode lookup")}</b>: ${t(
+      <p class="hint"><b>${t("Barcode nachschlagen", "Barcode lookup")}</b>: ${t(
         "Es geht nur die Barcode-Nummer an die offene Datenbank Open Food Facts (Name, Marke, Foto und Produkttyp kommen zurück). Das passiert nur, wenn ein Barcode gescannt oder neu geholt wird.",
         "Only the barcode number goes to the open database Open Food Facts (name, brand, photo and product type come back). This only happens when a barcode is scanned or fetched again.")}</p>
       <p class="hint"><b>${t("Foto suchen", "Search photo")}</b>: ${t(
@@ -12635,7 +12616,7 @@ ${(() => {
         "Your Home Assistant only fetches the public warning list from lebensmittelwarnung.de – like a browser opening the page. Nothing of yours goes there: no items, no names, no postcode. The comparison with your purchases happens at home. The notification for a match is visible to all Home Assistant users. With privacy on nothing is fetched.")}</p>
       <p class="hint"><b>${t("KI-Kochen", "AI cooking")}</b> (${t("nur wenn eingeschaltet", "only if switched on")}): ${t(
         "Es gehen die Namen der Zutaten (und auf Wunsch die offenen Artikel der Liste und deine Wünsche) an den KI-Assistenten, den ein Admin gewählt hat. Bei einem Cloud-Assistenten geht das ins Internet, bei einem lokalen bleibt es zu Hause. Dazu gehören auch die Listen „Immer im Haus“ und „Das nie vorschlagen“ aus den Einstellungen. Beim Rezept-Foto geht <b>das ganze Foto</b> an den Assistenten – aber nur, wenn du bei „Rezept lesen“ ausdrücklich „KI liest das Foto“ wählst; es liegt dafür kurz im Medien-Ordner von Home Assistant und wird danach gelöscht. Keine Namen von Personen. Bei „Datenschutz an“ geht nichts raus.",
-        "The names of the ingredients go to the AI assistant an admin has chosen. With a cloud assistant that goes over the internet, with a local one it stays at home. This includes the lists “Always at home” and “Never suggest” from the settings. For a recipe photo <b>the whole photo</b> goes to the assistant – but only if you explicitly choose “AI reads the photo” when reading a recipe; it is kept briefly in the media folder of Home Assistant and deleted afterwards. No names of people. With “Privacy on” nothing is sent.")}</p>
+        "The names of the ingredients go to the AI assistant an admin has chosen. With a cloud assistant that goes over the internet, with a local one it stays at home. This includes the lists “Always at home” and “Never suggest” from the settings. For a recipe photo <b>the whole photo</b> goes to the assistant – but only if you explicitly choose “AI reads the photo” when reading a recipe; it is kept in the media folder of Home Assistant and deleted afterwards. No names of people. With “Privacy on” nothing is sent.")}</p>
       <p class="hint"><b>${t("Kundenkarten", "Loyalty cards")}</b> (${t("nur wenn eingeschaltet", "only if switched on")}): ${t(
         "Nummer und Code einer Karte (und auf Wunsch ein Foto der Karte) liegen nur in deinem Home Assistant und gehen nirgendwohin. Sehen darf sie nur, wer die Karte sehen darf: „Nur für mich“ oder „Für alle“. Ein Foto wird mit der Karte gelöscht. Auf dem Gerät, mit dem du die Karte zeigst, wird sie für die Offline-Nutzung gemerkt. Beim Foto wird der Code, wenn der Browser das kann, auf deinem Gerät aus dem Bild gelesen – das Bild wird dafür nicht verschickt.",
         "The number and code of a card (and, if you wish, a photo of the card) stay in your Home Assistant and go nowhere else. Only those who may see the card can see them: “Only me” or “Everyone”. A photo is deleted together with the card. On the device you show the card with, it is kept for offline use. For a photo, the code is read from the image on your device if the browser can do that – the image is not sent anywhere.")}</p>
@@ -12982,7 +12963,7 @@ ${(() => {
       const f = pers && r.servings ? pers / r.servings : 1;
       const msg = {
         type: "einkaufsliste/cook/set", sid: me.sid, recipe_id: r.id || null, name: String(r.name || "Rezept").slice(0, 120),
-        step: idx + 1, total, text: (last ? "Foto vom fertigen Gericht – guten Appetit! 😋" : steps[idx] || "").slice(0, 2000),
+        step: idx + 1, total, text: (last ? "Foto des Gerichts" : steps[idx] || "").slice(0, 2000),
         next: (idx + 1 < steps.length ? steps[idx + 1] : "").slice(0, 2000),
         persons: r.servings ? pers : null, unit: r.servings ? servLabel(r.servings_unit, pers) : "",
         done: curIng().slice(0, 80).map((i, n) => (ingDone.has(String(i.name || "").toLowerCase()) ? n : -1)).filter((n) => n >= 0),
@@ -13007,7 +12988,7 @@ ${(() => {
       autoL.start(); // neuer Schritt: Text beginnt oben, läuft bei Überlänge von selbst
       memSet(idx < steps.length - 1 ? idx : 0); // letzter Schritt erreicht = fast fertig → nicht mehr merken
       if (r.id) { try { localStorage.setItem("einkaufsliste_cook", JSON.stringify({ rid: r.id, idx, pers, hs: heatSel, t: Date.now() })); } catch (_) { /* geht auch ohne */ } } // nach Neuladen geht es hier weiter
-      text.textContent = last ? "Foto vom fertigen Gericht – es kommt in die Rezept-Fotos. Guten Appetit! 😋" : steps[idx];
+      text.textContent = last ? "Foto vom fertigen Gericht – es kommt in die Rezept-Fotos. Guten Appetit!" : steps[idx];
       pic.style.display = "none";
       pic.innerHTML = "";
       bPhoto.style.display = "none";
@@ -14045,7 +14026,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
     return note || null;
   }
 
-  // ▥ Barcode zu einem Katalog-Produkt speichern, danach die Datenbank fragen (wie beim Zuordnen in der Liste)
+  // Barcode zu einem Katalog-Produkt speichern, danach die Datenbank fragen (wie beim Zuordnen in der Liste)
   async _prodBcSave(p, rawCode) {
     const code = String(rawCode || "").replace(/\D/g, "");
     if (code.length < 6) { this._toast("Das ist kein gültiger Barcode"); return; }
@@ -14054,7 +14035,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
       try { const r = await this._hass.callWS({ type: "einkaufsliste/barcode/lookup", code, fresh: true }); if (r?.found) db = r; } catch (_) { /* egal */ }
     }
     try { await this._ws({ type: "einkaufsliste/product/barcode", key: p.key, code }); } catch (_) { return; }
-    this._toast(`▥ Barcode gespeichert – „${p.name}“ wird jetzt beim Scannen erkannt`);
+    this._toast(`Barcode gespeichert – „${p.name}“ wird jetzt beim Scannen erkannt`);
     await this._loadProducts();
     this._prodEdit = p.key;
     this._renderProducts();
@@ -14064,7 +14045,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
   async _showDbData(key) {
     const prod = (this._products || []).find((x) => x.key === key);
     const code = prod?.barcodes?.[0];
-    if (!prod || !code) { this._toast("Dafür braucht das Produkt einen Barcode ▥"); return; }
+    if (!prod || !code) { this._toast("Dafür braucht das Produkt einen Barcode"); return; }
     let db, info = null;
     try {
       this._toast("Daten werden geladen …");
@@ -14164,7 +14145,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
 
   async _showProductInfo(item) {
     const codes = this._barcodesOf(this._pk(item.name, item.note));
-    if (!codes.length) { this._toast("Für Infos braucht das Produkt einen Barcode ▥"); return; }
+    if (!codes.length) { this._toast("Für Infos braucht das Produkt einen Barcode"); return; }
     let info;
     try {
       this._toast("🛈 Infos werden geladen …");
@@ -14564,7 +14545,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
     this._appScan({ title, description, altLabel: "Abbrechen", onCode });
   }
 
-  // ▥ antippen: im Laden = abhaken, zu Hause = eintragen
+  // antippen: im Laden = abhaken, zu Hause = eintragen
   _scanButton() {
     const near = this._formMode !== "recipe" && this._lastNear && this._store(this._lastNear);
     if (near) return this._scanCheckOff(near);
@@ -14940,7 +14921,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         this._shopAuto = false; // von Hand geschaltet: die Automatik lässt es in Ruhe
         try { localStorage.setItem("einkaufsliste_shopmode", this._shopMode ? "1" : "0"); localStorage.setItem("einkaufsliste_shopauto", "0"); } catch (_) { /* egal */ }
         this._menuId = null;
-        this._toast(this._shopMode ? "Laden-Modus an – viel Spaß beim Einkaufen!" : "✍️ Laden-Modus aus");
+        this._toast(this._shopMode ? "Laden-Modus an – viel Spaß beim Einkaufen!" : " Laden-Modus aus");
         this._renderAll();
         break;
       case "dup-merge": {
@@ -15440,7 +15421,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         if (this._pendingBarcode) {
           this._pendingBarcode = null;
           this._updateTools();
-          this._toast("▥ Barcode wieder entfernt");
+          this._toast("Barcode wieder entfernt");
           break;
         }
         this._startAppScan(async (code) => {
@@ -15448,9 +15429,9 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           if (res?.found) { this._handleCode(code); return; } // kennt die Liste schon: wie beim normalen Scan
           this._pendingBarcode = (res?.code || String(code).replace(/\D/g, "")) || null;
           this._updateTools();
-          this._toast(`▥ Barcode ist dabei – tipp den Namen ein und tippe, dann merke ich ihn mir!`);
+          this._toast(`Barcode ist dabei – tipp den Namen ein und tippe, dann merke ich ihn mir!`);
           this.$("inName").focus();
-        }, "▥ Barcode für das neue Produkt", "Packung scannen, dann den Namen tippen und drücken.");
+        }, "Barcode für das neue Produkt", "Packung scannen, dann den Namen tippen und drücken.");
         break;
       }
       case "barcode-assign": {
@@ -15476,11 +15457,11 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           }
           this._ws({ type: "einkaufsliste/barcode/assign", item_id: item.id, code })
             .then(() => {
-              this._toast(`▥ Barcode gespeichert – beim nächsten Scan erkenne ich „${item.name}“ sofort!`);
+              this._toast(`Barcode gespeichert – beim nächsten Scan erkenne ich „${item.name}“ sofort!`);
               if (db) this._offerDbData(own, db, code);
             })
             .catch(() => {});
-        }, `▥ Barcode für „${item.name}“`, "Packung scannen – beim nächsten Mal erkenne ich sie sofort.");
+        }, `Barcode für „${item.name}“`, "Packung scannen – beim nächsten Mal erkenne ich sie sofort.");
         break;
       }
       case "menu-close":
@@ -15915,12 +15896,12 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
           this._ws({ type: "einkaufsliste/product/add", name, barcode: clean, ...(note ? { note } : {}),
             store_id: f.startsWith("s:") ? f.slice(2) : null, category_id: f.startsWith("c:") ? f.slice(2) : (res?.category_id || null) })
             .then(async (p) => {
-              this._toast(`▥ „${p.name}“ ist im Katalog – mit Barcode`);
+              this._toast(`„${p.name}“ ist im Katalog – mit Barcode`);
               await this._loadProducts();
               this._prodEdit = p.key;
               this._prodShowNew(p.name);
             }).catch(() => {});
-        }, "▥ Neues Produkt per Barcode", "Packung scannen, dann den Namen bestätigen.");
+        }, "Neues Produkt per Barcode", "Packung scannen, dann den Namen bestätigen.");
         break;
       }
       case "prod-old-del": {
@@ -16043,11 +16024,11 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         if (box) { box.hidden = true; box.classList.remove("done"); }
         break;
       }
-      case "prod-bc-add": { // ▥ Barcode nachtragen: tippen oder scannen
+      case "prod-bc-add": { // Barcode nachtragen: tippen oder scannen
         const key = el.closest(".prodedit").dataset.key;
         const p = (this._products || []).find((x) => x.key === key);
         if (!p) break;
-        const title = `▥ Barcode für „${p.name}“`;
+        const title = `Barcode für „${p.name}“`;
         const typeIt = () => askBarcode(title, false).then((r) => { if (r) this._prodBcSave(p, r); });
         if (this._hasAppScanner() && !this._privacyOn()) { // zuerst scannen, darunter ein Knopf zum Eintippen (bei Datenschutz an: nur Eintippen)
           this._appScan({
@@ -16138,7 +16119,7 @@ ${S(".rzcols")}{column-count:2;column-gap:22px}${S(".rzcols .rzi")}{break-inside
         const code = el.dataset.code;
         if (!await elConfirm(`Barcode ${code} löschen? Das Produkt bleibt.`)) break;
         this._ws({ type: "einkaufsliste/barcode/remove", code })
-          .then(() => { this._toast("▥ Barcode gelöscht"); this._loadProducts(); }).catch(() => {});
+          .then(() => { this._toast("Barcode gelöscht"); this._loadProducts(); }).catch(() => {});
         break;
       }
       case "log-more":
@@ -17112,7 +17093,7 @@ const EDITOR_LABELS = {
   show_title: "Titel oben anzeigen",
   store: "Welche Geschäfte zeigen?",
   show_checked: "Erledigte Artikel anzeigen",
-  show_added_by: "✍️ Wer eingetragen hat (klein unter dem Artikel)",
+  show_added_by: " Wer eingetragen hat (klein unter dem Artikel)",
   added_by_style: "Name anzeigen als",
   show_dates: "Datum & Aufräum-Tag anzeigen",
   show_recipes: "Rezepte-Knopf anzeigen",

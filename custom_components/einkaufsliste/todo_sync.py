@@ -1,7 +1,6 @@
 """To-do-Liste automatisch herüberholen.
 
-Man wählt in Einstellungen → Import eine To-do-Liste aus Home Assistant (z. B. die Alexa-Einkaufsliste aus der
-Integration „Alexa Devices“). Alles, was dort landet („Alexa, setz Milch auf die Einkaufsliste“), wandert
+Man wählt in Einstellungen → Import eine To-do-Liste aus Home Assistant . Alles, was dort landet („Alexa, setz Milch auf die Einkaufsliste“), wandert
 sofort in die Einkaufsliste und wird in der To-do-Liste wieder gelöscht. Ganz ohne Automation.
 """
 
@@ -257,7 +256,7 @@ class TodoSync:
                     del links[uid]
                     changed += 1
                     continue
-                if item is None:  # bei uns gelöscht (z. B. abgehakte Rezept-Zutat) -> dort auch weg
+                if item is None:  # bei uns gelöscht -> dort auch weg
                     await self._call("remove_item", {"entity_id": entity_id, "item": [uid]})
                     del links[uid]
                     changed += 1

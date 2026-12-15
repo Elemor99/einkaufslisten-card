@@ -833,7 +833,7 @@ async def ws_recipe_parse_file(hass, connection, msg):
 )
 @callback
 def ws_recipe_heat_guess(hass, connection, msg):
-    """Backofen & Airfryer aus Schritten herauslesen (z. B. nach „Rezept aus Fotos“)."""
+    """Backofen & Airfryer aus Schritten herauslesen."""
     connection.send_result(msg["id"], {"heat": guess_heat(msg["steps"][:20000])})
 
 
@@ -1029,7 +1029,7 @@ _COOK_LIST = vol.All([vol.All(str, vol.Length(max=200))], vol.Length(max=80))
 )
 @callback
 def ws_cook_set(hass, connection, msg):
-    """Kochmodus meldet Rezept + Schritt (für die Kochmodus-Anzeige, z. B. am Fernseher in der Küche)."""
+    """Kochmodus meldet Rezept + Schritt."""
     who = _user_name(hass, connection)
     data = {k: v for k, v in msg.items() if k not in ("type", "id")}
     _run(hass, connection, msg, lambda m: m.set_cooking(data, who))
@@ -1541,7 +1541,7 @@ def ws_errors_clear(hass, connection, msg):
 )
 @callback
 def ws_errors_report(hass, connection, msg):
-    """Die Karte oder die Offline-App meldet einen Fehler, den nur sie sieht (z. B. Foto-Upload)."""
+    """Die Karte oder die Offline-App meldet einen Fehler, den nur sie sieht."""
     _run(hass, connection, msg, lambda m: m.log_error(msg["where"], msg["message"]))
 
 

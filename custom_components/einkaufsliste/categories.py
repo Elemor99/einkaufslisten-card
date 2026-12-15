@@ -74,9 +74,8 @@ def _best_in(text: str, hints: list[dict[str, Any]], min_len: int, whole: bool) 
 def guess_category(name: str, categories: list[dict[str, Any]]) -> str | None:
     """Kategorie-ID raten.
 
-    1. Lange Wörter (ab 8 Buchstaben) im ganzen Namen, z. B. „Milchschokolade“.
+    1. Lange Wörter (ab 8 Buchstaben) im ganzen Namen.
     2. Sonst Wort für Wort von vorne: das erste Wort mit Treffer entscheidet,
-       z. B. „Pizza Salami“ -> Pizza -> TK-Ware.
     """
     hints = category_hints(categories)
     text = (name or "").lower().strip()

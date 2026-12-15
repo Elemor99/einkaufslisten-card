@@ -1,6 +1,6 @@
 """Offline-App: eine eigene kleine Seite nur für die Einkaufsliste.
 
-Auf dem Handy im Browser öffnen (z. B. über die Nabu-Casa-Adresse), anmelden und „Zum Startbildschirm“.
+Auf dem Handy im Browser öffnen, anmelden und „Zum Startbildschirm“.
 Die Seite speichert den letzten Stand im Handy, öffnet auch ohne Netz, merkt sich Änderungen und
 schickt sie nach, sobald wieder Netz da ist. Die Seite selbst enthält keine Daten – die kommen erst nach
 der Anmeldung über die normale, geschützte Home-Assistant-Verbindung.

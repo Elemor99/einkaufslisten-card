@@ -35,7 +35,7 @@ def easter(year: int) -> date:
 
 
 def holiday_name(day: date, holidays: dict[str, str] | None) -> str | None:
-    """Feiertag laut HA-Integration „Feiertage“ (Kalender, z. B. calendar.deutschland_nrw) – oder None."""
+    """Feiertag laut HA-Integration „Feiertage“ – oder None."""
     return (holidays or {}).get(day.isoformat()) if isinstance(holidays, dict) else None
 
 

@@ -207,7 +207,7 @@ class MailImport:
         track_task(self.hass, self._tasks, self._import(data, cfg, name, address))
 
     async def _body(self, data: dict[str, Any], entry_id: str) -> str | None:
-        """Mailtext selbst holen, wenn er fehlt oder ohne Zeilenumbrüche ankommt (z. B. Samsung-Mail-App)."""
+        """Mailtext selbst holen, wenn er fehlt oder ohne Zeilenumbrüche ankommt."""
         text = data.get("text") or ""
         if text.strip() and _LINES.search(text.strip()):
             return text

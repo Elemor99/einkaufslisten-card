@@ -368,7 +368,7 @@ _DONE_VALUES = {"1", "true", "yes", "ja", "x", "✓", "✓", "checked", "complet
 
 
 def _table_rows(text: str) -> list[dict[str, str]] | None:
-    """Erkennt CSV/TSV-Exporte (z. B. Bring!, AnyList) an der Kopfzeile. Sonst None = normaler Text."""
+    """Erkennt CSV/TSV-Exporte an der Kopfzeile. Sonst None = normaler Text."""
     lines = [ln for ln in text.splitlines() if ln.strip()]
     if len(lines) < 2:
         return None
@@ -408,7 +408,7 @@ def _import_table(manager: EinkaufslisteManager, rows: list[dict[str, str]], sto
 
 
 def import_text(manager: EinkaufslisteManager, text: str, store_id: str | None = None) -> dict[str, Any]:
-    """Liste als Text (z. B. „Teilen“ aus Bring! oder Google Keep): eine Zeile = ein Artikel. Erledigtes (✓) wird übersprungen."""
+    """Liste als Text: eine Zeile = ein Artikel. Erledigtes (✓) wird übersprungen."""
     text = (text or "").lstrip("\ufeff")
     table = _table_rows(text)
     if table is not None:

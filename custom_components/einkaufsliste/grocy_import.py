@@ -35,16 +35,16 @@ def clean_base(url: Any) -> str:
     """Aus dem, was jemand tippt, die Grundadresse machen („192.168.1.5:9283/api/“ -> „http://192.168.1.5:9283“)."""
     raw = str(url or "").strip()
     if not raw:
-        raise ValueError("Bitte die Grocy-Adresse eintragen, z. B. http://192.168.1.20:9283")
+        raise ValueError("Grocy-Adresse eintragen")
     if "://" not in raw:
         raw = "http://" + raw
     try:
         parts = urlsplit(raw)
         host = parts.hostname
     except ValueError as err:
-        raise ValueError("Die Grocy-Adresse sieht nicht richtig aus.") from err
+        raise ValueError("Grocy-Adresse falsch.") from err
     if parts.scheme not in ("http", "https") or not host or parts.username or parts.password:
-        raise ValueError("Die Grocy-Adresse sieht nicht richtig aus – z. B. http://192.168.1.20:9283")
+        raise ValueError("Grocy-Adresse falsch. Format http://192.168.1.20:9283")
     path = parts.path.rstrip("/")
     if path.endswith("/api"):
         path = path[:-4]
@@ -119,7 +119,7 @@ def build_rows(products: list, barcodes: list, groups: list) -> dict[str, Any]:
             continue
         code = _digits(b.get("barcode"))
         if not 6 <= len(code) <= 14 or code != str(b.get("barcode") or "").strip():
-            bad_codes += 1  # z. B. „MDETEST24“ oder zu kurz: kein Strichcode, den unsere Liste kennt
+            bad_codes += 1  # „MDETEST24“ oder zu kurz: kein Strichcode, den unsere Liste kennt
             continue
         lst = codes.setdefault(str(b.get("product_id")), [])
         if code not in lst:

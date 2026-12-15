@@ -129,7 +129,7 @@ class GeschaeftSensor(_Base):
             ],
             # Jeder offene Artikel einzeln – Automationen müssen „1 Sack Äpfel · Pink Lady“ nicht mehr zerlegen
             "details": [self._detail(i) for i in self._open()],
-            # Standort (z. B. für regionale Angebote): Adresse wie eingetragen, PLZ/Ort daraus gelesen, Land
+            # Standort: Adresse wie eingetragen, PLZ/Ort daraus gelesen, Land
             **self._place(self._store or {}),
             **({"filialen": [{"name": b.get("name"), **self._place(b)} for b in (self._store or {}).get("branches") or []]}
                if (self._store or {}).get("branches") else {}),
@@ -337,7 +337,7 @@ class KochtimerSensor(_Base):
         return {
             "laufend": len(running),
             "fertig": sum(1 for t in self._m.timers if t.get("done")),
-            "naechster": self._name(running[0]) if running else None,  # z. B. für eine Ansage
+            "naechster": self._name(running[0]) if running else None,  # für eine Ansage
             "timer": [
                 {
                     "id": t["id"],  # damit eine Karte (Laufband) den Timer wegdrücken kann
@@ -355,7 +355,7 @@ class KochtimerSensor(_Base):
 
 class KochmodusSensor(_Base):
     """sensor.einkaufsliste_kochmodus – was wird gerade gekocht? Zustand = Rezeptname, „aus“ = keiner kocht.
-    Die Attribute (Schritt, Text, Zutaten, Backofen & Co.) liest die Karte „Einkaufsliste – Kochmodus-Anzeige“ (z. B. Fire TV in der Küche)."""
+    Die Attribute (Schritt, Text, Zutaten, Backofen & Co.) liest die Karte „Einkaufsliste – Kochmodus-Anzeige“."""
 
     _attr_translation_key = "kochmodus"
     _attr_icon = "mdi:chef-hat"
@@ -405,7 +405,7 @@ class KochmodusSensor(_Base):
 
 class RezepteSensor(_Base):
     """sensor.einkaufsliste_rezepte – alle Rezepte aus der Kochmütze für Home Assistant. Zustand = Anzahl,
-    Attribut „rezepte“ = alle Namen (A–Z), „diese_woche“ = die mit . Damit kann z. B. eine Automation eine Auswahl
+    Attribut „rezepte“ = alle Namen (A–Z), „diese_woche“ = die mit . Damit kann eine Automation eine Auswahl
     (input_select) mit den Rezepten füllen. Vorschläge, die noch auf ein OK warten, zählen nicht mit."""
 
     _attr_translation_key = "rezepte"

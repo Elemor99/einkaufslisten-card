@@ -190,9 +190,9 @@ def _abc(entry: dict[str, Any]) -> tuple[str, str]:
 
 
 def product_key(name: str | None, note: str | None = None) -> str:
-    """Ein Produkt = Name + Notiz („Käse · Gouda“ ≠ „Käse · Leerdammer“) – für Fotos und Barcodes.
+    """Ein Produkt = Name + Notiz („Käse · Gouda“ ≠ „Käse · Leerdammer“)für Fotos und Barcodes.
 
-    „Für wen“ spielt hier absichtlich keine Rolle: Leerdammer bleibt Leerdammer, egal für wen –
+    „Für wen“ spielt hier absichtlich keine Rolle: Leerdammer bleibt Leerdammer, egal für wen
     gleiche Packung, gleicher Barcode, gleiches Foto.
     """
     name = (_clean(name) or "").lower()
@@ -222,7 +222,7 @@ def _clean_steps(text: Any) -> str | None:
 
 
 def _clean_heat(rows: Any) -> list[dict[str, Any]]:
-    """Backofen & Co.: Gerät, Modus, Grad, Minuten, Vorheizen, Hinweis, Schritt-Nummer – höchstens 6 Zeilen."""
+    """Backofen & Co.: Gerät, Modus, Grad, Minuten, Vorheizen, Hinweis, Schritt-Nummer höchstens 6 Zeilen."""
     out: list[dict[str, Any]] = []
     for raw in rows or []:
         if not isinstance(raw, dict):
@@ -342,17 +342,17 @@ def _name_list(value: Any, limit: int = 40, size: int = 60) -> list[str]:
     return out
 
 
-# Listenansicht: was beim Artikel zu sehen ist (an/aus) – für alle ("_all") und pro Benutzer (Benutzer-ID)
+# Listenansicht: was beim Artikel zu sehen ist (an/aus) für alle ("_all") und pro Benutzer (Benutzer-ID)
 VIEW_KEYS = (
     "qty", "note", "own_note", "for_whom", "added_by", "added_at", "checked_by", "cleanup", "store",
     "recipe", "barcode", "photo", "fav", "offer", "offer_price", "out", "gone", "zone_here", "move", "new", "cat_color",
     "tabs", "in_name", "in_store", "in_cat", "in_icons",  # Leiste/Eingabe-Felder oben (an/aus)
     "done", "done_open",  # ✓️ Bereich „Erledigt“ zeigen / aufgeklappt starten (Standard beides an)
-    "anim",  # ✓️ Abhak-Animation – pro Benutzer (Standard an)
-    "greet",  # Gruß in der Leiste oben – pro Benutzer (Standard an)
-    "plan",  # Essensplan bei den Rezepten – pro Benutzer (Standard an)
-    "labels",  # Beschriftungen unter den Icons – pro Benutzer (ohne Eintrag gilt der Schalter aus Einstellungen → Extras)
-    "calm",  # ruhiger Modus: weniger Farbe, keine Animationen – pro Benutzer (Standard aus)
+    "anim",  # ✓️ Abhak-Animation pro Benutzer (Standard an)
+    "greet",  # Gruß in der Leiste oben pro Benutzer (Standard an)
+    "plan",  # Essensplan bei den Rezepten pro Benutzer (Standard an)
+    "labels",  # Beschriftungen unter den Icons pro Benutzer (ohne Eintrag gilt der Schalter aus Einstellungen → Extras)
+    "calm",  # ruhiger Modus: weniger Farbe, keine Animationen pro Benutzer (Standard aus)
 )
 VIEW_FONTS = ("s", "m", "l")  # Schriftgröße: kleiner / Standard / größer
 
@@ -372,7 +372,7 @@ CAT_LEARN_AFTER = 2  # ab so vielen Verschiebungen gilt ein Wortteil als gelernt
 
 
 def _cat_tokens(name: str | None) -> list[str]:
-    """Wörter ab 4 Buchstaben (klein) – „Tofu natur“ -> tofu, natur."""
+    """Wörter ab 4 Buchstaben (klein) „Tofu natur“ -> tofu, natur."""
     return [w for w in re.split(r"[^a-zäöüß]+", (name or "").lower()) if len(w) >= 4]
 
 
@@ -417,7 +417,7 @@ CURRENCY_COUNTRY = {"CHF": "CH", "GBP": "GB", "DKK": "DK", "PLN": "PL", "CZK": "
 
 
 def _offer_country(value: Any) -> str | None:
-    """Land eines gemeldeten Angebots als ISO-Kürzel – Unfug wird still ignoriert (dann gilt es überall)."""
+    """Land eines gemeldeten Angebots als ISO-Kürzel Unfug wird still ignoriert (dann gilt es überall)."""
     try:
         return _clean_country(value)
     except ValueError:
@@ -626,61 +626,61 @@ class EinkaufslisteManager:
         self.aliases: dict[str, dict[str, Any]] = {}  # Spitzname (klein) -> {"name", "note"} des Produkts
         self.favorites: dict[str, dict[str, Any]] = {}  # ★ Produkt-Schlüssel -> {"name", "note"} (Favoriten für „alle auf die Liste“)
         self.cards: list[dict[str, Any]] = []  # Kundenkarten {"id","name","code","fmt","owner","owner_name","color"} (owner = Benutzer-ID, None = für alle)
-        self.cards_on: bool = False  # Kundenkarten-Funktion an/aus (standardmäßig aus) – gilt für alle
+        self.cards_on: bool = False  # Kundenkarten-Funktion an/aus (standardmäßig aus) gilt für alle
         self.cat_words: dict[str, dict[str, int]] = {}  # Kategorie lernt mit: Wortteil (klein) -> {Kategorie-ID: wie oft dorthin verschoben}
         self.typos: dict[str, dict[str, Any]] = {}  # Tippfehler (klein) -> {"right": Name, "n": wie oft korrigiert}
         self._repair_cache: dict[str, Any] = {}  # zuletzt gesetzte Reparatur-Hinweise (nur im Speicher)
-        self.guest: dict[str, Any] | None = None  # Gast-Link {"th","ph","salt","until","store_id","by"} – Link und PIN nur als Prüfsumme
+        self.guest: dict[str, Any] | None = None  # Gast-Link {"th","ph","salt","until","store_id","by"} Link und PIN nur als Prüfsumme
         self._pin_fails = 0  # falsche PIN-Eingaben in Folge (nur im Speicher)
         self._pin_locked_until = 0.0
         self.pin_hash: str | None = None  # PIN für die Einstellungen (nur als Prüfsumme gespeichert)
         self.note_templates: list[str] | None = None  # Vorlagen für die Eigene Notiz (None = Standard-Vorschläge)
         self.ai_agent: str | None = None  # KI-Kochen: gewählter Home-Assistant-Assistent (bleibt gemerkt, auch wenn aus)
         self.ai_on: bool = False  # KI-Kochen an/aus (Standard aus)
-        self.ai_pantry: list[str] = []  #Einstellungen „Immer im Haus“ – geht bei jeder KI-Kochen-Anfrage mit
+        self.ai_pantry: list[str] = []  #Einstellungen „Immer im Haus“ geht bei jeder KI-Kochen-Anfrage mit
         self.basics: list[str] = []  #Einstellungen Zentrale Grundvorrat-Liste: gilt in ALLEN Rezepten als „haben wir immer“
         self.basics_on = False
         self.basics_one = True  #Einstellungen neue Installation: nichts umzuziehen
         self.ai_avoid: list[str] = []  # „Das nie vorschlagen“ (Allergien, Abneigungen)
-        self.mascot: bool = False  #Maskottchen an/aus – gilt für alle Karten und Handys
+        self.mascot: bool = False  #Maskottchen an/aus gilt für alle Karten und Handys
         self.plan_reset_on: bool = True  # Wochenplan: eingeplante Rezepte am Wochentag automatisch zurücksetzen
         self.plan_reset_day: int = 0  # 0 = Montag … 6 = Sonntag (Uhrzeit fest 03:30)
         self.plan_last_reset: str | None = None
-        self.labels: bool = False  # Text unter den Icons an/aus – gilt für alle Karten und Handys
+        self.labels: bool = False  # Text unter den Icons an/aus gilt für alle Karten und Handys
         self.privacy: bool = False  # Datenschutz an = keine Kamera, keine Fotos, kein Barcode-Scanner (für alle Geräte)
-        self.spend: bool = False  # Einkaufs-Protokoll an/aus (standardmäßig aus) – gilt für alle
-        self.auto_shop: bool = False  # Laden-Modus geht in der Zone von selbst an – ein Schalter für alle Geräte
+        self.spend: bool = False  # Einkaufs-Protokoll an/aus (standardmäßig aus) gilt für alle
+        self.auto_shop: bool = False  # Laden-Modus geht in der Zone von selbst an ein Schalter für alle Geräte
         self.geo: dict[str, list[float] | None] = {}  # Merkzettel Adresse -> GPS-Punkt (None = nicht gefunden)
         self.geo_radius: int = 50  # so nah (Meter) muss man an einem Geschäft sein, damit es ohne Zone erkannt wird
         self._geo_task: Any = None
         self._geo_again = False
         self.view_prefs: dict[str, dict[str, bool]] = {}  # Listenansicht: "_all" = für alle, sonst Benutzer-ID -> {Schlüssel: an/aus}
         self.spend_auto: bool = False  # Protokoll von selbst anbieten, wenn alles abgehakt ist (Option, standardmäßig aus)
-        self.year_on: bool = True  # Jahresrückblick zählt mit (nur Zähler, keine Einzelheiten) – für alle an/aus
+        self.year_on: bool = True  # Jahresrückblick zählt mit (nur Zähler, keine Einzelheiten) für alle an/aus
         self.year_stats: dict[str, dict[str, Any]] = {}  # Zähler pro Jahr: eingetragen, gekauft, Produkte, Personen, Geschäfte, Monate
         self.year_since: str | None = None  # seit wann gezählt wird (Datum)
         self.stat_start = _monotonic()  # Zähler für die Diagnose (Änderungen / gesendete Pakete seit dem Start)
         self.stat_changes = 0
         self.stat_pushes = 0
         self.health_cache: dict[str, Any] = {}  # letztes Ergebnis für den Gesundheits-Sensor
-        self.purchases: list[dict[str, Any]] = []  # {"id","t","s","sn","w","wi","a"} – wer, wann, wo, wie viel
-        self.todo_syncs: list[dict[str, Any]] = []  # je To-do-Liste {"entity_id", "store_id", "count", "mode", "links"} – herüberholen
-        self.grocy: dict[str, Any] = {}  # Grocy-Dauerabgleich {"url","api_key","a_on",…} – der Schlüssel verlässt den Server nie
+        self.purchases: list[dict[str, Any]] = []  # {"id","t","s","sn","w","wi","a"} wer, wann, wo, wie viel
+        self.todo_syncs: list[dict[str, Any]] = []  # je To-do-Liste {"entity_id", "store_id", "count", "mode", "links"} herüberholen
+        self.grocy: dict[str, Any] = {}  # Grocy-Dauerabgleich {"url","api_key","a_on",…} der Schlüssel verlässt den Server nie
         self.offers_cfg: dict[str, Any] | None = None  # {"enabled", "zip", "stores", "hours", "key", "last", "ok", "error", "count"}
         self.offers_data: dict[str, list[dict[str, Any]]] = {}  # Artikelname klein -> Angebote
         self.offers_ext: dict[str, list[dict[str, Any]]] = {}  # Quelle -> Angebote aus eigenen Automationen (Dienst angebote_melden)
         self.timer_notify: dict[str, Any] | None = None  # Kochtimer fertig → Handy {"services": [notify-Dienste], "starter": nur an den Starter}
         self.recalls_cfg: dict[str, Any] | None = None  # Rückruf-Warnung {"enabled", "last", "ok", "error", "checked"}
-        self.recalls_hits: list[dict[str, Any]] = []  # Treffer {"id","title","link","date","products","found"} – das Neueste vorn
+        self.recalls_hits: list[dict[str, Any]] = []  # Treffer {"id","title","link","date","products","found"} das Neueste vorn
         self.recalls_seen: list[str] = []  # schon gemeldete Warnungen (gegen doppelte Meldungen)
-        self.mail_seen: list[str] = []  # zuletzt eingetragene Mails (Nummer|Datum) – gegen doppeltes Eintragen
-        self.mail_import: dict[str, Any] | None = None  # {"entry_id", "store_id", "senders", "count"} – per E-Mail
+        self.mail_seen: list[str] = []  # zuletzt eingetragene Mails (Nummer|Datum) gegen doppeltes Eintragen
+        self.mail_import: dict[str, Any] | None = None  # {"entry_id", "store_id", "senders", "count"} per E-Mail
         self.photo_dir = Path(hass.config.path("einkaufsliste_fotos"))
         self.history: dict[str, dict[str, Any]] = {}
         self.last_cleanup: str | None = None
         self.log: list[dict[str, Any]] = []  # Verlauf, das Neueste hinten
         self.log_days: int = LOG_DEFAULT_DAYS
-        self.errors: list[dict[str, Any]] = []  # Fehler-Protokoll: {"t","w","m","n"} – das Neueste hinten
+        self.errors: list[dict[str, Any]] = []  # Fehler-Protokoll: {"t","w","m","n"} das Neueste hinten
         self.holidays: dict[str, str] = {}  # "JJJJ-MM-TT" -> Name (aus dem HA-Feiertagskalender, nicht gespeichert)
         self.holiday_cals: list[str] = []
         self.holidays_by_cal: dict[str, dict[str, str]] = {}  # je Kalender, für „bestimmter Kalender“ pro Geschäft
@@ -732,16 +732,16 @@ class EinkaufslisteManager:
         }
         if weekday is not None:
             if not 0 <= int(weekday) <= 6:
-                raise ValueError("Diesen Wochentag gibt es nicht.")
+                raise ValueError("Wochentag gibt es nicht.")
             cfg[CONF_CLEANUP_WEEKDAY] = int(weekday)
         if time is not None:
             parts = str(time).strip().split(":")
             try:
                 hour, minute = int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
             except ValueError:
-                raise ValueError("Die Uhrzeit verstehe ich nicht – bitte wie 03:00 schreiben.") from None
+                raise ValueError("Uhrzeitformat nicht erkannt. HH:MM") from None
             if not (0 <= hour <= 23 and 0 <= minute <= 59):
-                raise ValueError("Die Uhrzeit verstehe ich nicht – bitte wie 03:00 schreiben.")
+                raise ValueError("Uhrzeitformat nicht erkannt. HH:MM")
             cfg[CONF_CLEANUP_TIME] = "%02d:%02d:00" % (hour, minute)
         if min_age_days is not None:
             if not 0 <= int(min_age_days) <= 60:
@@ -792,7 +792,7 @@ class EinkaufslisteManager:
         self.last_cleanup = _now_iso()
 
     async def async_factory_reset(self) -> dict[str, Any]:
-        """Werkseinstellungen: ALLES zurück auf Anfang wie bei einer frischen Installation – Liste, Katalog, Fotos
+        """Werkseinstellungen: ALLES zurück auf Anfang wie bei einer frischen Installation Liste, Katalog, Fotos
         (auch Reste im Foto-Ordner), Geschäfte, Kategorien, Personen, Rezepte, Karten, Grocy/To-do-Verbindungen und
         alle Schalter. Nur die PIN bleibt (damit sich niemand damit aus den Einstellungen aussperrt)."""
         counts = {"items": len(self.items), "products": len(self.products()), "recipes": len(self.recipes)}
@@ -818,7 +818,7 @@ class EinkaufslisteManager:
             if k not in keep:
                 setattr(self, k, v)
         self.cleanup_cfg = {"on": True, **{k: DEFAULT_OPTIONS[k] for k in (CONF_CLEANUP_WEEKDAY, CONF_CLEANUP_TIME, CONF_MIN_AGE_DAYS)}}
-        self._schedule_cleanup()  # Aufräumen ist danach wieder an – Wecker neu stellen
+        self._schedule_cleanup()  # Aufräumen ist danach wieder an Wecker neu stellen
         self._apply_defaults()
         self._changed()
         return counts
@@ -1059,7 +1059,7 @@ class EinkaufslisteManager:
         self._schedule_save()
         try:  # Reparatur-Hinweise in HA aktuell halten (schreibt nur bei einer Änderung)
             sync_issues(self.hass, self, self._repair_cache)
-        except Exception:  # noqa: BLE001 – ein Hinweis darf nie die Liste aufhalten
+        except Exception:  # noqa: BLE001 ein Hinweis darf nie die Liste aufhalten
             _LOGGER.debug("Reparatur-Hinweise ließen sich nicht setzen", exc_info=True)
         async_dispatcher_send(self.hass, SIGNAL_UPDATED)
 
@@ -1108,7 +1108,7 @@ class EinkaufslisteManager:
             "seen": self.seen,
             "own_notes": self.own_notes,
             "favorites": sorted(self.favorites),  # ★ Produkt-Schlüssel (Name|Notiz, klein)
-            # ganzer Katalog (kompakt) – damit die Vorschläge beim Eintippen JEDES Produkt kennen, auch Varianten ohne Verlauf
+            # ganzer Katalog (kompakt) damit die Vorschläge beim Eintippen JEDES Produkt kennen, auch Varianten ohne Verlauf
             "catalog": [{"name": p["name"], "note": p["note"], "own_note": p["own_note"],
                          "store_id": p["store_id"], "category_id": p["category_id"]} for p in self.products()],
             "history": [{**h, "own_note": self.own_notes.get(h["name"].lower())} for h in history[:300]],
@@ -1206,7 +1206,7 @@ class EinkaufslisteManager:
 
     @staticmethod
     def offer_note(offer: dict[str, Any]) -> str:
-        """„1,19 € bis Sa.“ – liegt der Start in der Zukunft: „1,19 € ab Mo.“"""
+        """„1,19 € bis Sa.“ liegt der Start in der Zukunft: „1,19 € ab Mo.“"""
         price = f"{float(offer.get('p') or 0):.2f}".replace(".", ",") + " " + EinkaufslisteManager.currency_sign(offer.get("cur"))
         names = ["Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa.", "So."]
         start = EinkaufslisteManager._parse_offer_dt(offer.get("from"))
@@ -1231,7 +1231,7 @@ class EinkaufslisteManager:
                       country: str | None = None) -> dict[str, Any]:
         """Dienst „angebote_melden“: eine eigene Automation (AppDaemon, REST, Scraper) meldet Angebote.
         Die Karte zeigt sie wie die Marktguru-Angebote (am Artikel, „Hier kaufen“).
-        Es geht dabei nichts ins Internet – die Liste nimmt nur an, was ihr geschickt wird."""
+        Es geht dabei nichts ins Internet die Liste nimmt nur an, was ihr geschickt wird."""
         now = now or dt_util.utcnow()
         src = re.sub(r"\s+", " ", str(source or "").strip())[:40] or "extern"
         call_country = _offer_country(country)
@@ -1284,12 +1284,12 @@ class EinkaufslisteManager:
 
     @staticmethod
     def _offer_url(value: Any) -> str | None:
-        """Nur echte https-Links (keine Leerzeichen, höchstens 500 Zeichen) – alles andere fällt weg."""
+        """Nur echte https-Links (keine Leerzeichen, höchstens 500 Zeichen) alles andere fällt weg."""
         u = str(value or "").strip()
         return u if re.fullmatch(r"https://[^\s<>\"']{3,500}", u) else None
 
     def _ext_match(self, text: str, open_names: list[str]) -> str | None:
-        """Welcher offene Artikel passt zum gemeldeten Namen? Gleicher Name – sonst der längste Artikelname,
+        """Welcher offene Artikel passt zum gemeldeten Namen? Gleicher Name sonst der längste Artikelname,
         der als ganzes Wort darin steckt („1 Sack Äpfel · Aber nur Pink Lady“ -> „Äpfel“)."""
         low = text.strip().lower()
         if low in open_names:
@@ -1321,12 +1321,12 @@ class EinkaufslisteManager:
         return out
 
     def _offers_merged(self) -> dict[str, list[dict[str, Any]]]:
-        """Marktguru (nur wenn eingeschaltet) + gemeldete Angebote (immer – kommen aus dem eigenen Haus)."""
+        """Marktguru (nur wenn eingeschaltet) + gemeldete Angebote (immer kommen aus dem eigenen Haus)."""
         out = {k: list(v) for k, v in self.offers_data.items()} if (self.offers_cfg or {}).get("enabled") else {}
         try:
             for k, v in self._offers_ext_matched().items():
                 out.setdefault(k, []).extend(v)
-        except Exception:  # noqa: BLE001 – kaputte Meldung darf die Liste nie blockieren
+        except Exception:  # noqa: BLE001 kaputte Meldung darf die Liste nie blockieren
             _LOGGER.exception("Gemeldete Angebote konnten nicht zugeordnet werden")
         return out
 
@@ -1353,7 +1353,7 @@ class EinkaufslisteManager:
     def take_offer(self, offer: dict[str, Any], item_id: str | None = None, name: str | None = None,
                    store_id: str | None = None, by: str | None = None, by_id: str | None = None,
                    extra: bool = False) -> dict[str, Any]:
-        """Angebot übernehmen (extra=True: „zusätzlich“ – dein Produkt bleibt offen, wird nicht abgehakt): neuer Artikel mit dem Namen des Angebots (im Geschäft des Angebots),
+        """Angebot übernehmen (extra=True: „zusätzlich“ dein Produkt bleibt offen, wird nicht abgehakt): neuer Artikel mit dem Namen des Angebots (im Geschäft des Angebots),
         das Angebot steht in einem eigenen Feld (nicht in der Notiz), das ursprüngliche Produkt wird abgehakt.
         Artikel aus Angeboten verschwinden beim Abhaken ganz."""
         store_id = self._check_store(store_id)
@@ -1411,7 +1411,7 @@ class EinkaufslisteManager:
                     gone = self._parse_offer_dt(off["expired"])
                     if gone is not None and now - gone >= timedelta(days=1):
                         if item.get("from_offer"):
-                            gone_items.append(item)  # 1 Tag „Angebot vorbei“ ist um – Angebots-Artikel raus
+                            gone_items.append(item)  # 1 Tag „Angebot vorbei“ ist um Angebots-Artikel raus
                         else:
                             item.pop("offer", None)
                         n += 1
@@ -1433,7 +1433,7 @@ class EinkaufslisteManager:
                     item["note"] = note or None
                 item["offer"] = {"expired": now.isoformat()}
                 n += 1
-            except Exception:  # noqa: BLE001 – ein kaputtes Angebot darf nie alle anderen blockieren
+            except Exception:  # noqa: BLE001 ein kaputtes Angebot darf nie alle anderen blockieren
                 _LOGGER.exception("Angebot konnte nicht geprüft werden: %s", item.get("name"))
         for item in gone_items:
             try:
@@ -1511,7 +1511,7 @@ class EinkaufslisteManager:
         return out
 
     def timer_notify_targets(self, timer: dict[str, Any]) -> list[str]:
-        """Wohin die Meldung geht: alle ausgewählten – oder (Schalter an) die Handys des Starters.
+        """Wohin die Meldung geht: alle ausgewählten oder (Schalter an) die Handys des Starters.
         Hat der Starter kein Handy, gibt es keine Meldung (Marcos Wunsch 26.11.2026)."""
         cfg = self.timer_notify or {}
         if cfg.get("starter"):
@@ -1519,7 +1519,7 @@ class EinkaufslisteManager:
         return [s for s in cfg.get("services") or [] if self.hass.services.has_service("notify", s)]
 
     async def _send_timer_notify(self, timer: dict[str, Any], recipe: dict[str, Any] | None) -> None:
-        """Handy-Meldung „Timer fertig“ – klappt auch, wenn keine Karte offen ist. Fehler stören den Timer nie."""
+        """Handy-Meldung „Timer fertig“ klappt auch, wenn keine Karte offen ist. Fehler stören den Timer nie."""
         parts = [timer["label"]]
         if recipe and recipe["name"] != timer["label"]:
             parts.append(recipe["name"])
@@ -1534,7 +1534,7 @@ class EinkaufslisteManager:
         for svc in self.timer_notify_targets(timer):
             try:
                 await self.hass.services.async_call("notify", svc, payload, blocking=True)
-            except Exception as err:  # noqa: BLE001 – ein kaputtes Handy darf die anderen nicht aufhalten
+            except Exception as err:  # noqa: BLE001 ein kaputtes Handy darf die anderen nicht aufhalten
                 _LOGGER.warning("Timer-Meldung an notify.%s ging nicht: %s", svc, err)
 
     def recalls_info(self) -> dict[str, Any] | None:
@@ -1572,13 +1572,13 @@ class EinkaufslisteManager:
         self._changed()
 
     def dismiss_recall(self, recall_id: str) -> dict[str, Any] | None:
-        """Treffer wegklicken (er kommt nicht wieder – die Warnung gilt als gemeldet)."""
+        """Treffer wegklicken (er kommt nicht wieder die Warnung gilt als gemeldet)."""
         self.recalls_hits = [h for h in self.recalls_hits if h.get("id") != recall_id]
         self._changed()
         return self.recalls_info()
 
     def grocy_info(self) -> dict[str, Any] | None:
-        """Grocy-Abgleich für die Karte – NIE mit Schlüssel und Verknüpfungen."""
+        """Grocy-Abgleich für die Karte NIE mit Schlüssel und Verknüpfungen."""
         cfg = self.grocy
         if not cfg or not cfg.get("url"):
             return None
@@ -1615,7 +1615,7 @@ class EinkaufslisteManager:
         for k in ("last_b", "count_a", "count_b"):
             if same and k in old:
                 cfg[k] = old[k]
-        # Verknüpfungen nur behalten, wenn Server, Liste UND Abgleich-Art gleich blieben – sonst würden
+        # Verknüpfungen nur behalten, wenn Server, Liste UND Abgleich-Art gleich blieben sonst würden
         # bestehende Zeilen als „in Grocy gelöscht“ gelten und bei uns abgehakt.
         if same and "links" in old and str(old.get("list_id") or 1) == str(list_id) and old.get("a_mode") == a_mode:
             cfg["links"] = old["links"]
@@ -1888,13 +1888,13 @@ class EinkaufslisteManager:
         try:
             raw = base64.b64decode(text, validate=True)
         except (binascii.Error, ValueError) as err:
-            raise ValueError("Das Foto konnte nicht gelesen werden.") from err
+            raise ValueError("Foto konnte nicht gelesen werden.") from err
         if not raw.startswith(b"\xff\xd8"):
-            raise ValueError("Das Foto muss ein JPEG sein.")
+            raise ValueError("Foto muss JPEG sein.")
         if len(raw) > self.CARD_PHOTO_MAX:
             raise ValueError("Das Foto ist zu groß.")
         if sum(1 for c in self.cards if c.get("photo") and c is not skip) >= self.CARD_PHOTO_LIMIT:
-            raise ValueError("Das sind schon sehr viele Kartenfotos – bitte erst bei einer Karte eins löschen.")
+            raise ValueError("Zu viele Kartenfotos.")
         return text
 
     def _card_store(self, store_id: Any) -> str | None:
@@ -1911,9 +1911,9 @@ class EinkaufslisteManager:
         """Neue Karte: „für alle“ oder nur für den, der sie anlegt. Mit Foto geht sie auch ohne lesbaren Code."""
         fields = self._card_checked(name, code, fmt, color, bool(photo))
         if len(self.cards) >= 80:
-            raise ValueError("Das sind schon sehr viele Karten – bitte erst eine löschen.")
+            raise ValueError("Zu viele Kartenfotos.")
         if not shared and not user_id:
-            raise ValueError("Eine persönliche Karte geht nur mit Benutzerkonto – wähle „für alle“.")
+            raise ValueError("Persönliche Karte nur mit Benutzerkonto.")
         if any(c["name"].lower() == fields["name"].lower() and (c.get("owner") is None or c.get("owner") == user_id) for c in self.cards):
             raise ValueError(f"Die Karte „{fields['name']}“ gibt es schon.")
         card = {"id": _new_id(), **fields, "owner": None if shared else user_id, "owner_name": None if shared else user_name}
@@ -1957,7 +1957,7 @@ class EinkaufslisteManager:
         return next(c for c in self.cards_for(user_id) if c["id"] == card_id)
 
     def card_photo(self, card_id: str, user_id: str | None) -> dict[str, Any]:
-        """Das Kartenfoto – nur für den, der die Karte sehen darf."""
+        """Das Kartenfoto nur für den, der die Karte sehen darf."""
         card = self._card_mine(card_id, user_id)
         return {"photo": card.get("photo") or ""}
 
@@ -1978,7 +1978,7 @@ class EinkaufslisteManager:
         self._changed()
 
     def set_geo_radius(self, radius: Any) -> None:
-        """Umkreis (Meter), in dem ein Geschäft auch ohne Zone erkannt wird – gilt für alle."""
+        """Umkreis (Meter), in dem ein Geschäft auch ohne Zone erkannt wird gilt für alle."""
         self.geo_radius = _clean_geo_radius(radius)
         self._changed()
 
@@ -2053,7 +2053,7 @@ class EinkaufslisteManager:
                 done.add(key)
                 try:
                     self.geo[key] = await async_geocode(self.hass, addr, country)
-                except Exception as err:  # noqa: BLE001 – Netz weg o. Ä.: nichts merken, später nochmal (nächster Anlass oder in 6 Stunden)
+                except Exception as err:  # noqa: BLE001 Netz weg o. Ä.: nichts merken, später nochmal (nächster Anlass oder in 6 Stunden)
                     _LOGGER.debug("Adresse „%s“ gerade nicht nachschlagbar: %s", addr, err)
                     break
                 changed = True
@@ -2188,7 +2188,7 @@ class EinkaufslisteManager:
             base = get_url(self.hass, allow_internal=False, allow_ip=False, require_ssl=True, prefer_cloud=True)
         except NoURLAvailableError:
             return None
-        except Exception:  # noqa: BLE001 – lieber keine Adresse als ein Fehler
+        except Exception:  # noqa: BLE001 lieber keine Adresse als ein Fehler
             return None
         return base.rstrip("/") + "/einkaufsliste/app/"
 
@@ -2201,7 +2201,7 @@ class EinkaufslisteManager:
                 continue
             if e["a"] in ("out", "gone"):
                 sid = e.get("s")
-            else:  # ⇄ verschoben – aus „Egal wo“ ist nur ein Umzug, kein „nicht bekommen“
+            else:  # ⇄ verschoben aus „Egal wo“ ist nur ein Umzug, kein „nicht bekommen“
                 sid = by_name.get(str(e.get("d") or "").split(" → ")[0].strip().lower())
             if sid:
                 key = f"{e['n'].lower()}|{sid}"
@@ -2211,7 +2211,7 @@ class EinkaufslisteManager:
         return {k: v for k, v in out.items() if v >= 2}
 
     def hide_missed(self, name: str, store_id: str) -> None:
-        """✕ „Oft nicht bekommen“ ausblenden („hab ich geregelt“) – der Verlauf bleibt, es zählt ab jetzt neu."""
+        """✕ „Oft nicht bekommen“ ausblenden („hab ich geregelt“) der Verlauf bleibt, es zählt ab jetzt neu."""
         key = f"{(name or '').strip().lower()}|{store_id}"
         if not name or not self.store_by_id(store_id):
             raise ValueError("Diesen Eintrag gibt es nicht.")
@@ -2247,7 +2247,7 @@ class EinkaufslisteManager:
         self, name: str, category_id: str | None = None, store_id: str | None = None, barcode: str | None = None,
         note: str | None = None, log: bool = True,
     ) -> dict[str, Any]:
-        """Neues Produkt direkt im Katalog – ohne es auf die Liste zu setzen (optional gleich mit Barcode)."""
+        """Neues Produkt direkt im Katalog ohne es auf die Liste zu setzen (optional gleich mit Barcode)."""
         name = _nice(name or "")
         if not name or len(name) > 80:
             raise ValueError("Wie heißt das Produkt?")
@@ -2255,17 +2255,17 @@ class EinkaufslisteManager:
         key = name.lower()
         pkey = product_key(name, note)
         if not note and key in self.history:
-            raise ValueError(f"„{self.history[key]['name']}“ gibt es schon – gib eine Eigene Notiz zum Unterscheiden an.")
+            raise ValueError(f"„{self.history[key]['name']}“ existiert bereits.")
         if note and any(p["key"] == pkey for p in self.products()):
-            raise ValueError(f"„{name} – {note}“ gibt es schon.")
+            raise ValueError(f"„{name} – {note}“ existiert bereits.")
         code = "".join(ch for ch in str(barcode or "") if ch.isdigit())
         if barcode and not code:
-            raise ValueError("Das ist kein gültiger Barcode.")
+            raise ValueError("Kein gültiger Barcode.")
         if code and code in self.barcodes and self.barcodes[code].get("name"):
-            raise ValueError(f"Der Barcode gehört schon zu „{self.barcodes[code]['name']}“.")
+            raise ValueError(f"Barcode gehört schon zu „{self.barcodes[code]['name']}“.")
         twin = self._barcode_twin(code) if code else None
         if twin:
-            raise ValueError(f"Den Barcode gibt es schon, nur mit anderen Nullen geschrieben ({twin[0]}): er gehört zu „{twin[1]['name']}“.")
+            raise ValueError(f"Barcode existiert bereits ({twin[0]}): er gehört zu „{twin[1]['name']}“.")
         if key not in self.history:
             self.history[key] = {
                 "name": name,
@@ -2307,7 +2307,7 @@ class EinkaufslisteManager:
                     "unit": hist.get("unit"),  # gemerkte Einheit beim direkten Eintragen
                     "unit_fixed": bool(hist.get("unit_fixed")),
                     "stores": [sid for sid in hist.get("stores", []) if self.store_by_id(sid)],  # gibt's bei …
-                    "scanned": False,  # neu gescannt – noch nicht geprüft
+                    "scanned": False,  # neu gescannt noch nicht geprüft
                     "barcodes": [],
                     "photos": 0,
                     "open": 0,
@@ -2378,20 +2378,20 @@ class EinkaufslisteManager:
         stores: list[str] | None = None,
         own_note: str | None = None,
     ) -> dict[str, Any]:
-        """Produkt im Katalog ändern – zieht Artikel, Rezepte, Fotos, Barcodes und Verlauf mit.
+        """Produkt im Katalog ändern zieht Artikel, Rezepte, Fotos, Barcodes und Verlauf mit.
 
         unit: „Pck.“ usw. = fest eingestellte Einheit beim direkten Eintragen, "" = wieder selbst lernen.
         """
         key = (key or "").lower()
         prod = next((p for p in self.products() if p["key"] == key), None)
         if prod is None:
-            raise ValueError("Dieses Produkt gibt es nicht (mehr).")
+            raise ValueError("Produkt gibt es nicht.")
         new_name = _nice(name) if name is not None else prod["name"]
         if not new_name:
-            raise ValueError("Der Name darf nicht leer sein.")
+            raise ValueError("Name darf nicht leer sein.")
         new_note = _note(note) if note is not None else prod["note"]
         # Bei Produkten OHNE Barcode ist die Eigene Notiz das Erkennungsmerkmal (wie beim Eintragen auf der Liste):
-        # neu eingetragen (und gibt es den Namen schon als anderes Produkt), wird sie zur Variante – so werden „Batterien“ + „AA“ und „Batterien“ + „AAA“ nicht zu EINEM Produkt
+        # neu eingetragen (und gibt es den Namen schon als anderes Produkt), wird sie zur Variante so werden „Batterien“ + „AA“ und „Batterien“ + „AAA“ nicht zu EINEM Produkt
         if own_note is not None and not new_note and not prod["barcodes"]:
             own_txt = _own(own_note)
             same_name = any(p["key"] != key and p["name"].lower() == new_name.lower() for p in self.products())  # gibt es den Namen noch einmal?
@@ -2401,7 +2401,7 @@ class EinkaufslisteManager:
         new_key = product_key(new_name, new_note)
         if new_key != key and any(p["key"] == new_key for p in self.products()):
             raise ValueError(
-                f"„{new_name}{' – ' + new_note if new_note else ''}“ gibt es schon – bitte „Zusammenführen“ benutzen.")
+                f"„{new_name}{' – ' + new_note if new_note else ''}“ existiert bereits. Bitte zusammenführen.")
         cat = self._check_category(category_id) if category_id is not None else None
         store = self._check_store(store_id) if store_id is not None else None
         if unit and unit not in UNIT_CHOICES:
@@ -2415,7 +2415,7 @@ class EinkaufslisteManager:
                     thing["category_id"] = cat
         if store_id is not None:
             # Geschäft im Katalog hat Vorrang: Rezepte ziehen immer mit,
-            # bereits abgehakte Artikel auf der Liste auch – aber offene
+            # bereits abgehakte Artikel auf der Liste auch aber offene
             # Artikel bleiben stehen, damit beim Einkaufen nichts "springt".
             for recipe in self.recipes:
                 for ri in recipe["items"]:
@@ -2479,7 +2479,7 @@ class EinkaufslisteManager:
             self._set_own_note(new_name, new_note, _own(own_note))
         if unit is not None and new_name.lower() in self.history:
             target = self.history[new_name.lower()]
-            if unit:  # im Katalog fest eingestellt – wird nicht mehr überschrieben
+            if unit:  # im Katalog fest eingestellt wird nicht mehr überschrieben
                 target.update(unit=unit, unit_fixed=True)
             else:  # „automatisch“: wieder aus dem Eintragen lernen
                 target.pop("unit", None)
@@ -2488,9 +2488,9 @@ class EinkaufslisteManager:
         return next((p for p in self.products() if p["key"] == new_key), {"key": new_key})
 
     def _learn_store(self, name: str, store_id: str | None, usual: bool = True) -> None:
-        """Wo etwas gekauft wurde, gibt es das auch – für „Gibt's bei“ (mehrere Geschäfte pro Produkt).
+        """Wo etwas gekauft wurde, gibt es das auch für „Gibt's bei“ (mehrere Geschäfte pro Produkt).
 
-        usual=False: „Egal wo“ mit „Nicht bei …“ – zählt für „Gibt's bei“, schlägt beim Eintragen aber kein Geschäft vor."""
+        usual=False: „Egal wo“ mit „Nicht bei …“ zählt für „Gibt's bei“, schlägt beim Eintragen aber kein Geschäft vor."""
         if not store_id or not self.store_by_id(store_id):
             return
         hist = self.history.get((name or "").lower())
@@ -2499,7 +2499,7 @@ class EinkaufslisteManager:
         stores = hist.setdefault("stores", [])
         if store_id not in stores:
             stores.append(store_id)
-        # Wo wird es wirklich gekauft? Jedes Abhaken zählt – das Geschäft mit den meisten Haken (ab 2×) ist „meist dort“
+        # Wo wird es wirklich gekauft? Jedes Abhaken zählt das Geschäft mit den meisten Haken (ab 2×) ist „meist dort“
         bought = hist.setdefault("bought", {})
         bought[store_id] = int(bought.get(store_id, 0)) + 1
         if not usual:
@@ -2615,7 +2615,7 @@ class EinkaufslisteManager:
                 item["own_note"] = self.own_notes[okey]
 
     def _set_own_note(self, name: str, note: str | None, text: str | None) -> None:
-        """Eigene Notiz eines Produkts setzen/löschen – auch bei seinen Artikeln auf der Liste."""
+        """Eigene Notiz eines Produkts setzen/löschen auch bei seinen Artikeln auf der Liste."""
         key = product_key(name, note)
         if text:
             self.own_notes[key] = text
@@ -2684,7 +2684,7 @@ class EinkaufslisteManager:
     async def async_delete_product(self, key: str) -> dict[str, Any]:
         """Produkt ganz löschen: Fotos, Barcodes, Vorschlag UND alle Artikel auf der Liste (offen + erledigt).
 
-        Rezepte werden NICHT still geändert – zurück kommt, in welchen es noch steht.
+        Rezepte werden NICHT still geändert zurück kommt, in welchen es noch steht.
         """
         key = (key or "").lower()
         in_recipes = self.recipes_with(key)
@@ -2719,7 +2719,7 @@ class EinkaufslisteManager:
             self.catalog_extra.setdefault(product_key(item["name"], note), {"name": item["name"], "note": note})
 
     def purge_items(self, scope: str = "done", store: str | None = None) -> dict[str, Any]:
-        """Artikel von der Liste löschen – der Katalog (Vorschläge, Fotos, Barcodes, Notizen …) bleibt.
+        """Artikel von der Liste löschen der Katalog (Vorschläge, Fotos, Barcodes, Notizen …) bleibt.
 
         scope "done" = nur Erledigte, "all" = offene und erledigte.
         store: Geschäfts-ID, "none" = „Egal wo“, leer/None = alle Geschäfte.
@@ -2774,7 +2774,7 @@ class EinkaufslisteManager:
         Spitznamen und Gedächtnis ziehen um. Der alte Name wird ein Spitzname, damit er künftig beim richtigen landet."""
         from_key, into_key = (from_key or "").lower(), (into_key or "").lower()
         if from_key == into_key:
-            raise ValueError("Das ist dasselbe Produkt – zum Zusammenführen brauche ich zwei verschiedene.")
+            raise ValueError("Gleiches Produkt ausgewählt.")
         prods = {p["key"]: p for p in self.products()}
         src, dst = prods.get(from_key), prods.get(into_key)
         if src is None or dst is None:
@@ -2785,7 +2785,7 @@ class EinkaufslisteManager:
             if item.get("recipe_id") or product_key(item["name"], item.get("note")) != from_key:
                 continue
             same = self._find_same(name, note, item.get("for_whom"), item.get("store_id"), None, skip_id=item["id"])
-            if same is not None:  # gibt es dort schon: nicht doppelt – ein offener Eintrag holt den erledigten zurück
+            if same is not None:  # gibt es dort schon: nicht doppelt ein offener Eintrag holt den erledigten zurück
                 if not item["checked"] and same["checked"]:
                     self.set_checked(same["id"], False, None, None)
                 self.items.remove(item)
@@ -2862,7 +2862,7 @@ class EinkaufslisteManager:
     def pin_item(self, item_id: str, pinned: bool) -> dict[str, Any]:
         """Anpinnen: der Artikel wird beim automatischen Aufräumen übersprungen (nur wenn Einstellungen → Aufräumen → Anpinnen an ist)."""
         if pinned and not self.pin_on:
-            raise ValueError("Anpinnen ist aus – einschalten unter Einstellungen → Aufräumen.")
+            raise ValueError("Anpinnen deaktiviert.")
         item = self.get_item(item_id)
         if pinned:
             item["pinned"] = True
@@ -2877,7 +2877,7 @@ class EinkaufslisteManager:
     @callback
     def mark_gone(self, item_id: str) -> dict[str, Any]:
         """„War nicht da“ (brauch ich nicht mehr): bleibt für alle sichtbar stehen (grau, „war nicht da“)
-        und wird nach GONE_DAYS Tagen automatisch abgehakt – zählt aber NICHT als gekauft."""
+        und wird nach GONE_DAYS Tagen automatisch abgehakt zählt aber NICHT als gekauft."""
         item = self.get_item(item_id)
         if item["checked"]:
             raise ValueError("Der Artikel ist schon abgehakt.")
@@ -2915,7 +2915,7 @@ class EinkaufslisteManager:
 
     @callback
     def remove_barcode(self, code: str) -> None:
-        """▥ Einen einzelnen Barcode vom Produkt lösen (das Produkt bleibt)."""
+        """Einen einzelnen Barcode vom Produkt lösen (das Produkt bleibt)."""
         if self.barcodes.pop(str(code).strip(), None) is None:
             raise ValueError("Diesen Barcode gibt es nicht (mehr).")
         self._changed()
@@ -2964,7 +2964,7 @@ class EinkaufslisteManager:
         return self.get_errors()
 
     # ------------------------------------------------------------------ Verlauf
-    # Wer gerade etwas tut – pro Befehl getrennt (ContextVar), damit sich gleichzeitige Befehle nicht vermischen
+    # Wer gerade etwas tut pro Befehl getrennt (ContextVar), damit sich gleichzeitige Befehle nicht vermischen
     @property
     def _actor(self) -> dict[str, Any]:
         return _ACTOR.get()
@@ -3147,7 +3147,7 @@ class EinkaufslisteManager:
         if not cat_id or not self.category_by_id(cat_id):
             return
         if self.guess_category(name) == cat_id:
-            return  # das Wörterbuch wusste es schon – nichts zu lernen
+            return  # das Wörterbuch wusste es schon nichts zu lernen
         for word in dict.fromkeys(_cat_tokens(name)):
             counts = self.cat_words.setdefault(word, {})
             counts[cat_id] = counts.get(cat_id, 0) + 1
@@ -3199,7 +3199,7 @@ class EinkaufslisteManager:
             last_used=_now_iso(),
         )
         self._remember_not_in(entry, item)
-        # Einheit merken („Backpulver“ -> Pck.) – nur beim direkten Eintragen, nicht aus Rezepten,
+        # Einheit merken („Backpulver“ -> Pck.) nur beim direkten Eintragen, nicht aus Rezepten,
         # und nicht, wenn sie im Katalog fest eingestellt ist
         if not item.get("recipe_id") and not entry.get("unit_fixed"):
             unit = unit_of(item.get("quantity"))
@@ -3222,7 +3222,7 @@ class EinkaufslisteManager:
 
     @staticmethod
     def _remember_not_in(entry: dict[str, Any], item: dict[str, Any]) -> None:
-        """„Nicht bei …“ beim Produkt merken (nur bei „Egal wo“) – kommt beim nächsten Eintragen wieder mit."""
+        """„Nicht bei …“ beim Produkt merken (nur bei „Egal wo“) kommt beim nächsten Eintragen wieder mit."""
         if item.get("recipe_id"):
             return
         if not item.get("store_id") and item.get("not_in"):
@@ -3231,7 +3231,7 @@ class EinkaufslisteManager:
             entry.pop("not_in", None)
 
     def _year_count(self, kind: str, item: dict[str, Any], who: str | None) -> None:
-        """Jahresrückblick: nur zählen (Anzahl pro Produkt, Person, Geschäft und Monat) – keine Einzelheiten, bleibt in Home Assistant."""
+        """Jahresrückblick: nur zählen (Anzahl pro Produkt, Person, Geschäft und Monat) keine Einzelheiten, bleibt in Home Assistant."""
         if not self.year_on:
             return
         now = dt_util.now()
@@ -3292,7 +3292,7 @@ class EinkaufslisteManager:
     def stats_summary(self) -> dict[str, Any]:
         """Statistik-Reiter: meistgekaufte Artikel, Einkäufe je Geschäft, Person und Monat (die letzten 12 Monate).
 
-        Nutzt die Zähler vom Jahresrückblick (nur Anzahlen, bleiben in Home Assistant) und – falls an –
+        Nutzt die Zähler vom Jahresrückblick (nur Anzahlen, bleiben in Home Assistant) und falls an –
         die Beträge aus dem Einkaufs-Protokoll.
         """
         now = dt_util.now()
@@ -3378,7 +3378,7 @@ class EinkaufslisteManager:
         )
 
     def _fire_bought(self, item: dict[str, Any], by: str | None) -> None:
-        """Ein Artikel wurde abgehakt (= gekauft) – für eigene Automationen"""
+        """Ein Artikel wurde abgehakt (= gekauft) für eigene Automationen"""
         self._year_count("bought", item, by)
         store = self.store_by_id(item.get("store_id"))
         cat = self.category_by_id(item.get("category_id"))
@@ -3420,7 +3420,7 @@ class EinkaufslisteManager:
     ) -> dict[str, Any]:
         """Artikel hinzufügen.
 
-        not_in: nur bei „Egal wo“ – in diesen Geschäften (IDs) steht der Artikel nicht (None = nicht ändern).
+        not_in: nur bei „Egal wo“ in diesen Geschäften (IDs) steht der Artikel nicht (None = nicht ändern).
 
         Gibt es schon einen Artikel mit gleichem Namen, gleicher Notiz, gleichem
         „für wen“ und gleichem Geschäft, wird kein zweiter angelegt: Ist er abgehakt, kommt er wieder
@@ -3432,9 +3432,9 @@ class EinkaufslisteManager:
             bare = is_bare(quantity)
         name, note = self.resolve_alias(_nice(name), note)  # „Tempos“ -> Taschentücher
         if not name:
-            raise ValueError("Ohne Namen geht's nicht – was soll denn gekauft werden?")
+            raise ValueError("Name eintragen")
         store_id = self._check_store(store_id)
-        # Keine Kategorie mitgegeben (Angebote, E-Mail, Alexa, Text-Import …)? Dann raten – erst „wie beim letzten Mal“,
+        # Keine Kategorie mitgegeben (Angebote, E-Mail, Alexa, Text-Import …)? Dann raten erst „wie beim letzten Mal“,
         # sonst das Wörterbuch. Eine ausdrücklich gewählte Kategorie (auch „Ohne“ = None) bleibt, wie sie ist.
         auto = category_id is AUTO_CATEGORY
         category_id = None if auto else self._check_category(category_id)
@@ -3472,7 +3472,7 @@ class EinkaufslisteManager:
         existing = self._find_same(name, note, for_whom, store_id, recipe_id)
         if existing is not None:
             if not from_offer and recipe_id is None and existing.get("from_offer"):
-                # ✍️ von Hand (nochmal) eingetragen: ab jetzt dein Artikel, verschwindet nicht mit dem Angebot
+                # von Hand (nochmal) eingetragen: ab jetzt dein Artikel, verschwindet nicht mit dem Angebot
                 for k in ("from_offer", "offer", "orig"):
                     existing.pop(k, None)
             readded = existing["checked"]
@@ -3542,7 +3542,7 @@ class EinkaufslisteManager:
         return item
 
     def _set_not_in(self, item: dict[str, Any], value: Any) -> None:
-        """„Nicht bei …“ setzen – leer = Feld ganz weg (alte Artikel bleiben unverändert)."""
+        """„Nicht bei …“ setzen leer = Feld ganz weg (alte Artikel bleiben unverändert)."""
         clean = self._clean_not_in(value)
         if clean:
             item["not_in"] = clean
@@ -3579,7 +3579,7 @@ class EinkaufslisteManager:
             skip_id=item_id,
         ):
             raise ValueError(
-                f"„{new['name']}“ gibt es schon – unterscheide ihn über Notiz, „für wen“ oder Geschäft."
+                f"„{new['name']}“ existiert bereits."
             )
         before = dict(item)
         everywhere = fields.pop("everywhere", False)
@@ -3669,7 +3669,7 @@ class EinkaufslisteManager:
     ) -> dict[str, Any]:
         """Abhaken oder wieder auf die Liste nehmen (None = umschalten).
 
-        undo: ↩️ „Rückgängig“ – war nur ein Versehen, also Datum und Eintrager bleiben wie vorher.
+        undo: ↩️ „Rückgängig“ war nur ein Versehen, also Datum und Eintrager bleiben wie vorher.
 
         at_store: ein „Egal wo“-Artikel wird in diesem Geschäft abgehakt -> gehört ab jetzt dorthin
         (dort unter „Erledigt“, bei den anderen weg; wieder draufgesetzt landet er dort).
@@ -3679,7 +3679,7 @@ class EinkaufslisteManager:
             checked = not item["checked"]
         if checked == item["checked"]:
             return item
-        # mit „Nicht bei …“ hast du schon entschieden („überall außer …“) – dann bleibt er „Egal wo“
+        # mit „Nicht bei …“ hast du schon entschieden („überall außer …“) dann bleibt er „Egal wo“
         if checked and item["store_id"] is None and not item.get("recipe_id") and not item.get("not_in") and self.store_by_id(at_store):
             old = self._find_same(item["name"], item.get("note"), item.get("for_whom"), at_store, None)
             if old is not None and old is not item and old["checked"]:
@@ -3703,7 +3703,7 @@ class EinkaufslisteManager:
                 self._learn_store(item["name"], at_store, usual=False)
             self._fire_bought(item, by)
         elif undo:
-            # ↩️ Rückgängig: nur den Haken weg – altes Datum und Eintrager bleiben
+            # ↩️ Rückgängig: nur den Haken weg altes Datum und Eintrager bleiben
             item.update(checked=False, checked_at=None, checked_by=None)
             self._changed()
             return item
@@ -3729,7 +3729,7 @@ class EinkaufslisteManager:
         """Teilweise gekauft: „2 von 3 bekommen“.
 
         Das Gekaufte zählt wie abgehakt (Verlauf, Jahresrückblick, Ereignis einkaufsliste_item_bought mit der
-        gekauften Menge), der Rest bleibt offen auf der Liste – mit gleicher Einheit („3 Pck.“ -> „1 Pck.“).
+        gekauften Menge), der Rest bleibt offen auf der Liste mit gleicher Einheit („3 Pck.“ -> „1 Pck.“).
         Alles bekommen? Dann ist es ganz normales Abhaken.
         """
         item = self.get_item(item_id)
@@ -3737,13 +3737,13 @@ class EinkaufslisteManager:
             raise ValueError("Der Artikel ist schon abgehakt.")
         total = amount_of(item.get("quantity"))
         if total is None:
-            raise ValueError("Bei dieser Menge kann ich nicht rechnen – bitte einfach abhaken.")
+            raise ValueError("Menge nicht berechenbar.")
         try:
             value = float(str(got).replace(",", "."))
         except (TypeError, ValueError) as err:
-            raise ValueError("Wie viele hast du bekommen? Bitte eine Zahl.") from err
+            raise ValueError("Zahl angeben") from err
         if value <= 0:
-            raise ValueError("Wie viele hast du bekommen? Bitte mehr als 0.")
+            raise ValueError("Kann nicht 0 betragen")
         if value >= total:
             return self.set_checked(item_id, True, by, by_id, at_store)
         bought_qty, rest_qty = with_amount(item.get("quantity"), value), with_amount(item.get("quantity"), total - value)
@@ -3769,7 +3769,7 @@ class EinkaufslisteManager:
         target = self._check_store(None if store_id == "~none" else store_id)
         if target == item["store_id"]:
             return item
-        if target is None:  # nach „Egal wo“: steht dann in jedem Geschäft – einfach umziehen
+        if target is None:  # nach „Egal wo“: steht dann in jedem Geschäft einfach umziehen
             source = (self.store_by_id(item["store_id"]) or {}).get("name", "?")
             twin = self._find_same(item["name"], item.get("note"), item.get("for_whom"), None, item.get("recipe_id"))
             if twin is not None and twin is not item:
@@ -3793,7 +3793,7 @@ class EinkaufslisteManager:
             item["name"], item.get("note"), item.get("for_whom"), target, item.get("recipe_id")
         )
         if item["store_id"] is None and not item["checked"]:
-            # aus „Egal wo“: einfach umziehen – kein abgehakter Rest bleibt zurück
+            # aus „Egal wo“: einfach umziehen kein abgehakter Rest bleibt zurück
             if twin is not None and not twin["checked"]:  # dort schon offen -> zusammenlegen
                 if item.get("quantity"):
                     twin["quantity"] = item["quantity"]
@@ -3892,10 +3892,10 @@ class EinkaufslisteManager:
         return [entry["id"], *entry.get("more", [])]
 
     async def async_replace_db_photo(self, key: str, raw: bytes) -> str:
-        """Datenbank-Foto durch das aktuelle ersetzen – eigene Fotos bleiben, nichts kommt doppelt dazu.
+        """Datenbank-Foto durch das aktuelle ersetzen eigene Fotos bleiben, nichts kommt doppelt dazu.
 
         Gibt zurück: "same" (schon aktuell), "replaced" (altes Datenbank-Foto ersetzt), "added" (neu dazu)
-        oder "full" (schon MAX_PHOTOS eigene Fotos – kein Platz).
+        oder "full" (schon MAX_PHOTOS eigene Fotos kein Platz).
         """
         entry = self.photos.get(key)
         if entry is None:
@@ -4031,7 +4031,7 @@ class EinkaufslisteManager:
         return {"keys": todo, "total": len(keys), "all": keys, "names": names}
 
     def product_label(self, key: str) -> str:
-        """Name des Produkts in Originalschreibweise (Name|Notiz) – für ein neues Foto."""
+        """Name des Produkts in Originalschreibweise (Name|Notiz) für ein neues Foto."""
         for code in self.barcodes_for(key):
             bc = self.barcodes[code]
             return bc["name"] + (f"|{bc['note']}" if bc.get("note") else "")
@@ -4141,10 +4141,10 @@ class EinkaufslisteManager:
         }
 
     async def async_check(self, fix: bool = False, fixes: dict[str, str] | None = None) -> dict[str, Any]:
-        """ Alles ok? – sucht kaputte oder unvollständige Einträge.
+        """ Alles ok? sucht kaputte oder unvollständige Einträge.
 
         Jeder Fund ist ein eigener Eintrag mit: was genau los ist (text), wie repariert wird (how)
-        und – wo man wählen kann – Auswahl (options) samt Vorschlag (default).
+        und wo man wählen kann Auswahl (options) samt Vorschlag (default).
         fixes = {Fund-ID: gewählter Wert}: nur diese werden repariert (Wert "" = so wie vorgeschlagen,
         bei Auswahl-Funden „leer lassen“). fix=True repariert alles mit Vorschlag.
         """
@@ -4210,7 +4210,7 @@ class EinkaufslisteManager:
             if cut and not key.startswith(("rezept#", "bon#")):
                 async def refetch(_v, key=key):
                     await self.async_drop_cut_photos(key)
-                    from .barcode import async_auto_photo  # noqa: PLC0415 – erst hier, damit nichts im Kreis importiert wird
+                    from .barcode import async_auto_photo  # noqa: PLC0415 erst hier, damit nichts im Kreis importiert wird
                     for code in self.barcodes_for(key):
                         if await async_auto_photo(self.hass, self, code, self.product_label(key)):
                             break
@@ -4247,7 +4247,7 @@ class EinkaufslisteManager:
             out: dict[str, str] = {}
             for _k, pid in prod_photos:
                 try:
-                    out[pid] = hashlib.md5(self._photo_path(pid).read_bytes()).hexdigest()  # noqa: S324 – nur zum Vergleichen
+                    out[pid] = hashlib.md5(self._photo_path(pid).read_bytes()).hexdigest()  # noqa: S324 nur zum Vergleichen
                 except OSError:
                     continue
             return out
@@ -4288,10 +4288,10 @@ class EinkaufslisteManager:
 
         for code, bc in list(self.barcodes.items()):
             if not bc.get("name"):
-                add(f"bc_noname:{code}", f"▥ Barcode {code} hat keinen Produktnamen", "Barcode löschen",
+                add(f"bc_noname:{code}", f"Barcode {code} hat keinen Produktnamen", "Barcode löschen",
                     lambda _v, code=code: self.barcodes.pop(code, None))
 
-        # ▥ Derselbe Barcode zweimal (nur mit anderen Nullen geschrieben) – bei einem Produkt oder bei zwei verschiedenen
+        # Derselbe Barcode zweimal (nur mit anderen Nullen geschrieben) bei einem Produkt oder bei zwei verschiedenen
         by_norm: dict[str, list[str]] = {}
         for code, bc in self.barcodes.items():
             if bc.get("name"):
@@ -4306,13 +4306,13 @@ class EinkaufslisteManager:
                 la = (a["name"] + (f" · {a['note']}" if a.get("note") else ""))
                 lb = (b["name"] + (f" · {b['note']}" if b.get("note") else ""))
                 if product_key(a["name"], a.get("note")) == product_key(b["name"], b.get("note")):
-                    add(f"bc_dup:{other}", f"▥ „{la}“ hat denselben Barcode zweimal: {first} und {other} (nur Nullen anders)",
+                    add(f"bc_dup:{other}", f"„{la}“ hat denselben Barcode zweimal: {first} und {other} (nur Nullen anders)",
                         f"{other} löschen, {first} bleibt", lambda _v, other=other: self.barcodes.pop(other, None),
                         edit={"kind": "product", "id": product_key(a["name"], a.get("note"))})
                 else:
                     opts = [{"value": "this", "label": f"Barcode {other} bei „{lb}“ löschen"},
                             {"value": "other", "label": f"Barcode {first} bei „{la}“ löschen"}]
-                    add(f"bc_dup:{other}", f"▥ Barcode {first} („{la}“) und {other} („{lb}“) sind dieselbe Packung – aber bei zwei Produkten",
+                    add(f"bc_dup:{other}", f"selbe Verpackung für Barcode {first} („{la}“) und {other} („{lb}“)",
                         "Beim falschen Produkt löschen", lambda v, other=other, first=first: self.barcodes.pop(first if v == "other" else other, None),
                         opts, "this", edit={"kind": "product", "id": product_key(b["name"], b.get("note"))})
 
@@ -4350,8 +4350,8 @@ class EinkaufslisteManager:
                 add(f"item_recipe:{item['id']}", f"Artikel „{label}“ gehört zu einem Rezept, das es nicht mehr gibt",
                     "Rezept-Hinweis entfernen (der Artikel bleibt auf der Liste)",
                     lambda _v, i=item: i.__setitem__("recipe_id", None), edit={"kind": "item", "id": item["id"]})
-            # kein (gültiges) Geschäft – Vorschlag: so wie zuletzt gekauft
-            # „Egal wo“ (kein Geschäft) ist erlaubt – nur melden, wenn das eingetragene Geschäft fehlt
+            # kein (gültiges) Geschäft Vorschlag: so wie zuletzt gekauft
+            # „Egal wo“ (kein Geschäft) ist erlaubt nur melden, wenn das eingetragene Geschäft fehlt
             if item.get("store_id") and item["store_id"] not in stores:
                 last = (self.history_for(item["name"]) or {}).get("store_id")
                 state = "offen" if not item["checked"] else "erledigt"
@@ -4364,10 +4364,10 @@ class EinkaufslisteManager:
                     return None
                 add(f"nostore:{item['id']}",
                     f"„{label}“ ({state}) hat kein Geschäft" + (" – das alte gibt es nicht mehr" if item.get("store_id") else " („Egal wo“)"),
-                    "Geschäft setzen" + (" (Vorschlag: wie zuletzt)" if last in stores else "") + " – oder ganz löschen, falls es das nicht gibt",
+                    "Geschäft setzen" + (" " if last in stores else "") + " oder löschen",
                     set_store, store_opts + ([] if item.get("recipe_id") else [del_opt(pkey)]),
                     last if last in stores else None, "Egal wo lassen", {"kind": "item", "id": item["id"]})
-        # Produkte im Katalog ohne Kategorie – Vorschlag aus dem Wörterbuch
+        # Produkte im Katalog ohne Kategorie Vorschlag aus dem Wörterbuch
         for prod in self.products():
             if prod["category_id"] and prod["category_id"] in cats:
                 continue
@@ -4379,7 +4379,7 @@ class EinkaufslisteManager:
                     return self.async_delete_product(key)
                 return v and self.update_product(key, category_id=v)
             add(f"nocat:{prod['key']}", f"„{label}“ hat keine Kategorie",
-                "Kategorie setzen" + (" (Vorschlag aus dem Wörterbuch)" if guess else " – bitte selbst wählen") + " – oder ganz löschen, falls es das nicht gibt",
+                "Kategorie setzen" + (" (Vorschlag aus dem Wörterbuch)" if guess else ". Bitte wählen") + ". Oder löschen",
                 set_cat, cat_opts + [del_opt(prod["key"])], guess, "Ohne Kategorie lassen", {"kind": "product", "id": prod["key"]})
 
         #  Reparieren: nur was ausgewählt ist (bzw. bei fix=True alles mit Vorschlag)
@@ -4398,7 +4398,7 @@ class EinkaufslisteManager:
                         await result
                 except ValueError:  # hat sich durch eine andere Reparatur schon erledigt
                     continue
-                except Exception:  # noqa: BLE001 – eine kaputte Reparatur darf die anderen nicht stoppen
+                except Exception:  # noqa: BLE001 eine kaputte Reparatur darf die anderen nicht stoppen
                     _LOGGER.exception("Reparatur %s fehlgeschlagen", pid)
                     continue
                 fixed += 1
@@ -4409,7 +4409,7 @@ class EinkaufslisteManager:
         return {"items": found, "problems": problems, "count": len(found), "fixed": fixed}
 
     async def _drop_photo_by_id(self, key: str, pid: str) -> None:
-        """Ein bestimmtes Foto eines Produkts löschen (nach Datei-ID, nicht nach Platz – der kann sich verschieben)."""
+        """Ein bestimmtes Foto eines Produkts löschen (nach Datei-ID, nicht nach Platz der kann sich verschieben)."""
         entry = self.photos.get(key)
         if entry is None or pid not in self._photo_ids(entry):
             return
@@ -4487,7 +4487,7 @@ class EinkaufslisteManager:
                     mine["b:" + key] = now
         else:
             mine[str(store)[:80]] = now
-        # „n:<Artikel>“ = dieser Artikel wurde als gesehen angetippt – nach 2 Tagen ist das nicht mehr nötig
+        # „n:<Artikel>“ = dieser Artikel wurde als gesehen angetippt nach 2 Tagen ist das nicht mehr nötig
         limit = (dt_util.utcnow() - timedelta(days=2)).isoformat()
         for key in [k for k, v in mine.items() if k.startswith("n:") and str(v) < limit]:
             del mine[key]
@@ -4516,7 +4516,7 @@ class EinkaufslisteManager:
         try:
             res = await self.async_check(fix=False)
             n = len(res.get("items") or [])
-        except Exception:  # noqa: BLE001 – der Sensor soll nie die Integration stören
+        except Exception:  # noqa: BLE001 der Sensor soll nie die Integration stören
             n = -1
         recent = self._errors_since(timedelta(hours=24))
         if n < 0:
@@ -4539,7 +4539,7 @@ class EinkaufslisteManager:
         min_age_days: int | None = None,
         scheduled: bool = False,
     ) -> list[dict[str, Any]]:
-        """Hakt alte Einträge automatisch ab – gelöscht wird nichts.
+        """Hakt alte Einträge automatisch ab gelöscht wird nichts.
 
         Rezept-Zutaten werden dabei ganz entfernt (wie beim normalen Abhaken).
         Ein offener Artikel wird abgehakt, wenn er am Aufräum-Tag mindestens
@@ -4641,7 +4641,7 @@ class EinkaufslisteManager:
 
     @callback
     def set_cooking(self, data: dict[str, Any], by: str | None = None) -> dict[str, Any]:
-        """Die Karte meldet beim Umblättern Rezept und Schritt – für sensor.einkaufsliste_kochmodus.
+        """Die Karte meldet beim Umblättern Rezept und Schritt für sensor.einkaufsliste_kochmodus.
         Nur im Speicher: es wird nichts gespeichert und kein Paket an die Karten geschickt (spart Last)."""
         def txt(v: Any, n: int) -> str:
             return (_clean(v) or "")[:n] if isinstance(v, str) else ""
@@ -4698,7 +4698,7 @@ class EinkaufslisteManager:
     @callback
     def _cooking_expired(self, _now: Any = None) -> None:
         self._unsub_cooking = None
-        # Läuft noch ein Timer? Dann bleibt die Anzeige an – bis 30 Min nach dem letzten Timer-Ende
+        # Läuft noch ein Timer? Dann bleibt die Anzeige an bis 30 Min nach dem letzten Timer-Ende
         ends = [e for e in (dt_util.parse_datetime(t.get("end") or "") for t in self.timers if not t.get("done")) if e]
         if self.cooking is not None and ends:
             wait = (max(ends) - dt_util.utcnow() + self.COOK_LAST).total_seconds()
@@ -4819,7 +4819,7 @@ class EinkaufslisteManager:
         found: dict[str, str] = {}
         by_cal: dict[str, dict[str, str]] = {}
         start = dt_util.start_of_local_day()
-        # Kalender noch nicht fertig geladen? Kein Fehler – in 2 Minuten nochmal,
+        # Kalender noch nicht fertig geladen? Kein Fehler in 2 Minuten nochmal,
         # bis dahin bleiben die alten Feiertage stehen.
         if cals and (not self.hass.services.has_service("calendar", "get_events") or any(self.hass.states.get(c) is None for c in cals)):
             self._holidays_retry()
@@ -4831,7 +4831,7 @@ class EinkaufslisteManager:
                     "calendar", "get_events", {"entity_id": cal, "start_date_time": start, "end_date_time": start + timedelta(days=40)},
                     blocking=True, return_response=True,
                 )
-            except Exception as err:  # noqa: BLE001 – Kalender kaputt: dann eben ohne
+            except Exception as err:  # noqa: BLE001 Kalender kaputt: dann eben ohne
                 self.log_error("feiertage", f"{cal}: {err}")
                 continue
             for ev in ((res or {}).get(cal) or {}).get("events", []):
@@ -4885,7 +4885,7 @@ class EinkaufslisteManager:
 
     @callback
     def _schedule_cleanup(self) -> None:
-        """Wecker fürs Aufräumen (neu) stellen – nach jeder Änderung in Einstellungen → Aufräumen."""
+        """Wecker fürs Aufräumen (neu) stellen nach jeder Änderung in Einstellungen → Aufräumen."""
         if self._unsub_time:
             self._unsub_time()
             self._unsub_time = None
@@ -4977,7 +4977,7 @@ class EinkaufslisteManager:
         return out  # Reihenfolge wie übergeben (Import = wie im Rezept, Eintippen sortiert die Karte selbst)
 
     def _group(self, value: Any) -> str | None:
-        """Rezept-Gruppe – nur eine, die es in der Liste gibt, sonst leer."""
+        """Rezept-Gruppe nur eine, die es in der Liste gibt, sonst leer."""
         return value if any(g["id"] == value for g in self.recipe_groups) else None
 
     def _recipe_name(self, name: str | None, skip_id: str | None = None) -> str:
@@ -5019,7 +5019,7 @@ class EinkaufslisteManager:
             "plan": "",
         }
         src = _clean_source(source)
-        if src:  # Woher das Rezept kommt (Link) – für „Original öffnen“
+        if src:  # Woher das Rezept kommt (Link) für „Original öffnen“
             recipe["source"] = src
         if _minutes(minutes):  # Dauer ca. (steht in der Kochmütze neben der Personenzahl)
             recipe["minutes"] = _minutes(minutes)
@@ -5029,7 +5029,7 @@ class EinkaufslisteManager:
         nut = clean_nutrition(nutrition)
         if nut:  # Nährwerte pro Portion
             recipe["nutrition"] = nut
-        if ai:  # von der KI vorgeschlagen – bleibt für immer dran, auch nach dem Bearbeiten
+        if ai:  # von der KI vorgeschlagen bleibt für immer dran, auch nach dem Bearbeiten
             recipe["ai"] = True
         self.recipes.append(recipe)
         self._changed()
@@ -5051,7 +5051,7 @@ class EinkaufslisteManager:
         recipe_id: str | None = None,
         step: int | None = None,
     ) -> dict[str, Any]:
-        """Jemand schlägt ein Rezept vor (Zutaten, Backofen & Co., Zubereitung – als Text oder Link). Es landet auf der Warteliste, bis es freigegeben wird."""
+        """Jemand schlägt ein Rezept vor (Zutaten, Backofen & Co., Zubereitung als Text oder Link). Es landet auf der Warteliste, bis es freigegeben wird."""
         name = (_nice(name) or "")[:60]
         text = str(text or "").strip()[:8000]  # ältere Vorschläge: alles in einem Feld
         ingredients = str(ingredients or "").strip()[:8000]
@@ -5405,7 +5405,7 @@ class EinkaufslisteManager:
         return {"created": True, "id": entry["id"], "name": entry["name"]}
 
     def service_items(self, status: str, store_id: str | None = None) -> list[dict[str, Any]]:
-        """Für die Aktion get_items: die Liste in lesbarer Form (Namen statt IDs) – nichts wird geändert."""
+        """Für die Aktion get_items: die Liste in lesbarer Form (Namen statt IDs) nichts wird geändert."""
         def store_name(sid: str | None) -> str | None:
             return (self.store_by_id(sid) or {}).get("name")
 
@@ -5536,7 +5536,7 @@ class EinkaufslisteManager:
             raise ValueError("Gibt es nicht (mehr).")
         lst.remove(entry)
         if kind == "persons":
-            # Artikel behalten den Namen als Text – es geht nichts verloren
+            # Artikel behalten den Namen als Text es geht nichts verloren
             self._changed()
             return
         if kind == "recipe_groups":

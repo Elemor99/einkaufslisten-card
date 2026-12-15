@@ -680,7 +680,7 @@ function makeHass() {
 
 // ---------------------------------------------------------------- Seite
 let card = null;
-const LEAD_EMOJI = /^\s*(?:\p{Extended_Pictographic}|[▥✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s*/u; // Emoji vorn weg (Meldungen haben kein Symbol-Platz)
+const LEAD_EMOJI = /^\s*(?:\p{Extended_Pictographic}|[✓])[\uFE0F\u200D\p{Extended_Pictographic}]*\s*/u; // Emoji vorn weg (Meldungen haben kein Symbol-Platz)
 const noLead = (t) => String(t || "").replace(LEAD_EMOJI, "");
 const ib = (icon, text) => `<ha-icon icon="mdi:${icon}"></ha-icon><span>${text}</span>`; // Symbol + Text für Knöpfe
 function toast(msg) {

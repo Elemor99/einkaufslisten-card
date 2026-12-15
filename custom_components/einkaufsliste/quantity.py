@@ -75,7 +75,7 @@ _UNITS = "|".join(sorted((re.escape(u) for u in _UNIT_MAP), key=len, reverse=Tru
 _QTY = re.compile(rf"^\s*(?P<num>{NUM})\s*(?P<unit>(?:{_UNITS})\.?)?\s*$", re.IGNORECASE)
 _START = re.compile(rf"^\s*(?P<num>{NUM})\s*(?:(?P<unit>(?:{_UNITS}))\.?(?=\s)|(?=\s))\s*(?P<rest>.+)$", re.IGNORECASE)
 _END = re.compile(rf"^(?P<rest>.+?)\s+(?P<num>{NUM})\s*(?P<unit>(?:{_UNITS}))?\.?\s*$", re.IGNORECASE)
-# „Milch (2)“ / „Mehl (500 g)“ – so schreiben es z. B. OurGroceries und andere Apps
+# „Milch (2)“ / „Mehl (500 g)“ – so schreiben es OurGroceries und andere Apps
 _PAREN = re.compile(rf"^(?P<rest>.+?)\s*\(\s*(?P<num>{NUM})\s*(?P<unit>(?:{_UNITS}))?\.?\s*\)\s*$", re.IGNORECASE)
 
 

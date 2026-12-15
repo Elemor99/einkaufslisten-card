@@ -114,7 +114,7 @@ SCHEMA_OFFER = vol.Schema(
         vol.Optional("description"): vol.Any(None, _txt),
         vol.Optional("currency"): vol.Any(None, _txt),
         vol.Optional("url"): vol.Any(None, _txt),
-        vol.Optional("country"): vol.Any(None, _txt),  # Land des Angebots (z. B. CH)
+        vol.Optional("country"): vol.Any(None, _txt),  # Land des Angebots
     },
     extra=vol.REMOVE_EXTRA,
 )
@@ -153,7 +153,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async_register_views(hass)  # Sicherung herunterladen / einspielen
     hass.data[DOMAIN]["manager"] = manager
     manager.async_start_scheduler()
-    manager.sync = TodoSync(hass, manager)  # To-do-Liste (z. B. von Alexa) automatisch herüberholen
+    manager.sync = TodoSync(hass, manager)  # To-do-Liste automatisch herüberholen
     manager.sync.start()
     manager.mail = MailImport(hass, manager)  # Produkte per E-Mail (über die IMAP-Integration)
     manager.mail.start()
@@ -313,7 +313,7 @@ def _register_services(hass: HomeAssistant) -> None:
         m = _get_manager(hass)
         try:
             store_id = m.find_store(call.data.get("store"))
-            if call.data.get("all"):  # alle Treffer (z. B. Cola bei Aldi UND Cola „Egal wo“)
+            if call.data.get("all"):  # alle Treffer
                 for item in m.find_items(call.data["name"], store_id):
                     m.remove_item(item["id"])
             else:

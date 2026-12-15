@@ -276,8 +276,8 @@ async def async_search_hours(
         busy = any(r.startswith("überlastet") for r in reasons.values())
         raise ValueError(
             ("OpenStreetMap ist gerade überlastet" if busy else "OpenStreetMap ist gerade nicht erreichbar")
-            + f" ({why}). Bitte in ein paar Minuten nochmal versuchen"
-            + ("." if busy or ref else " – oder statt des Namens die OSM-Nummer eingeben (z. B. W304790824), die geht oft trotzdem.")
+            + f" ({why}). Bitte in ein paar Minuten erneut versuchen"
+            + ("." if busy or ref else " oder statt des Namens die OSM-Nummer eingeben.")
         )
     out: list[dict[str, Any]] = []
     for el in (data.get("elements") if isinstance(data, dict) else None) or []:

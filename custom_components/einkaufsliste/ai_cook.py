@@ -90,7 +90,7 @@ async def async_cook(hass: HomeAssistant, manager: EinkaufslisteManager, ingredi
                      servings: int | None = None) -> list[dict[str, Any]]:
     agent = manager.ai_agent if manager.ai_on else None
     if not agent:
-        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen Einstellungen → Extras einschalten.")
+        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen → Extras einschalten.")
     if manager.privacy:
         raise ValueError("Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
     names = _clean_list(list(ingredients), MAX_INGREDIENTS)
@@ -161,7 +161,7 @@ async def async_nutrition(hass: HomeAssistant, manager: EinkaufslisteManager, it
     """Nährwerte pro Portion vom KI-Assistenten schätzen lassen (Rezept-Editor)."""
     agent = manager.ai_agent if manager.ai_on else None
     if not agent:
-        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen Einstellungen → Extras einschalten.")
+        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen → Extras einschalten.")
     if manager.privacy:
         raise ValueError("Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
     lines = _clean_list(list(items), MAX_INGREDIENTS, 120)

@@ -99,7 +99,7 @@ def recent_names(items: list[dict[str, Any]], now: datetime, days: int = BOUGHT_
 
 
 def recent_notes(items: list[dict[str, Any]], now: datetime, days: int = BOUGHT_DAYS) -> dict[str, list[str]]:
-    """Notizen (meist die Marke, z. B. „Hofmaier“) der in den letzten `days` Tagen abgehakten Artikel, je Name."""
+    """Notizen der in den letzten `days` Tagen abgehakten Artikel, je Name."""
     since = now - timedelta(days=days)
     out: dict[str, list[str]] = {}
     for item in items:

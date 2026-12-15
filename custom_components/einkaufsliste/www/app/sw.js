@@ -153,10 +153,10 @@ async function flushQueue(force) {
           if (err.lost) throw err; // Netz wieder weg – der Rest bleibt gemerkt
           const code = err.ha?.code;
           if (!["invalid", "invalid_format", "not_found", "unauthorized", "unknown_command"].includes(code)) {
-            q[0]._tries = (q[0]._tries || 0) + 1; // z. B. HA startet gerade neu: nicht wegwerfen, später nochmal (höchstens 3×)
+            q[0]._tries = (q[0]._tries || 0) + 1; // HA startet gerade neu: nicht wegwerfen, später nochmal (höchstens 3×)
             if (q[0]._tries < 3) { await kvSet("queue", q); throw new Error("retry"); }
           }
-          // echter Fehler (z. B. Artikel inzwischen gelöscht): diesen einen überspringen
+          // echter Fehler (Artikel inzwischen gelöscht): diesen einen überspringen
         }
         sent += 1;
       }
