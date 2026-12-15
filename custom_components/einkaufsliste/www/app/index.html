@@ -313,7 +313,7 @@ async function accessToken() {
   return auth.access;
 }
 
-// ---------------------------------------------------------------- 🔌 Verbindung
+// ---------------------------------------------------------------- Verbindung
 let ws = null, ready = false, msgId = 1, retry = null;
 const pending = new Map();
 const subs = new Map(); // eigene Abo-Nummer -> { msg, cb, serverId }

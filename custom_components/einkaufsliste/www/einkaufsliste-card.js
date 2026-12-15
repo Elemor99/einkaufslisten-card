@@ -2465,17 +2465,6 @@ function ovIconButton(icon, title = "") {
   if (title) { b.title = title; b.setAttribute("aria-label", title); }
   return b;
 }
-// 🧭 Seitenkopf: fester Symbol-Satz je Fenster (Symbol + Farbe), damit überall dasselbe steht
-const EL_PAGE_ICONS = [
-  [/^?/u, "mdi:timer-outline", "#26a69a"], // Timer
-  [/^?/u, "mdi:pot-steam-outline", "#ef6c00"], // Gar-Zeiten
-  [/^?\s*Änderungswunsch/u, "mdi:message-draw", "#f9a825"], // Änderungswunsch im Kochmodus
-  [/^\s*Einscannen/u, "mdi:barcode-scan", "#43a047"],
-  [/^\s*Foto machen/u, "mdi:camera-outline", "#1e88e5"],
-  [/^\s*Foto suchen/u, "mdi:image-search-outline", "#1e88e5"], // Produktfoto per Name suchen
-  [/^/u, "mdi:image-multiple-outline", "#1e88e5"], // Foto-Seiten (Galerie)
-  [/^?/u, "mdi:crop", "#1e88e5"],
-];
 
 // Woher kommt das Foto? Kamera · Galerie · Einfügen (Zwischenablage) · Suchen – gibt "camera" | "gallery" | "paste" | "search" | null
 const elCanPaste = () => !!(window.isSecureContext && navigator.clipboard?.read);
