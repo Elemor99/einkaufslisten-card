@@ -1,4 +1,4 @@
-// 📌 Seitenleisten-Ansicht: zeigt die Einkaufsliste-Karte über die ganze Seite.
+// Seitenleisten-Ansicht: zeigt die Einkaufsliste-Karte über die ganze Seite.
 // Wird nur geladen, wenn die Option „In der Seitenleiste anzeigen“ eingeschaltet ist.
 class EinkaufslistePanel extends HTMLElement {
   constructor() {
@@ -7,7 +7,7 @@ class EinkaufslistePanel extends HTMLElement {
     this._narrow = false;
   }
 
-  // 🌍 Texte folgen der Home-Assistant-Sprache (Deutsch / sonst Englisch)
+  // Texte folgen der Home-Assistant-Sprache (Deutsch / sonst Englisch)
   _de() {
     const l = String(this._hass?.locale?.language || this._hass?.language || "de").toLowerCase();
     return l.startsWith("de");
@@ -77,7 +77,7 @@ class EinkaufslistePanel extends HTMLElement {
       this._wrap.appendChild(card);
       if (this._hass) card.hass = this._hass;
     } catch (err) {
-      this._wrap.textContent = (this._de() ? "Die Einkaufsliste konnte nicht geladen werden: " : "The shopping list could not be loaded: ") + (err && err.message ? err.message : err);
+      this._wrap.textContent = (this._de() ? "Einkaufsliste konnte nicht geladen werden: " : "Shopping list could not be loaded: ") + (err && err.message ? err.message : err);
     } finally {
       this._loading = false;
     }

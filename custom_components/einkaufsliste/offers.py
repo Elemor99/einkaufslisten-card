@@ -1,11 +1,11 @@
-"""🏷️ Angebote aus Prospekten (Marktguru) – inoffiziell, standardmäßig aus.
+"""Angebote aus Prospekten (Marktguru) – inoffiziell, standardmäßig aus.
 
 Marktguru hat keine offene Schnittstelle für Entwickler. Die Webseite marktguru.de lädt ihre Angebote
 aber selbst über eine Schnittstelle – mit einem Schlüssel, den jeder Browser beim Öffnen der Seite
 bekommt. Genau so holen wir ihn uns: Seite öffnen, Schlüssel suchen, testen. Im Code steht KEIN Schlüssel.
 
 Ehrlich: Das kann jederzeit aufhören zu funktionieren (Webseite geändert, Zugang gesperrt).
-Dann zeigt ⚙️ „Angebote gerade nicht verfügbar“ – die Einkaufsliste selbst läuft einfach weiter.
+Dann zeigt Einstellungen „Angebote gerade nicht verfügbar“ – die Einkaufsliste selbst läuft einfach weiter.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ _LOGGER = logging.getLogger(__name__)
 INTERVALS = (3, 6, 12, 24)  # Stunden zwischen zwei Abfragen
 MAX_ITEMS = 40  # höchstens so viele offene Artikel pro Durchgang
 MAX_OFFERS = 5  # pro Artikel
-MAX_ALT = 4  # 🔀 „Andere Marke“-Treffer pro Artikel (gleicher Typ, wenn es für den genauen Artikel nichts gibt)
+MAX_ALT = 4  # „Andere Marke“-Treffer pro Artikel (gleicher Typ, wenn es für den genauen Artikel nichts gibt)
 MAX_ALT_SEARCHES = 3  # so viele zusätzliche Suchen pro Artikel (Typ, Spitznamen, einzelne Wörter)
 MAX_TYPE_LOOKUPS = 10  # so viele Produkttypen pro Durchgang aus der Datenbank holen
 MAX_SCRIPTS = 20
@@ -53,13 +53,13 @@ def domain(country: str | None) -> str:
     return "at" if str(country or "").upper() == "AT" else "de"
 
 
-# 🌍 Marktguru gibt es nur in diesen Ländern; PLZ-Länge je Land
+# Marktguru gibt es nur in diesen Ländern; PLZ-Länge je Land
 MG_ZIP_LEN = {"de": 5, "at": 4}
 
 
 def foreign_spots(manager: Any, home_dom: str, store_ids: list[str] | None = None) -> dict[tuple[str, str], list[str]]:
-    """🌍 Geschäfte/Filialen in einem ANDEREN Marktguru-Land als Home Assistant (z. B. Vorarlberg → Kaufland Lindau).
-    Land = 🌍 Land der Filiale bzw. des Geschäfts, PLZ = aus der 📍 Adresse. Ergebnis: {(Land, PLZ): [Geschäftsnamen klein]}.
+    """Geschäfte/Filialen in einem ANDEREN Marktguru-Land als Home Assistant.
+    Land = Land der Filiale bzw. des Geschäfts, PLZ = aus der Adresse. Ergebnis: {(Land, PLZ): [Geschäftsnamen klein]}.
     Ohne Land, ohne Adresse oder mit Land außerhalb DE/AT: nichts – dann bleibt alles wie bisher."""
     from .manager import split_address  # noqa: PLC0415
 
@@ -150,7 +150,7 @@ STOP_WORDS = {
 
 
 def name_words(text: Any) -> list[str]:
-    """🔤 Wörter eines Artikelnamens, die als Suchwort taugen: mind. 4 Buchstaben, keine Zahlen/Mengen, keine Füllwörter."""
+    """Wörter eines Artikelnamens, die als Suchwort taugen: mind. 4 Buchstaben, keine Zahlen/Mengen, keine Füllwörter."""
     out: list[str] = []
     for w in re.split(r"[^\wäöüß]+", str(text or "").lower()):
         if len(w) < 4 or w in STOP_WORDS or re.fullmatch(r"\d+[a-zäöüß%]*", w) or w in out:
@@ -235,7 +235,7 @@ class Offers:
             return resp
 
     async def _find_key(self, session: aiohttp.ClientSession, dom: str) -> str | None:
-        """🔑 Den Schlüssel so holen, wie ihn jeder Browser bekommt: Seite öffnen, Skripte durchsehen, testen."""
+        """Den Schlüssel so holen, wie ihn jeder Browser bekommt: Seite öffnen, Skripte durchsehen, testen."""
         base = f"https://www.marktguru.{dom}"
         html = ""
         for path in ("/", "/suche?q=milch", "/search?q=milch"):
@@ -265,7 +265,7 @@ class Offers:
         return None
 
     async def _key_for(self, session: aiohttp.ClientSession, cfg: dict[str, Any], dom: str, test: bool = True) -> str | None:
-        """🔑 Schlüssel für ein anderes Marktguru-Land (marktguru.de ↔ .at) – gemerkt in cfg["keys"]."""
+        """Schlüssel für ein anderes Marktguru-Land (marktguru.de ↔ .at) – gemerkt in cfg["keys"]."""
         keys = cfg.setdefault("keys", {})
         key = keys.get(dom)
         if key and (not test or await self._search(session, dom, key, "milch", "10115" if dom == "de" else "1010", 1) is not None):
@@ -275,7 +275,7 @@ class Offers:
 
     async def _foreign_offers(self, session: aiohttp.ClientSession, groups: dict[tuple[str, str], list[str]],
                               keys: dict[str, str | None], name: str, now: Any, limit: int = 20) -> list[dict[str, Any]]:
-        """🌍 Dasselbe nochmal im anderen Land suchen – nur für die Geschäfte, die dort liegen."""
+        """Dasselbe nochmal im anderen Land suchen – nur für die Geschäfte, die dort liegen."""
         out: list[dict[str, Any]] = []
         for (dom, plz), names in groups.items():
             key = keys.get(dom)
@@ -310,9 +310,9 @@ class Offers:
         return list((data or {}).get("results") or [])
 
     async def search(self, query: str) -> list[dict[str, Any]]:
-        """🔎 Angebote zu einem beliebigen Produkt (beim Tippen „🏷️ Angebote für … anzeigen“)."""
-        if self.manager.privacy:  # 🔒 Datenschutz an: nichts an Marktguru schicken
-            raise ValueError("🔒 Der Datenschutz ist an – deshalb werden keine Angebote aus dem Internet geholt.")
+        """Angebote zu einem beliebigen Produkt (beim Tippen „Angebote für … anzeigen“)."""
+        if self.manager.privacy:  # Datenschutz an: nichts an Marktguru schicken
+            raise ValueError("Datenschutz aktiv, kein Internetzugriff.")
         cfg = self.manager.offers_cfg
         query = str(query or "").strip()[:60]
         if not cfg or not cfg.get("enabled") or len(query) < 2:
@@ -325,7 +325,7 @@ class Offers:
             key = cfg["key"] = await self._find_key(session, dom)
             results = await self._search(session, dom, key, query, cfg["zip"], 30) if key else None
         if results is None:
-            raise ValueError("Marktguru ist gerade nicht erreichbar oder hat etwas geändert.")
+            raise ValueError("Marktguru nicht erreichbar.")
         now = dt_util.utcnow()
         wanted = [s["name"].strip().lower() for s in self.manager.stores if s["id"] in (cfg.get("stores") or [])]
         groups = foreign_spots(self.manager, dom, cfg.get("stores"))
@@ -347,7 +347,7 @@ class Offers:
     async def run(self, force: bool = False) -> dict[str, Any]:
         """Einmal alle offenen Artikel nachschlagen. Gibt den Stand zurück."""
         cfg = self.manager.offers_cfg
-        if not cfg or not cfg.get("enabled") or self._busy or self.manager.privacy:  # 🔒 Datenschutz: nichts abfragen
+        if not cfg or not cfg.get("enabled") or self._busy or self.manager.privacy:  # Datenschutz: nichts abfragen
             return {"ok": False}
         self._busy = True
         try:
@@ -382,7 +382,7 @@ class Offers:
     async def _alt_offers(self, session: aiohttp.ClientSession, dom: str, key: str, cfg: dict[str, Any],
                           item: dict[str, Any] | None, name: str, wanted_stores: list[str], now: Any,
                           lookups: list[int]) -> list[dict[str, Any]]:
-        """🔀 Für genau diesen Namen gibt es nichts: Namen in Wörter zerlegen, einzeln suchen, nach Treffern bewerten."""
+        """Für genau diesen Namen gibt es nichts: Namen in Wörter zerlegen, einzeln suchen, nach Treffern bewerten."""
         from .manager import product_key
 
         m = self.manager
@@ -437,7 +437,7 @@ class Offers:
         cfg["last"] = now.isoformat()
         if not key:
             cfg["ok"] = False
-            cfg["error"] = "Marktguru ist gerade nicht erreichbar oder hat etwas geändert."
+            cfg["error"] = "Marktguru nicht erreichbar."
             if not self._stopped:
                 m._changed()
             return {"ok": False}
@@ -448,7 +448,7 @@ class Offers:
                 names.append(item["name"])
                 first[item["name"].lower()] = item
         wanted_stores = [s["name"].strip().lower() for s in m.stores if s["id"] in (cfg.get("stores") or [])]
-        # 🌍 Geschäfte im anderen Land (eigene PLZ aus der Adresse) – nur dann gibt es eine zweite Suche
+        # Geschäfte im anderen Land (eigene PLZ aus der Adresse) – nur dann gibt es eine zweite Suche
         groups = foreign_spots(m, dom, cfg.get("stores"))
         keys = {d: await self._key_for(session, cfg, d) for d in {g[0] for g in groups}}
         cfg["foreign"] = [f"{', '.join(n.title() for n in names)} ({d.upper()} {plz})" for (d, plz), names in groups.items()] or None
@@ -476,7 +476,7 @@ class Offers:
             if offers:
                 offers.sort(key=lambda o: o["p"])
                 found[name.lower()] = offers[:MAX_OFFERS]
-            else:  # 🔀 nichts für genau diesen Artikel: Angebote für den Typ („Proteinriegel“), andere Marke
+            else:  # nichts für genau diesen Artikel: Angebote für den Typ („Proteinriegel“), andere Marke
                 alt = await self._alt_offers(session, dom, key, cfg, first.get(name.lower()), name, wanted_stores, now, lookups)
                 if alt:
                     found[name.lower()] = alt
@@ -492,7 +492,7 @@ class Offers:
 
 
 async def async_offer_photo(hass: HomeAssistant, manager: Any, url: str | None, key: str | None) -> bool:
-    """📸 Foto des Angebots als Produktfoto übernehmen – nur von Marktguru, nur wenn es noch kein eigenes Foto gibt."""
+    """Foto des Angebots als Produktfoto übernehmen – nur von Marktguru, nur wenn es noch kein eigenes Foto gibt."""
     import base64
 
     from .netutil import photo_complete, read_limited
@@ -500,7 +500,7 @@ async def async_offer_photo(hass: HomeAssistant, manager: Any, url: str | None, 
     key = (key or "").strip().lower()
     if not url or not key or getattr(manager, "privacy", False) or manager.photos.get(key):
         return False
-    if not (trusted_url(url, "de") or trusted_url(url, "at")):  # 🌍 Angebote können aus beiden Ländern kommen
+    if not (trusted_url(url, "de") or trusted_url(url, "at")):  # Angebote können aus beiden Ländern kommen
         return False
     session = async_get_clientsession(hass)
     try:

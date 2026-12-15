@@ -1,4 +1,4 @@
-""" Fehler-Protokoll: sammelt Warnungen und Fehler der Integration, damit man sie in ⚙️ lesen und kopieren kann."""
+""" Fehler-Protokoll: sammelt Warnungen und Fehler der Integration, damit man sie in Einstellungen lesen und kopieren kann."""
 
 from __future__ import annotations
 

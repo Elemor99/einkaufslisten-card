@@ -1,4 +1,4 @@
-// 📱 Einkaufsliste – Offline-Speicher für die App (nur Programm + Symbole, die Daten merkt sich die Seite selbst)
+// Einkaufsliste – Offline-Speicher für die App (nur Programm + Symbole, die Daten merkt sich die Seite selbst)
 const CACHE = "einkaufsliste-app-__EL_VERSION__";
 const FILES = [
   "./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icons.json", "zxing.min.js?v=__EL_VERSION__",
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(Promise.race([guarded, slow]).then((r) => r || guarded));
 });
 
-// ---------------------------------------------------------------- 🔄 Im Hintergrund nachschicken (Android/Chrome)
+// ---------------------------------------------------------------- Im Hintergrund nachschicken (Android/Chrome)
 // Ist die App zu und kommt das Netz zurück, weckt Chrome diesen Helfer kurz auf („sync“).
 // Er schickt die gemerkten Änderungen an Home Assistant – genau so, wie es die Seite selbst tun würde.
 // iPhones kennen das leider nicht; dort wird beim nächsten Öffnen nachgeschickt.
@@ -144,7 +144,7 @@ async function flushQueue(force) {
           const res = await sock.call(m);
           if (tmp && res?.id) {
             ids[tmp] = res.id;
-            for (const x of q.slice(1)) { // 🔁 vorläufige Nummer in den wartenden Nachrichten durch die echte ersetzen
+            for (const x of q.slice(1)) { // vorläufige Nummer in den wartenden Nachrichten durch die echte ersetzen
               for (const k of ["item_id", "recipe_id"]) if (x[k] === tmp) x[k] = res.id;
               if (typeof x.name === "string" && x.name.includes(tmp)) x.name = x.name.split(tmp).join(res.id);
             }

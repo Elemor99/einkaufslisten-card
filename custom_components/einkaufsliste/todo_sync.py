@@ -1,6 +1,6 @@
-"""🔁 To-do-Liste automatisch herüberholen.
+"""To-do-Liste automatisch herüberholen.
 
-Man wählt in ⚙️ → Import eine To-do-Liste aus Home Assistant (z. B. die Alexa-Einkaufsliste aus der
+Man wählt in Einstellungen → Import eine To-do-Liste aus Home Assistant (z. B. die Alexa-Einkaufsliste aus der
 Integration „Alexa Devices“). Alles, was dort landet („Alexa, setz Milch auf die Einkaufsliste“), wandert
 sofort in die Einkaufsliste und wird in der To-do-Liste wieder gelöscht. Ganz ohne Automation.
 """
@@ -72,7 +72,7 @@ class TodoSync:
         if not cfgs:
             return
         self._unsub = async_track_state_change_event(self.hass, [c["entity_id"] for c in cfgs], self._on_change)
-        if any(c.get("mode", "move") != "move" for c in cfgs):  # 🔗 Änderungen in der Einkaufsliste auch dorthin
+        if any(c.get("mode", "move") != "move" for c in cfgs):  # Änderungen in der Einkaufsliste auch dorthin
             self._unsub_list = async_dispatcher_connect(self.hass, SIGNAL_UPDATED, self._on_list_change)
         track_task(self.hass, self._tasks, self.run())  # gleich einmal nachschauen
 
@@ -197,7 +197,7 @@ class TodoSync:
 
         self._retry = async_call_later(self.hass, 300, _fire)
 
-    # ------------------------------------------------------------------ 🔗 Abgleich (keep / sync)
+    # ------------------------------------------------------------------ Abgleich (keep / sync)
     async def _items(self, entity_id: str) -> list[dict[str, Any]] | None:
         try:
             resp = await self.hass.services.async_call(
@@ -225,7 +225,7 @@ class TodoSync:
         return f"{item['name']} ({qty})" if qty and qty != "1x" else item["name"]
 
     def _belongs(self, cfg: dict[str, Any], item: dict[str, Any]) -> bool:
-        """🏪 Gehört der Artikel auf diese Liste? Liste mit Geschäft = nur Artikel dieses Geschäfts.
+        """Gehört der Artikel auf diese Liste? Liste mit Geschäft = nur Artikel dieses Geschäfts.
         Liste ohne Geschäft = „Egal wo“-Artikel und alles aus Geschäften, die keine eigene Liste im vollen Abgleich haben."""
         m = self.manager
         store = cfg.get("store_id") if m.store_by_id(cfg.get("store_id")) else None
@@ -263,7 +263,7 @@ class TodoSync:
                     changed += 1
                     continue
                 if cfg.get("mode") == "sync" and not item["checked"] and not self._belongs(cfg, item):
-                    # 🏪 gehört in ein anderes Geschäft (verschoben oder früher fälschlich überall hingeschickt) -> dort weg, bei uns bleibt es
+                    # gehört in ein anderes Geschäft (verschoben oder früher fälschlich überall hingeschickt) -> dort weg, bei uns bleibt es
                     if t is not None:
                         await self._call("remove_item", {"entity_id": entity_id, "item": [uid]})
                     del links[uid]
@@ -313,7 +313,7 @@ class TodoSync:
                 pushed: dict[str, str] = {}
                 for item in m.items:
                     if item["checked"] or item["id"] in linked_items or not self._belongs(cfg, item):
-                        continue  # 🏪 nur Artikel, die zu dieser Liste gehören (Geschäft)
+                        continue  # nur Artikel, die zu dieser Liste gehören (Geschäft)
                     lab = self.label(item)
                     if await self._call("add_item", {"entity_id": entity_id, "item": lab}):
                         pushed[lab.lower()] = item["id"]

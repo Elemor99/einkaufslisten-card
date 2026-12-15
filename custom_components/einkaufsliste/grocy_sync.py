@@ -1,9 +1,9 @@
-"""🥫 Grocy dauerhaft abgleichen (zwei getrennte Schalter, je nach Wunsch einzeln oder beide).
+"""Grocy dauerhaft abgleichen (zwei getrennte Schalter, je nach Wunsch einzeln oder beide).
 
-A = 🛒 Einkaufsliste: Die Einkaufsliste von Grocy und unsere Liste gleichen sich ab (wie beim Alexa-/To-do-Abgleich):
+A = Einkaufsliste: Die Einkaufsliste von Grocy und unsere Liste gleichen sich ab (wie beim Alexa-/To-do-Abgleich):
     move = herüberholen und in Grocy löschen · keep = bei beiden behalten, Abhaken in beide Richtungen ·
     sync = voller Abgleich, was wir eintragen, kommt auch zu Grocy.
-B = 📦 Produkte: Neue Grocy-Produkte kommen regelmäßig von allein in den Katalog (nichts wird überschrieben oder gelöscht).
+B = Produkte: Neue Grocy-Produkte kommen regelmäßig von allein in den Katalog (nichts wird überschrieben oder gelöscht).
 
 Grocy kennt keine Push-Meldungen, deshalb schauen wir alle 3 Minuten nach. Änderungen bei uns gehen sofort rüber.
 """
@@ -141,7 +141,7 @@ class GrocySync:
         if (a or b or old.get("ok") != ok or old.get("msg") != msg) and not self._stopped:
             self.manager._changed()
 
-    # ------------------------------------------------------------------ 📦 B: neue Produkte
+    # ------------------------------------------------------------------ B: neue Produkte
     async def _new_products(self, cfg: dict[str, Any], force: bool) -> int:
         last = dt_util.parse_datetime(cfg.get("last_b") or "")
         hours = int(cfg.get("b_hours") or 6)
@@ -157,7 +157,7 @@ class GrocySync:
         cfg["last_b"] = dt_util.utcnow().isoformat()
         return added
 
-    # ------------------------------------------------------------------ 🛒 A: Einkaufsliste
+    # ------------------------------------------------------------------ A: Einkaufsliste
     async def _names(self, session: aiohttp.ClientSession, base: str, key: str, need: set[str]) -> dict[str, str]:
         """Produkt-ID -> Name. Wird zwischengemerkt; unbekannte IDs holen die Liste neu."""
         now = dt_util.utcnow().timestamp()

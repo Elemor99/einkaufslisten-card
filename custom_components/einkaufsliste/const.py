@@ -74,7 +74,7 @@ DEFAULT_CATEGORIES = [
     ("Sonstiges"),
 ]
 
-# 🌍 Dasselbe auf Englisch – wenn Home Assistant beim ersten Einrichten nicht auf Deutsch läuft
+# Dasselbe auf Englisch – wenn Home Assistant beim ersten Einrichten nicht auf Deutsch läuft
 DEFAULT_STORES_EN = [
     ("Supermarket", "#1f8fd6"),
     ("Discounter", "#f5c400"),

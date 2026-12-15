@@ -27,7 +27,7 @@ async def async_setup_entry(
     manager: EinkaufslisteManager = hass.data[DOMAIN]["manager"]
     async_add_entities([OffeneArtikelSensor(manager, entry), ZuletztEingetragenSensor(manager, entry), ZuletztGekauftSensor(manager, entry), GesundheitSensor(manager, entry), KochtimerSensor(manager, entry), KochmodusSensor(manager, entry), RezepteSensor(manager, entry)])
 
-    # 🏪 Ein Sensor pro Geschäft – neue Geschäfte bekommen ihren Sensor automatisch, gelöschte verschwinden
+    # Ein Sensor pro Geschäft – neue Geschäfte bekommen ihren Sensor automatisch, gelöschte verschwinden
     known: dict[str, GeschaeftSensor] = {}
 
     @callback
@@ -127,13 +127,13 @@ class GeschaeftSensor(_Base):
                 (f"{i['quantity']} " if i.get("quantity") else "") + i["name"] + (f" · {i['note']}" if i.get("note") else "")
                 for i in self._open()
             ],
-            # 🤖 Jeder offene Artikel einzeln – Automationen müssen „1 Sack Äpfel · Pink Lady“ nicht mehr zerlegen
+            # Jeder offene Artikel einzeln – Automationen müssen „1 Sack Äpfel · Pink Lady“ nicht mehr zerlegen
             "details": [self._detail(i) for i in self._open()],
-            # 📍 Standort (z. B. für regionale Angebote): Adresse wie eingetragen, PLZ/Ort daraus gelesen, Land
+            # Standort (z. B. für regionale Angebote): Adresse wie eingetragen, PLZ/Ort daraus gelesen, Land
             **self._place(self._store or {}),
             **({"filialen": [{"name": b.get("name"), **self._place(b)} for b in (self._store or {}).get("branches") or []]}
                if (self._store or {}).get("branches") else {}),
-            # 🏷️ Nur Artikel mit laufendem Angebot (Preis, ab/bis, Händler) – "artikel" oben bleibt unverändert
+            # Nur Artikel mit laufendem Angebot (Preis, ab/bis, Händler) – "artikel" oben bleibt unverändert
             "angebote": [
                 {
                     "artikel": i["name"],
@@ -359,7 +359,7 @@ class KochmodusSensor(_Base):
 
     _attr_translation_key = "kochmodus"
     _attr_icon = "mdi:chef-hat"
-    # 📦 Lange Texte nicht in die Datenbank (Verlauf), nur Rezept und Schritt
+    # Lange Texte nicht in die Datenbank (Verlauf), nur Rezept und Schritt
     _unrecorded_attributes = frozenset({"text", "naechster", "zutaten", "erledigt", "geraete", "notiz"})
 
     def __init__(self, manager: EinkaufslisteManager, entry: ConfigEntry) -> None:
@@ -367,7 +367,7 @@ class KochmodusSensor(_Base):
         self._attr_unique_id = f"{entry.entry_id}_kochmodus"
 
     async def async_added_to_hass(self) -> None:
-        # ⚡ Hört nur auf den Kochmodus – Änderungen an der Liste schreiben diesen Sensor nicht neu
+        # Hört nur auf den Kochmodus – Änderungen an der Liste schreiben diesen Sensor nicht neu
         self.async_on_remove(async_dispatcher_connect(self.hass, SIGNAL_COOKING, self._refresh))
 
     @property
@@ -396,7 +396,7 @@ class KochmodusSensor(_Base):
             "geraete": c["heat"],
             "notiz": c["note"],
             "foto": c["photo"],
-            "foto_schluessel": c.get("photo_key"),  # 📷 Foto zum Schritt – die Anzeige-Karte holt es mit einkaufsliste/photo/get
+            "foto_schluessel": c.get("photo_key"),  # Foto zum Schritt – die Anzeige-Karte holt es mit einkaufsliste/photo/get
             "von": c["by"],
             "seit": c["since"],
             "aktualisiert": c["updated"],
@@ -405,12 +405,12 @@ class KochmodusSensor(_Base):
 
 class RezepteSensor(_Base):
     """sensor.einkaufsliste_rezepte – alle Rezepte aus der Kochmütze für Home Assistant. Zustand = Anzahl,
-    Attribut „rezepte“ = alle Namen (A–Z), „diese_woche“ = die mit 📅. Damit kann z. B. eine Automation eine Auswahl
+    Attribut „rezepte“ = alle Namen (A–Z), „diese_woche“ = die mit . Damit kann z. B. eine Automation eine Auswahl
     (input_select) mit den Rezepten füllen. Vorschläge, die noch auf ein OK warten, zählen nicht mit."""
 
     _attr_translation_key = "rezepte"
     _attr_icon = "mdi:chef-hat"
-    # 📦 Die Namenslisten nicht in die Datenbank (Verlauf) – nur die Anzahl
+    # Die Namenslisten nicht in die Datenbank (Verlauf) – nur die Anzahl
     _unrecorded_attributes = frozenset({"rezepte", "diese_woche"})
 
     def __init__(self, manager: EinkaufslisteManager, entry: ConfigEntry) -> None:
@@ -428,7 +428,7 @@ class RezepteSensor(_Base):
 
     @callback
     def _refresh(self) -> None:
-        # ⚡ Nur neu schreiben, wenn sich an den Rezepten wirklich etwas geändert hat (nicht bei jedem Artikel)
+        # Nur neu schreiben, wenn sich an den Rezepten wirklich etwas geändert hat (nicht bei jedem Artikel)
         snap = (tuple(self._names()), tuple(self._names(True)))
         if snap != self._last:
             self._last = snap
@@ -444,7 +444,7 @@ class RezepteSensor(_Base):
 
 
 class GesundheitSensor(_Base):
-    """sensor.einkaufsliste_gesundheit – die Ampel aus ⚙️: ok / hinweis / problem (zum Beispiel für eine Benachrichtigung)"""
+    """sensor.einkaufsliste_gesundheit – die Ampel aus Einstellungen: ok / hinweis / problem (zum Beispiel für eine Benachrichtigung)"""
 
     _attr_translation_key = "gesundheit"
     _attr_device_class = SensorDeviceClass.ENUM
@@ -481,7 +481,7 @@ class GesundheitSensor(_Base):
         mins = max((time.monotonic() - self._m.stat_start) / 60, 1 / 60)
         return {
             "probleme": c.get("probleme"), "fehler_24h": c.get("fehler_24h"), "geprueft": c.get("geprueft"),
-            # 📊 Diagnose bei hoher Last: wie oft hat sich etwas geändert, wie viele Pakete gingen an Karten/Apps?
+            # Diagnose bei hoher Last: wie oft hat sich etwas geändert, wie viele Pakete gingen an Karten/Apps?
             "aenderungen_gesamt": self._m.stat_changes,
             "aenderungen_pro_minute": round(self._m.stat_changes / mins, 2),
             "pakete_an_karten_gesamt": self._m.stat_pushes,

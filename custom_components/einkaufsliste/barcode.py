@@ -111,7 +111,7 @@ def private_labels(country: str | None) -> dict[str, tuple[str, ...]]:
 def private_label_store(manager: Any, brands: str | None, stores_tags: list[str] | None = None) -> tuple[str | None, str | None]:
     """(Geschäfts-ID, Geschäfts-Name) für eine Eigenmarke oder (None, None).
 
-    1. Eigene Marken, die beim Geschäft in ⚙️ eingetragen sind.
+    1. Eigene Marken, die beim Geschäft in Einstellungen eingetragen sind.
     2. Die eingebaute Eigenmarken-Liste.
     3. Die Produkt-Datenbank kennt genau ein Geschäft, und das gibt es bei dir.
     """
@@ -342,7 +342,7 @@ async def _download_photo(hass: HomeAssistant, code: str) -> bytes | None:
         _LOGGER.debug("Produktfoto nicht ladbar: %s", err)
         return None
     if not raw or not photo_complete(raw):
-        _LOGGER.debug("Produktfoto unvollständig oder zu groß – verworfen")
+        _LOGGER.debug("Produktfoto unvollständig oder zu groß")
         return None
     return raw
 
@@ -405,7 +405,7 @@ async def async_refresh_photo(hass: HomeAssistant, manager: Any, key: str, only_
     return {"key": key, "count": result.get("count", 1), "fixed": dropped, "added": True}
 
 
-# 🔎 Produktfoto per Name suchen (für Produkte ohne Barcode) – nur auf Knopfdruck, nie automatisch
+# Produktfoto per Name suchen (für Produkte ohne Barcode) – nur auf Knopfdruck, nie automatisch
 SEARCH_FIELDS = "code,product_name,product_name_de,brands,image_front_small_url,image_front_url"
 SEARCH_LIMIT = 4  # so viele Fotos zur Auswahl
 MAX_THUMB = 300 * 1024  # Vorschaubild (klein) – größere werden verworfen

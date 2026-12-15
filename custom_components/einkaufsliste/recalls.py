@@ -1,13 +1,10 @@
-"""⚠️ Rückruf-Warnung: offizielle Warnungen von lebensmittelwarnung.de gegen eure Einkäufe prüfen.
+"""Rückruf-Warnung: offizielle Warnungen von lebensmittelwarnung.de gegen eure Einkäufe prüfen.
 
 lebensmittelwarnung.de (Bund und Länder) veröffentlicht jede Warnung in einem offenen RSS-Feed.
 Wir holen den Feed alle paar Stunden und schauen, ob ein Produkt aus der Warnung zu etwas passt,
 das ihr in den letzten Wochen abgehakt (= gekauft) habt. Passt etwas, kommt eine Meldung in
 Home Assistant und das Ereignis „einkaufsliste_rueckruf“ für eigene Automationen.
 
-Ehrlich: Der Abgleich geht über den Namen. „Kaffee“ passt auf jede Kaffee-Warnung – die Meldung
-heißt deshalb „bitte prüfen“, nicht „betroffen“. Marke, Charge und MHD stehen im Link.
-Standardmäßig aus. Mit 🔒 Datenschutz wird nichts abgefragt.
 """
 
 from __future__ import annotations
@@ -57,7 +54,7 @@ def parse_feed(raw: str | bytes) -> list[dict[str, Any]]:
     """RSS lesen: [{"id", "title", "link", "date", "text"}] – kaputte Einträge werden übersprungen."""
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8", errors="replace")
-    if "<!DOCTYPE" in raw[:2000].upper() or "<!ENTITY" in raw.upper():  # 🛡️ keine eigenen XML-Entitäten
+    if "<!DOCTYPE" in raw[:2000].upper() or "<!ENTITY" in raw.upper():  # keine eigenen XML-Entitäten
         raise ValueError("Unerwartetes Format")
     root = ET.fromstring(raw)
     out: list[dict[str, Any]] = []
@@ -117,7 +114,7 @@ def recent_notes(items: list[dict[str, Any]], now: datetime, days: int = BOUGHT_
 
 
 def brand_check(notes: list[str], warning: dict[str, Any]) -> str | None:
-    """🏷️ Passt die Marke? „match“ = ein Wort aus der Notiz steht in der Warnung (Titel, Hersteller …),
+    """Passt die Marke? „match“ = ein Wort aus der Notiz steht in der Warnung (Titel, Hersteller …),
     „other“ = es gibt eine Notiz, aber nichts davon steht drin, None = keine taugliche Notiz (dann wissen wir es nicht)."""
     words = [w for note in notes for w in name_words(note)]
     if not words:
@@ -139,7 +136,7 @@ def last_bought(items: list[dict[str, Any]], names: list[str]) -> datetime | Non
 
 
 def prune_hits(hits: list[dict[str, Any]], items: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
-    """🧹 Alte Treffer verschwinden von selbst: Kauf länger als 30 Tage her oder Warnung älter als 60 Tage.
+    """Alte Treffer verschwinden von selbst: Kauf länger als 30 Tage her oder Warnung älter als 60 Tage.
 
     Ob die Warnung noch im Feed steht, zählt bewusst NICHT – der Feed zeigt nur die neuesten Meldungen,
     eine noch gültige Warnung kann dort längst herausgerutscht sein."""
@@ -211,7 +208,7 @@ class Recalls:
     async def run(self, force: bool = False) -> dict[str, Any]:
         """Einmal prüfen. Gibt den Stand für die Karte zurück."""
         cfg = self.manager.recalls_cfg
-        if not cfg or not cfg.get("enabled") or self._busy or self.manager.privacy:  # 🔒 Datenschutz: nichts abfragen
+        if not cfg or not cfg.get("enabled") or self._busy or self.manager.privacy:  # Datenschutz: nichts abfragen
             return self.manager.recalls_info() or {"enabled": False}
         self._busy = True
         try:
@@ -250,7 +247,7 @@ class Recalls:
         if new_hits:
             def brand_line(h: dict[str, Any]) -> str:
                 if h.get("brand") == "match":
-                    return " – ⚠️ **eure Marke steht in der Warnung**"
+                    return " – **eure Marke steht in der Warnung**"
                 if h.get("brand") == "other":
                     return f" – eure Notiz „{', '.join(h['notes'])}“ steht nicht drin, vielleicht eine andere Marke"
                 return ""
@@ -259,7 +256,7 @@ class Recalls:
                 self.hass,
                 "Zu diesen Einkäufen der letzten Wochen gibt es eine offizielle Warnung. "
                 "Bitte Marke, Charge und Haltbarkeit im Link prüfen:\n\n" + "\n".join(lines),
-                title="⚠️ Einkaufsliste: Rückruf prüfen",
+                title="Einkaufsliste: Rückruf prüfen",
                 notification_id=NOTIFY_ID,
             )
         self.manager.recalls_hits = prune_hits(self.manager.recalls_hits, self.manager.items, now)

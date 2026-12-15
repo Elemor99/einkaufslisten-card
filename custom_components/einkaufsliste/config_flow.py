@@ -1,4 +1,4 @@
-"""Einrichtung & Optionen (Seitenleiste, PIN zurücksetzen). Aufräumen steht in der Karte unter ⚙️ → Aufräumen."""
+"""Einrichtung & Optionen (Seitenleiste, PIN zurücksetzen). Aufräumen steht in der Karte unter Einstellungen → Aufräumen."""
 
 from __future__ import annotations
 

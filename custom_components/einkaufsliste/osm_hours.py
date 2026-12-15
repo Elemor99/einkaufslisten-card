@@ -26,7 +26,7 @@ OVERPASS_SERVERS = (
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
 )
-OSM_API = "https://api.openstreetmap.org/api/0.6"  # 🔢 für eine einzelne OSM-Nummer: schnell, ohne Warteschlange
+OSM_API = "https://api.openstreetmap.org/api/0.6"  # für eine einzelne OSM-Nummer: schnell, ohne Warteschlange
 _BUSY = (429, 502, 503, 504)  # „alle Plätze belegt“
 _pause = asyncio.sleep  # (in Tests ersetzbar)
 _DAYS = {"Mo": 0, "Tu": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 6}
@@ -89,7 +89,7 @@ def parse_opening_hours(raw: str | None) -> list[Any] | None:
                 continue
             m = re.match(r"^((?:[A-Z][A-Za-z](?:-[A-Z][A-Za-z])?)(?:,[A-Z][A-Za-z](?:-[A-Z][A-Za-z])?)*)\s*(.*)$", rule)
             if m:
-                # 🎌 Feiertage („PH“, Schulferien „SH“) regelt die Karte selbst: aus der Tag-Liste nehmen
+                # Feiertage („PH“, Schulferien „SH“) regelt die Karte selbst: aus der Tag-Liste nehmen
                 # („Su,PH off“ = Sonntag zu). Steht nur ein Feiertag da, die ganze Regel überspringen.
                 parts = [p for p in m.group(1).split(",") if p not in ("PH", "SH")]
                 if not parts:
@@ -129,7 +129,7 @@ _OSM_TYPES = {"n": "node", "w": "way", "r": "relation", "node": "node", "way": "
 
 
 def parse_osm_ref(text: str | None) -> tuple[str, int] | None:
-    """🔢 OSM-Nummer erkennen: „W304790824“, „node/123“ oder ein Link von openstreetmap.org / Nominatim."""
+    """OSM-Nummer erkennen: „W304790824“, „node/123“ oder ein Link von openstreetmap.org / Nominatim."""
     raw = str(text or "").strip()
     m = (re.fullmatch(r"([NWRnwr])\s*(\d{1,12})", raw)
          or re.search(r"openstreetmap\.org/(node|way|relation)/(\d{1,12})", raw)
@@ -147,7 +147,7 @@ async def _async_overpass(session: Any, query: str, reasons: dict[str, str]) -> 
         for url in OVERPASS_SERVERS:
             host = url.split("/")[2]
             try:
-                async with asyncio.timeout(10):  # ⏱️ lieber schnell den nächsten Server fragen als ewig warten (Issue #30)
+                async with asyncio.timeout(10):  # lieber schnell den nächsten Server fragen als ewig warten (Issue #30)
                     resp = await session.post(url, data={"data": query}, headers={"User-Agent": USER_AGENT})
                     if resp.status != 200:
                         reasons[host] = f"überlastet ({resp.status})" if resp.status in _BUSY else f"Fehler {resp.status}"
@@ -164,12 +164,12 @@ async def _async_overpass(session: Any, query: str, reasons: dict[str, str]) -> 
                 _LOGGER.debug("OpenStreetMap-Server %s nicht erreichbar: %s", url, err)
         if not busy or attempt:
             return None
-        await _pause(3)  # 🔁 kurz durchatmen, dann nochmal (so wünscht es Overpass)
+        await _pause(3)  # kurz durchatmen, dann nochmal (so wünscht es Overpass)
     return None
 
 
 async def _async_fetch_ref(session: Any, ref: tuple[str, int]) -> Any:
-    """🔢 Ein einzelnes Objekt direkt bei openstreetmap.org holen (kein Overpass nötig).
+    """Ein einzelnes Objekt direkt bei openstreetmap.org holen (kein Overpass nötig).
     Antwort im gleichen Format wie Overpass: {"elements": [{"lat", "lon", "tags"}]} – oder None."""
     kind, oid = ref
     url = f"{OSM_API}/{kind}/{oid}.json" if kind == "node" else f"{OSM_API}/{kind}/{oid}/full.json"
@@ -195,7 +195,7 @@ async def _async_fetch_ref(session: Any, ref: tuple[str, int]) -> Any:
         return {"elements": [main]}
     pts = [(e["lat"], e["lon"]) for e in els if isinstance(e, dict) and e.get("type") == "node" and "lat" in e and "lon" in e]
     item: dict[str, Any] = {"tags": main.get("tags") or {}}
-    if pts:  # 📍 Mitte des Gebäudes = Durchschnitt seiner Eckpunkte
+    if pts:  # Mitte des Gebäudes = Durchschnitt seiner Eckpunkte
         item["center"] = {"lat": sum(p[0] for p in pts) / len(pts), "lon": sum(p[1] for p in pts) / len(pts)}
     return {"elements": [item]}
 
@@ -237,9 +237,9 @@ async def async_search_hours(
     center: list[float] | None = None,
 ) -> list[dict[str, Any]]:
     """Geschäfte mit diesem Namen in der Nähe suchen.
-    Mitte: 📍 eingetragene Adresse des Geschäfts (center), sonst seine Zone, sonst Zuhause."""
+    Mitte: eingetragene Adresse des Geschäfts (center), sonst seine Zone, sonst Zuhause."""
     _check_privacy(manager)
-    ref = parse_osm_ref(name)  # 🔢 statt Name geht auch die OSM-Nummer (dann darf das Geschäft heißen, wie du willst)
+    ref = parse_osm_ref(name)  # statt Name geht auch die OSM-Nummer (dann darf das Geschäft heißen, wie du willst)
     name = (name or "").strip()[:300 if ref else 60]
     if not ref and len(name) < 2:
         raise ValueError("Bitte einen Namen mit mindestens 2 Zeichen eingeben.")
@@ -266,7 +266,7 @@ async def async_search_hours(
     if ref:
         query = f"[out:json][timeout:15];{ref[0]}({ref[1]});out center tags;"
     session = async_get_clientsession(hass)
-    data: Any = await _async_fetch_ref(session, ref) if ref else None  # 🔢 Nummer: erst direkt bei OpenStreetMap
+    data: Any = await _async_fetch_ref(session, ref) if ref else None  # Nummer: erst direkt bei OpenStreetMap
     reasons: dict[str, str] = {}
     if data is None:
         data = await _async_overpass(session, query, reasons)
@@ -299,9 +299,9 @@ async def async_search_hours(
                 "distance_km": round(dist, 1) if dist is not None else None,
                 "raw": str(raw)[:200] if raw else None,
                 "hours": hours,
-                "phone": _osm_phone(tags),  # ℹ️ für den Steckbrief gleich mit
+                "phone": _osm_phone(tags),  # 🛈 für den Steckbrief gleich mit
                 "website": _osm_website(tags),
-                **({"lat": round(float(c["lat"]), 6), "lon": round(float(c["lon"]), 6)} if dist is not None else {}),  # 📍 Punkt fürs Erkennen ohne Zone
+                **({"lat": round(float(c["lat"]), 6), "lon": round(float(c["lon"]), 6)} if dist is not None else {}),  # Punkt fürs Erkennen ohne Zone
             }
         )
     out.sort(key=lambda r: (r["distance_km"] is None, r["distance_km"] or 0))

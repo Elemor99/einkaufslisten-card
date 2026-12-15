@@ -1,4 +1,4 @@
-"""🥫 Produkte aus Grocy holen (REST-API von Grocy, Anmeldung mit dem Header GROCY-API-KEY).
+"""Produkte aus Grocy holen (REST-API von Grocy, Anmeldung mit dem Header GROCY-API-KEY).
 
 Der einmalige Import (Vorschau/Import) benutzt den API-Schlüssel nur für diese eine Abfrage und speichert ihn nicht.
 Ausnahme: Schaltet man den Dauerabgleich ein (grocy_sync.py), wird der Schlüssel auf dem Server in den Einstellungen
@@ -182,7 +182,7 @@ def import_rows(manager: EinkaufslisteManager, rows: list[dict[str, Any]], make_
             "codes_skipped": codes_skipped, "categories_made": cats_made}
 
 
-# ---------------------------------------------------------------- 📄 Katalog aus CSV / Text
+# ---------------------------------------------------------------- Katalog aus CSV / Text
 _HEAD = {
     "name": {"name", "produkt", "artikel", "bezeichnung", "product", "item", "title", "titel"},
     "group": {"kategorie", "category", "gruppe", "group", "produktgruppe", "warengruppe"},

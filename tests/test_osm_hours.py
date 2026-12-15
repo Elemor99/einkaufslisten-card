@@ -90,7 +90,7 @@ async def test_search_all_servers_down(hass):
 
 
 async def test_search_busy_then_ok(hass):
-    """🔁 Erst „überlastet“ überall, nach der Pause klappt es."""
+    """Erst „überlastet“ überall, nach der Pause klappt es."""
     bad = MagicMock(status=504)
     good = MagicMock(status=200)
     good.json = AsyncMock(return_value={"elements": [{"lat": 52.1, "lon": 7.4, "tags": {"name": "K&K"}}]})
@@ -133,7 +133,7 @@ def test_parse_osm_ref():
 
 
 async def test_search_by_ref_and_center(hass):
-    """🔢 OSM-Nummer: direkt bei openstreetmap.org holen (Weg = Mitte der Eckpunkte). 📍 center: dort suchen statt Zuhause."""
+    """OSM-Nummer: direkt bei openstreetmap.org holen (Weg = Mitte der Eckpunkte). center: dort suchen statt Zuhause."""
     way = MagicMock(status=200)
     way.json = AsyncMock(return_value={"elements": [
         {"type": "node", "id": 1, "lat": 46.0, "lon": 8.95}, {"type": "node", "id": 2, "lat": 46.002, "lon": 8.952},

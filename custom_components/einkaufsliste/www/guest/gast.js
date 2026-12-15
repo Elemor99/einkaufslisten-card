@@ -53,7 +53,7 @@
   }
   async function refresh() {
     if (!sid || busy || document.hidden) return;
-    try { handle(await call({ do: "list", s: sid })); } catch (_) { /* 📶 kurz weg: beim nächsten Mal */ }
+    try { handle(await call({ do: "list", s: sid })); } catch (_) { /* kurz weg: beim nächsten Mal */ }
   }
   async function login() {
     const pin = $("pin").value.trim();

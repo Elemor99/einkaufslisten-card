@@ -150,7 +150,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     manager = EinkaufslisteManager(hass, entry)
     await manager.async_load()
-    async_register_views(hass)  # 💾 Sicherung herunterladen / einspielen
+    async_register_views(hass)  # Sicherung herunterladen / einspielen
     hass.data[DOMAIN]["manager"] = manager
     manager.async_start_scheduler()
     manager.sync = TodoSync(hass, manager)  # To-do-Liste (z. B. von Alexa) automatisch herüberholen
@@ -167,7 +167,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(lambda: error_log.detach(handler))
     entry.async_on_unload(manager.async_stop)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
-    await async_set_sidebar(hass, bool(entry.options.get(CONF_SIDEBAR, False)))  # 📌 nur wenn eingeschaltet
+    await async_set_sidebar(hass, bool(entry.options.get(CONF_SIDEBAR, False)))  # nur wenn eingeschaltet
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
@@ -254,7 +254,7 @@ def _register_services(hass: HomeAssistant) -> None:
         return {"item": item}
 
     async def get_items(call: ServiceCall) -> ServiceResponse:
-        """📋 Liste auslesen (nur lesen): offen, abgehakt oder alles je gekaufte (Verlauf)."""
+        """Liste auslesen (nur lesen): offen, abgehakt oder alles je gekaufte (Verlauf)."""
         m = _get_manager(hass)
         try:
             store_id = m.find_store(call.data.get("store"))
@@ -264,7 +264,7 @@ def _register_services(hass: HomeAssistant) -> None:
         return {"status": call.data["status"], "count": len(items), "items": items}
 
     async def update_item(call: ServiceCall) -> ServiceResponse:
-        """✏️ Artikel per Name (+ Geschäft) finden und nur die mitgegebenen Felder ändern – Platz bleibt."""
+        """Artikel per Name (+ Geschäft) finden und nur die mitgegebenen Felder ändern – Platz bleibt."""
         m = _get_manager(hass)
         try:
             item = m.find_item(call.data["name"], m.find_store(call.data.get("store")))
@@ -283,7 +283,7 @@ def _register_services(hass: HomeAssistant) -> None:
             raise HomeAssistantError(str(err)) from err
 
     async def add_store(call: ServiceCall) -> ServiceResponse:
-        """🏪 Geschäft anlegen (gibt es den Namen schon, passiert nichts)."""
+        """Geschäft anlegen (gibt es den Namen schon, passiert nichts)."""
         try:
             return _get_manager(hass).ensure_group(
                 "stores", call.data["name"], call.data.get("color"), call.data.get("icon")
@@ -360,7 +360,7 @@ def _register_services(hass: HomeAssistant) -> None:
         supports_response=SupportsResponse.OPTIONAL,
     )
     async def report_offers(call: ServiceCall) -> ServiceResponse:
-        """📬 Angebote aus einer eigenen Automation annehmen (nichts geht ins Internet)."""
+        """Angebote aus einer eigenen Automation annehmen (nichts geht ins Internet)."""
         try:
             return _get_manager(hass).report_offers(
                 call.data["offers"], call.data.get("source"), call.data["replace"],

@@ -1,7 +1,7 @@
-"""🎫 Gast-Link: die Einkaufsliste für Nachbarn oder Babysitter – ohne Home-Assistant-Konto.
+"""Gast-Link: die Einkaufsliste für Nachbarn oder Babysitter – ohne Home-Assistant-Konto.
 
 So funktioniert's (für Doofe):
-* Ein Admin erstellt in der Karte (⚙️ → App & Info → Gast-Link) einen Link mit PIN. Der Link gilt höchstens 24 Stunden.
+* Ein Admin erstellt in der Karte (Einstellungen → App & Info → Gast-Link) einen Link mit PIN. Der Link gilt höchstens 24 Stunden.
 * Der Gast öffnet den Link, tippt die PIN ein und sieht NUR die offenen Artikel (Name, Menge, Notiz) – und kann sie abhaken.
 * Sonst nichts: keine Einstellungen, keine Rezepte, keine Personen, kein Home Assistant. Der Gast bekommt keine
   Anmeldung bei Home Assistant, sondern spricht nur mit genau einer Adresse dieser Integration.
@@ -118,7 +118,7 @@ async def async_create(m: EinkaufslisteManager, pin: str, hours: int, store_id: 
     if not _PIN.fullmatch(pin):
         raise ValueError("Die Gast-PIN muss aus 4 bis 8 Ziffern bestehen.")
     if m.pin_hash and hmac.compare_digest(m._pin_hash(pin, m.pin_hash.split("$", 1)[0]), m.pin_hash):  # (ohne Fehlversuch-Zähler)
-        raise ValueError("Bitte nicht die PIN der Einstellungen nehmen – der Gast bekommt eine eigene.")
+        raise ValueError("Bitte nicht die PIN der Einstellungen nehmen, der Gast bekommt eine eigene.")
     if hours not in GUEST_HOURS:
         raise ValueError("So lange geht ein Gast-Link nicht (höchstens 24 Stunden).")
     if store_id and m.store_by_id(store_id) is None:
@@ -139,7 +139,7 @@ async def async_create(m: EinkaufslisteManager, pin: str, hours: int, store_id: 
 
 
 def revoke(m: EinkaufslisteManager, by: str | None = None, reason: str | None = None) -> None:
-    """🔒 Gast-Link sofort sperren (alle Gast-Geräte fliegen raus)."""
+    """Gast-Link sofort sperren (alle Gast-Geräte fliegen raus)."""
     if m.guest:
         m._log("guest_off", {"name": "Gast-Link", "store_id": m.guest.get("store_id")}, reason, who=by)
     m.guest = None
@@ -156,7 +156,7 @@ def visible_items(m: EinkaufslisteManager, g: dict[str, Any]) -> list[dict[str, 
     for i in m.items:
         if i["checked"] and not (i.get("checked_by") == GUEST_NAME and str(i.get("checked_at") or "") >= since):
             continue
-        if not m.shows_in_store(i, store):  # 🤷 „Egal wo“ nur, wo es nicht abgeschaltet ist (no_any / 🚫 Nicht bei …)
+        if not m.shows_in_store(i, store):  # „Egal wo“ nur, wo es nicht abgeschaltet ist (no_any / Nicht bei …)
             continue
         st = m.store_by_id(i.get("store_id"))
         out.append({
@@ -234,7 +234,7 @@ class GuestApiView(HomeAssistantView):
         if g is None:
             return _json({"error": "gone"}, HTTPStatus.GONE)
         if not hmac.compare_digest(_token_hash(token), g["th"]):
-            await process_wrong_login(request)  # 🛡️ zählt wie eine falsche Anmeldung (IP-Sperre von HA)
+            await process_wrong_login(request)  # zählt wie eine falsche Anmeldung (IP-Sperre von HA)
             return _json({"error": "gone"}, HTTPStatus.FORBIDDEN)
         rt = _rt(m)
         action = data.get("do")

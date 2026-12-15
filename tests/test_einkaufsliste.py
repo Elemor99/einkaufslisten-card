@@ -48,7 +48,7 @@ def tz():
 
 
 async def _setup_shopping_list(hass: HomeAssistant) -> None:
-    """🛒 Eingebaute HA-Einkaufsliste einrichten. Ihre Web-Adresse (register_view) wird abgeschaltet: Ist der Test-Webserver schon
+    """Eingebaute HA-Einkaufsliste einrichten. Ihre Web-Adresse (register_view) wird abgeschaltet: Ist der Test-Webserver schon
     gestartet, ist der Router „eingefroren“ und die Einrichtung schlug je nach Zeitpunkt fehl. Die Tests brauchen nur die To-do-Liste."""
     import os
     from unittest.mock import patch
@@ -91,7 +91,7 @@ async def test_websocket_flow_with_user_name(hass, setup, hass_ws_client, hass_a
         }
     )
     res = await client.receive_json()
-    while res["type"] == "event":  # ⏱️ Pakete an die Karte werden gebündelt und kommen leicht verzögert
+    while res["type"] == "event":  # Pakete an die Karte werden gebündelt und kommen leicht verzögert
         res = await client.receive_json()
     assert res["success"], res
     item = res["result"]
@@ -387,7 +387,7 @@ async def test_config_flow(hass):
     ):
         result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] == "create_entry"
-    assert result["options"] == {"sidebar": False}  # 🧹 Aufräumen stellt man jetzt in der Karte ein
+    assert result["options"] == {"sidebar": False}  # Aufräumen stellt man jetzt in der Karte ein
 
 
 async def test_card_is_registered_as_resource(hass, hass_storage):
@@ -416,7 +416,7 @@ async def test_card_is_registered_as_resource(hass, hass_storage):
 
 
 async def test_sidebar_panel_is_an_option(hass):
-    """📌 Seitenleiste: standardmäßig aus, per Option an, beim Ausschalten wieder weg."""
+    """Seitenleiste: standardmäßig aus, per Option an, beim Ausschalten wieder weg."""
     from homeassistant.components import frontend
 
     await hass.config.async_set_time_zone(TZ)
@@ -479,7 +479,7 @@ async def test_step_photos_move_with_steps(hass, setup, hass_ws_client):
 
 
 async def test_favorites_add_all(hass, setup, hass_ws_client):
-    """⭐ Favoriten markieren, Knopf setzt alle auf die Liste (nichts doppelt), Umbenennen zieht mit."""
+    """★ Favoriten markieren, Knopf setzt alle auf die Liste (nichts doppelt), Umbenennen zieht mit."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     m.add_item("Milch", quantity="2 L")
@@ -513,7 +513,7 @@ async def test_favorites_add_all(hass, setup, hass_ws_client):
 
 
 async def test_loyalty_cards(hass, setup, hass_ws_client, hass_admin_user):
-    """💳 Kundenkarten: Schalter standardmäßig aus; „für alle“ oder nur für mich; Codes nie in der großen Antwort."""
+    """Kundenkarten: Schalter standardmäßig aus; „für alle“ oder nur für mich; Codes nie in der großen Antwort."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     assert m.as_dict()["settings"]["cards_on"] is False
@@ -552,7 +552,7 @@ async def test_loyalty_cards(hass, setup, hass_ws_client, hass_admin_user):
 
 
 async def test_loyalty_card_photo(hass, setup, hass_ws_client, hass_admin_user):
-    """💳 Kartenfoto: geht auch ohne Code, bleibt privat, nur echtes JPEG, nicht in der großen Antwort, Aztec als Format."""
+    """Kartenfoto: geht auch ohne Code, bleibt privat, nur echtes JPEG, nicht in der großen Antwort, Aztec als Format."""
     import base64
 
     m = mgr(hass)
@@ -759,7 +759,7 @@ async def test_store_flyer(hass, setup, hass_ws_client):
 
 
 async def test_store_profile(hass, setup, hass_ws_client):
-    """ℹ️ Steckbrief: Adresse, Telefon, Webseite, Tipps (Idee 621)."""
+    """🛈 Steckbrief: Adresse, Telefon, Webseite, Tipps (Idee 621)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -790,11 +790,11 @@ async def test_store_profile(hass, setup, hass_ws_client):
     assert br["address"] == "Markt 2" and br["phone"] == "02552 1"
     assert not await upd(branches=[{"name": "B", "hours": None, "phone": "abc"}])
     assert await upd(branches=[{"name": "Borghorst", "hours": None, "tips": "  Parkplatz  hinten \n Pfand links "}])
-    assert m.store_by_id(aldi)["branches"][0]["tips"] == "Parkplatz hinten\nPfand links"  # 💡 Tipps pro Filiale
+    assert m.store_by_id(aldi)["branches"][0]["tips"] == "Parkplatz hinten\nPfand links"  # Tipps pro Filiale
 
 
 async def test_store_holiday_cal(hass, setup, hass_ws_client):
-    """🎌 Feiertage pro Geschäft: leer = automatisch, "none" = keine, sonst ein Kalender."""
+    """Feiertage pro Geschäft: leer = automatisch, "none" = keine, sonst ein Kalender."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     sid = m.find_store("Aldi")
@@ -978,7 +978,7 @@ async def test_category_colors_and_seen(hass, setup, hass_ws_client, hass_admin_
 
 async def test_rename_keeps_barcode(hass, setup):
     m = mgr(hass)
-    item = m.add_item("❓ Unbekannt", barcode="4001234567890")
+    item = m.add_item("Unbekannt", barcode="4001234567890")
     m.update_item(item["id"], name="Hafermilch")
     assert m.barcodes["4001234567890"]["name"] == "Hafermilch"
 
@@ -990,7 +990,7 @@ async def test_recipe_apply_only_selected(hass, setup, hass_ws_client):
     await client.send_json({"id": 1, "type": "einkaufsliste/recipe/apply", "recipe_id": recipe["id"], "items": [0, 2]})
     res = await client.receive_json()
     assert res["success"] and res["result"]["added"] == 2
-    assert sorted(i["name"] for i in m.items if i["recipe_id"]) == ["Mehl", "Milch"]  # 🔀 Reihenfolge wie gespeichert: Mehl, Eier, Milch
+    assert sorted(i["name"] for i in m.items if i["recipe_id"]) == ["Mehl", "Milch"]  # Reihenfolge wie gespeichert: Mehl, Eier, Milch
     await client.send_json({"id": 2, "type": "einkaufsliste/recipe/apply", "recipe_id": recipe["id"], "items": []})
     assert not (await client.receive_json())["success"]
 
@@ -1203,7 +1203,7 @@ Zubereitung:""")
 
 
 def test_recipe_import_minutes():
-    """⏱️ Dauer aus dem Rezept-Link: totalTime, sonst prepTime + cookTime (ISO 8601)."""
+    """Dauer aus dem Rezept-Link: totalTime, sonst prepTime + cookTime (ISO 8601)."""
     from custom_components.einkaufsliste.recipe_import import _iso_minutes, parse_html
 
     assert _iso_minutes("PT1H30M") == 90 and _iso_minutes("PT45M") == 45 and _iso_minutes("P0DT2H") == 120
@@ -1219,7 +1219,7 @@ def test_recipe_import_minutes():
 
 
 async def test_recipe_minutes(hass, setup, hass_ws_client):
-    """⏱️ „Dauer ca.“ im Rezept: speichern, ändern, leeren; Unsinn wird ignoriert."""
+    """„Dauer ca.“ im Rezept: speichern, ändern, leeren; Unsinn wird ignoriert."""
     m = mgr(hass)
     r = m.add_recipe("Lasagne", [{"name": "Hack"}], minutes=60)
     assert r["minutes"] == 60
@@ -1234,7 +1234,7 @@ async def test_recipe_minutes(hass, setup, hass_ws_client):
 
 
 async def test_recipe_step_items(hass, setup, hass_ws_client):
-    """🥕 Zutaten pro Schritt: speichern, beim Verschieben wandern sie mit, alles automatisch = weg."""
+    """Zutaten pro Schritt: speichern, beim Verschieben wandern sie mit, alles automatisch = weg."""
     m = mgr(hass)
     r = m.add_recipe("Soße", [{"name": "Hack"}, {"name": "Tomaten"}], steps="Anbraten\nKöcheln\nServieren",
                      step_items=[["Hack"], None, None, ["zu viel"]])
@@ -1322,12 +1322,12 @@ async def test_quantity_in_name_and_units(hass, setup):
     assert a["quantity"] == "2x"
     r = m.add_recipe("Kuchen", items=[{"name": "250g Butter"}, {"name": "Salz", "basic": True}], steps="Teig rühren\n\n Backen  ")
     assert r["items"][0]["name"] == "Butter" and r["items"][0]["quantity"] == "250 g"
-    assert "Salz" in m.basics and r["steps"] == "Teig rühren\nBacken"  # 🧂 steht jetzt auf der zentralen Liste
+    assert "Salz" in m.basics and r["steps"] == "Teig rühren\nBacken"  #Einstellungen steht jetzt auf der zentralen Liste
     assert m.as_dict()["version"]
 
 
 def test_quantity_rules():
-    """🔢 Alles gleich geschrieben: Einheiten, Kommazahlen statt Brüche, Bereiche, Einzahl/Mehrzahl."""
+    """Alles gleich geschrieben: Einheiten, Kommazahlen statt Brüche, Bereiche, Einzahl/Mehrzahl."""
     from custom_components.einkaufsliste.quantity import norm_qty, split_qty
 
     cases = {
@@ -1373,7 +1373,7 @@ async def test_old_quantities_tidied_on_load(hass, hass_storage):
         assert await hass.config_entries.async_setup(entry.entry_id)
     m = mgr(hass)
     assert m.items[0]["quantity"] == "1x"
-    assert [i["quantity"] for i in m.recipes[0]["items"]] == ["3 EL", "0,5 TL"]  # 🔀 Zucker, Salz – Reihenfolge bleibt
+    assert [i["quantity"] for i in m.recipes[0]["items"]] == ["3 EL", "0,5 TL"]  # Zucker, Salz – Reihenfolge bleibt
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=5))
     await hass.async_block_till_done()
     saved = hass_storage["einkaufsliste.data"]["data"]
@@ -1413,7 +1413,7 @@ async def test_multiple_photos_and_catalog(hass, setup, hass_ws_client):
     assert res["success"] and res["result"] == {"removed": 1, "recipes": []}, res
     await hass.async_block_till_done()
     assert "käse|alter gouda" not in m.photos and "123" not in m.barcodes
-    assert item not in m.items  # 🗑️ ganz löschen: auch von der Einkaufsliste
+    assert item not in m.items  # ganz löschen: auch von der Einkaufsliste
 
 
 def test_steps_from_schema():
@@ -1454,7 +1454,7 @@ async def test_recipe_heat(hass, setup, hass_ws_client):
 
 
 async def test_recipe_items_keep_order(hass, setup):
-    """🔀 Rezept-Zutaten bleiben in der Reihenfolge, in der sie kommen (Import wie im Rezept; A–Z macht die Karte beim Eintippen)."""
+    """Rezept-Zutaten bleiben in der Reihenfolge, in der sie kommen (Import wie im Rezept; A–Z macht die Karte beim Eintippen)."""
     m = mgr(hass)
     r = m.add_recipe("Auflauf", [{"name": "zwiebel"}, {"name": "Äpfel"}, {"name": "Käse", "note": "Gouda"}, {"name": "Käse", "note": "Emmentaler"}, {"name": "Butter"}])
     assert [(i["name"], i["note"]) for i in r["items"]] == [
@@ -1464,7 +1464,7 @@ async def test_recipe_items_keep_order(hass, setup):
 
 
 async def test_recipe_order_survives_save(hass, setup):
-    """🔀 Rudis Zwetschgendatschi: Reihenfolge bleibt auch nach dem Speichern."""
+    """Rudis Zwetschgendatschi: Reihenfolge bleibt auch nach dem Speichern."""
     m = mgr(hass)
     names = ["Weizenmehl", "Zucker", "Hefe", "Milch", "Zwetschgen", "Vanillezucker", "Ei", "Salz", "Butter", "Zitronenabrieb", "Zimt"]
     r = m.add_recipe("Zwetschgendatschi", [{"name": n} for n in names])
@@ -1474,7 +1474,7 @@ async def test_recipe_order_survives_save(hass, setup):
 
 
 async def test_recipe_multiple_photos(hass, setup):
-    """📷 Rezepte können mehrere Fotos haben – und beim Löschen gehen alle mit."""
+    """Rezepte können mehrere Fotos haben – und beim Löschen gehen alle mit."""
     import base64
 
     m = mgr(hass)
@@ -1493,7 +1493,7 @@ async def test_recipe_multiple_photos(hass, setup):
 
 
 async def test_recipe_servings_and_overrides(hass, setup, hass_ws_client):
-    """👥 Rezept für x Personen; beim Draufsetzen angepasste Menge und gewähltes Geschäft."""
+    """Rezept für x Personen; beim Draufsetzen angepasste Menge und gewähltes Geschäft."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.add_group("stores", "Testmarkt")
@@ -1518,7 +1518,7 @@ async def test_recipe_servings_and_overrides(hass, setup, hass_ws_client):
 
 
 async def test_recipe_groups(hass, setup, hass_ws_client):
-    """🏷️ Rezept-Gruppen: Start-Liste, eigene Gruppe mit Icon, Löschen nimmt die Gruppe aus den Rezepten."""
+    """Rezept-Gruppen: Start-Liste, eigene Gruppe mit Icon, Löschen nimmt die Gruppe aus den Rezepten."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     names = [g["name"] for g in m.as_dict()["recipe_groups"]]
@@ -1539,7 +1539,7 @@ async def test_recipe_groups(hass, setup, hass_ws_client):
 
 
 async def test_photo_order_and_main(hass, setup, hass_ws_client):
-    """↔️ Foto-Reihenfolge ändern, ⭐ Hauptfoto festlegen."""
+    """↔️ Foto-Reihenfolge ändern, ★ Hauptfoto festlegen."""
     import base64
 
     client = await hass_ws_client(hass)
@@ -1557,7 +1557,7 @@ async def test_photo_order_and_main(hass, setup, hass_ws_client):
 
 
 async def test_check_and_repair(hass, setup, hass_ws_client):
-    """✅ Alles ok?: jeder Fund einzeln, mit Erklärung; repariert wird nur, was ausgewählt ist – wie gewählt."""
+    """ Alles ok?: jeder Fund einzeln, mit Erklärung; repariert wird nur, was ausgewählt ist – wie gewählt."""
     import base64
 
     client = await hass_ws_client(hass)
@@ -1679,7 +1679,7 @@ async def test_update_product_store_propagation_merges_duplicate(hass, setup):
 
 
 async def test_unit_learned_and_catalog(hass, setup, hass_ws_client):
-    """📏 Einheit pro Produkt: wird beim direkten Eintragen gemerkt, im Katalog fest einstellbar."""
+    """Einheit pro Produkt: wird beim direkten Eintragen gemerkt, im Katalog fest einstellbar."""
     from custom_components.einkaufsliste.quantity import apply_unit, is_bare, split_qty_ex, unit_of
 
     assert unit_of("2 Dosen") == "Dose" and unit_of("3x") == "x" and unit_of("etwas") is None
@@ -1728,7 +1728,7 @@ async def test_unit_learned_and_catalog(hass, setup, hass_ws_client):
 
 
 async def test_last_quantity_remembered(hass, setup):
-    """🔁 Letzte selbst eingetragene Menge wird gemerkt (nicht die aus Rezepten)."""
+    """Letzte selbst eingetragene Menge wird gemerkt (nicht die aus Rezepten)."""
     m = mgr(hass)
     m.add_item("Milch", quantity="1 L")
     assert m.history_for("Milch")["qty"] == "1 L"
@@ -1739,7 +1739,7 @@ async def test_last_quantity_remembered(hass, setup):
 
 
 async def test_delete_product_and_barcode(hass, setup, hass_ws_client):
-    """🗑️ Produkt ganz löschen (Liste + Fotos + Barcodes, Rezepte bleiben mit Hinweis); ▥ Barcode einzeln löschen."""
+    """Produkt ganz löschen (Liste + Fotos + Barcodes, Rezepte bleiben mit Hinweis); ▥ Barcode einzeln löschen."""
     import base64
 
     client = await hass_ws_client(hass)
@@ -1766,7 +1766,7 @@ async def test_delete_product_and_barcode(hass, setup, hass_ws_client):
 
 
 async def test_check_offers_delete(hass, setup):
-    """✅ Alles ok?: Produkt ohne Kategorie / Artikel ohne Geschäft lässt sich auch ganz löschen."""
+    """ Alles ok?: Produkt ohne Kategorie / Artikel ohne Geschäft lässt sich auch ganz löschen."""
     m = mgr(hass)
     await m.async_check(fix=True)
     x = m.add_item("Quatschprodukt")
@@ -1802,7 +1802,7 @@ async def test_out_of_stock_restarts_cleanup(hass, setup, hass_ws_client, freeze
 
 
 async def test_aliases(hass, setup, hass_ws_client):
-    """🏷️ Spitznamen: „Tempos“ landet bei Taschentücher – beim Eintragen, im Rezept, nach Umbenennen und Löschen."""
+    """Spitznamen: „Tempos“ landet bei Taschentücher – beim Eintragen, im Rezept, nach Umbenennen und Löschen."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     m.add_item("Taschentücher")
@@ -1824,7 +1824,7 @@ async def test_aliases(hass, setup, hass_ws_client):
 
 
 def test_convert_foreign_units():
-    """⚖️ Umrechnen beim Rezept-Import: cup, oz, lb, tbsp, °F."""
+    """Umrechnen beim Rezept-Import: cup, oz, lb, tbsp, °F."""
     from custom_components.einkaufsliste.convert import convert_temps
     from custom_components.einkaufsliste.recipe_import import parse_line, parse_text
 
@@ -1851,7 +1851,7 @@ def test_import_x_multiplier():
 
 
 async def test_recipe_proposals(hass, setup):
-    """💡 Rezept-Vorschläge: vorschlagen, ablehnen (bleibt als ✖), sofort löschen, freigeben."""
+    """Rezept-Vorschläge: vorschlagen, ablehnen (bleibt als ✕), sofort löschen, freigeben."""
     m = mgr(hass)
     p = m.add_proposal("Omas Kuchen", None, "Sandra", "1x Milch\n200 g Mehl", "Umluft 180 °C, 25 Min", "Alles verrühren.")
     assert [x["name"] for x in m.proposals] == ["Omas Kuchen"] and p["ingredients"].startswith("1x Milch")
@@ -1870,7 +1870,7 @@ async def test_recipe_proposals(hass, setup):
 
 
 async def test_backup_roundtrip(hass, setup, hass_client):
-    """💾 Sicherung herunterladen und wieder einspielen – samt Fotos."""
+    """Sicherung herunterladen und wieder einspielen – samt Fotos."""
     import base64
 
     client = await hass_client()
@@ -1898,7 +1898,7 @@ async def test_backup_roundtrip(hass, setup, hass_client):
 
 
 async def test_recipe_file_import(hass, setup, hass_ws_client):
-    """📄 Rezepte aus einer Datei: Text mit „# Name“, CSV und JSON."""
+    """ Rezepte aus einer Datei: Text mit „# Name“, CSV und JSON."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     text = """# Pfannkuchen
@@ -1938,11 +1938,11 @@ In der Pfanne backen.
 
 
 async def test_import_from_other_apps(hass, setup, hass_ws_client):
-    """🔁 Aus anderen Apps: Text (Bring!/Keep teilen) und HA-To-do-Listen."""
+    """Aus anderen Apps: Text (Bring!/Keep teilen) und HA-To-do-Listen."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.stores[1]["id"]
-    text = "Einkauf:\n☐ Milch\n☑ Brot\n- [ ] 2 Äpfel\n- [x] Käse\n• Butter\n"
+    text = "Einkauf:\n☐ Milch\n✓ Brot\n- [ ] 2 Äpfel\n- [x] Käse\n• Butter\n"
     await client.send_json({"id": 1, "type": "einkaufsliste/import/text", "text": text, "store_id": aldi})
     res = await client.receive_json()
     assert res["success"], res
@@ -1965,7 +1965,7 @@ async def test_import_from_other_apps(hass, setup, hass_ws_client):
 
 @pytest.mark.english
 async def test_english_defaults(hass: HomeAssistant, setup) -> None:
-    """🌍 Home Assistant auf Englisch: Start-Geschäfte, Kategorien und Gruppen auf Englisch, Wörterbuch und Einheiten verstehen Englisch."""
+    """Home Assistant auf Englisch: Start-Geschäfte, Kategorien und Gruppen auf Englisch, Wörterbuch und Einheiten verstehen Englisch."""
     m = mgr(hass)
     assert [c["name"] for c in m.categories][:3] == ["Fruit & vegetables", "Bakery", "Dairy & chilled"]
     assert "Supermarket" in [s["name"] for s in m.stores]
@@ -1981,7 +1981,7 @@ async def test_english_defaults(hass: HomeAssistant, setup) -> None:
 
 
 async def test_more_sensors(hass: HomeAssistant, setup) -> None:
-    """📊 Sensor pro Geschäft, Ja/Nein „Etwas zu kaufen“ und „Zuletzt eingetragen“."""
+    """Sensor pro Geschäft, Ja/Nein „Etwas zu kaufen“ und „Zuletzt eingetragen“."""
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
     assert hass.states.get("binary_sensor.einkaufsliste_etwas_zu_kaufen").state == "off"
@@ -1995,7 +1995,7 @@ async def test_more_sensors(hass: HomeAssistant, setup) -> None:
     last = hass.states.get("sensor.einkaufsliste_zuletzt_eingetragen")
     assert last.state == "Milch"
     assert last.attributes["von"] == "Anna" and last.attributes["geschaeft"] == "Aldi" and last.attributes["menge"] == "2 L"
-    # 🛍️ Abhaken: Ereignis + Sensor „zuletzt gekauft“
+    # Abhaken: Ereignis + Sensor „zuletzt gekauft“
     bought: list = []
     hass.bus.async_listen("einkaufsliste_item_bought", lambda ev: bought.append(ev.data))
     assert hass.states.get("sensor.einkaufsliste_zuletzt_gekauft").state == "unknown"
@@ -2020,7 +2020,7 @@ async def test_more_sensors(hass: HomeAssistant, setup) -> None:
 
 
 async def test_store_sensor_offers_attribute(hass: HomeAssistant, setup) -> None:
-    """🏷️ Geschäfts-Sensor: Attribut „angebote“ mit Preis/ab/bis/Händler, „artikel“ bleibt unverändert."""
+    """Geschäfts-Sensor: Attribut „angebote“ mit Preis/ab/bis/Händler, „artikel“ bleibt unverändert."""
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
     m.add_item("Milch", store_id=aldi["id"], quantity="2 L")
@@ -2032,7 +2032,7 @@ async def test_store_sensor_offers_attribute(hass: HomeAssistant, setup) -> None
 
 
 async def test_pin_typos_and_brackets(hass: HomeAssistant, setup, hass_ws_client) -> None:
-    """🔒 PIN, 🧠 Tippfehler lernen, „Milch (2)“ erkennen."""
+    """PIN, Tippfehler lernen, „Milch (2)“ erkennen."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     # PIN
@@ -2067,7 +2067,7 @@ async def test_pin_typos_and_brackets(hass: HomeAssistant, setup, hass_ws_client
 
 
 async def test_offline_app_pages(hass: HomeAssistant, setup, hass_client_no_auth) -> None:
-    """📱 Die Offline-App ist ohne Anmeldung erreichbar (enthält keine Daten), mit Offline-Speicher."""
+    """Die Offline-App ist ohne Anmeldung erreichbar (enthält keine Daten), mit Offline-Speicher."""
     client = await hass_client_no_auth()
     r = await client.get("/einkaufsliste/app/")
     assert r.status == 200 and "text/html" in r.headers["Content-Type"]
@@ -2075,19 +2075,19 @@ async def test_offline_app_pages(hass: HomeAssistant, setup, hass_client_no_auth
     assert "__EL_VERSION__" not in body and "/auth/authorize" in body
     r = await client.get("/einkaufsliste/app/sw.js")
     assert r.status == 200 and r.headers.get("Service-Worker-Allowed") == "/einkaufsliste/app/"
-    assert "el-queue" in await r.text()  # 🔄 im Hintergrund nachschicken
+    assert "el-queue" in await r.text()  # im Hintergrund nachschicken
     r = await client.get("/einkaufsliste/app/manifest.webmanifest")
     man = await r.json()
     assert r.status == 200 and man["start_url"] == "/einkaufsliste/app/"
-    assert [x["url"].split("=")[-1] for x in man["shortcuts"]] == ["add", "shop", "scan"]  # 📱 Schnellmenü
+    assert [x["url"].split("=")[-1] for x in man["shortcuts"]] == ["add", "shop", "scan"]  # Schnellmenü
     r = await client.get("/einkaufsliste/app/../manifest.json")
     assert r.status == 404
     r = await client.get("/einkaufsliste/app", allow_redirects=False)
     assert r.status == 302 and r.headers["Location"] == "/einkaufsliste/app/"
-    # 📁 alles unter /einkaufsliste/ (Reverse Proxy: /einkaufsliste/*, /auth/*, /api/* reichen) – der alte Pfad bleibt für Dashboards
+    # alles unter /einkaufsliste/ (Reverse Proxy: /einkaufsliste/*, /auth/*, /api/* reichen) – der alte Pfad bleibt für Dashboards
     body = await (await client.get("/einkaufsliste/app/")).text()
     assert "/einkaufsliste/files/einkaufsliste-card.js" in body and "/einkaufsliste_files/" not in body
-    assert "/auth/login_flow" in body  # 🔑 eigene Anmeldung, ohne die HA-Anmeldeseite
+    assert "/auth/login_flow" in body  # eigene Anmeldung, ohne die HA-Anmeldeseite
     sw = await (await client.get("/einkaufsliste/app/sw.js")).text()
     assert "/einkaufsliste_files/einkaufsliste" not in sw and "/einkaufsliste/files/einkaufsliste-card.js" in sw
     for path in ("/einkaufsliste/files/einkaufsliste-card.js", "/einkaufsliste_files/einkaufsliste-card.js", "/einkaufsliste/files/einkaufsliste-en.json"):
@@ -2097,15 +2097,15 @@ async def test_offline_app_pages(hass: HomeAssistant, setup, hass_client_no_auth
     assert r.status == 200
     icons = await r.json()
     assert "cart" in icons and icons["cart"].startswith("M")
-    assert "einkaufsliste-card.js" in body  # 📱 in der App steckt dieselbe Karte
-    r = await client.get("/einkaufsliste/app/zxing.min.js")  # 📷 Barcode-Leser für Handys ohne eingebauten
+    assert "einkaufsliste-card.js" in body  # in der App steckt dieselbe Karte
+    r = await client.get("/einkaufsliste/app/zxing.min.js")  # Barcode-Leser für Handys ohne eingebauten
     assert r.status == 200 and "javascript" in r.headers["Content-Type"]
     assert "MultiFormatReader" in await r.text()
-    assert "bar_code/scan" in body and "hasBarCodeScanner" in body  # 📷 Kamera-Scanner in der App
+    assert "bar_code/scan" in body and "hasBarCodeScanner" in body  # Kamera-Scanner in der App
 
 
 async def test_scanned_stores_private_labels(hass: HomeAssistant, setup) -> None:
-    """📷 Neu gescannt im Katalog, 🏪 mehrere Geschäfte pro Produkt, 🏷️ Eigenmarken."""
+    """Neu gescannt im Katalog, mehrere Geschäfte pro Produkt, Eigenmarken."""
     from custom_components.einkaufsliste.barcode import private_label_store
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
@@ -2135,7 +2135,7 @@ async def test_scanned_stores_private_labels(hass: HomeAssistant, setup) -> None
 
 
 async def test_missed_counts(hass: HomeAssistant, setup) -> None:
-    """📈 Oft nicht bekommen: zählt „war aus“ und ⇄ weg von einem Geschäft."""
+    """Oft nicht bekommen: zählt „war aus“ und ⇄ weg von einem Geschäft."""
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
     netto = next(s for s in m.stores if s["name"] == "Netto")
@@ -2147,10 +2147,10 @@ async def test_missed_counts(hass: HomeAssistant, setup) -> None:
 
 
 async def test_zones_mascot_todo_sync(hass: HomeAssistant, setup, hass_ws_client) -> None:
-    """📍 mehrere Zonen pro Geschäft, 🛒😊 Maskottchen für alle, 🔁 To-do-Liste automatisch herüberholen."""
+    """mehrere Zonen pro Geschäft,Maskottchen für alle, To-do-Liste automatisch herüberholen."""
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
-    # 📍 Zonen
+    # Zonen
     m.update_group("stores", aldi["id"], zones=["zone.aldi_ort", "zone.aldi_stadt", "zone.aldi_ort"])
     assert aldi["zones"] == ["zone.aldi_ort", "zone.aldi_stadt"] and aldi["zone"] == "zone.aldi_ort"
     with pytest.raises(ValueError):
@@ -2167,13 +2167,13 @@ async def test_zones_mascot_todo_sync(hass: HomeAssistant, setup, hass_ws_client
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
     assert aldi["zones"] == ["zone.alt"]
 
-    # 🛒😊 Maskottchen
+    #Maskottchen
     client = await hass_ws_client(hass)
     await client.send_json({"id": 1, "type": "einkaufsliste/mascot/set", "on": True})
     assert (await client.receive_json())["success"]
     assert m.as_dict()["settings"]["mascot"] is True
 
-    # 🔁 To-do-Liste (hier die eingebaute HA-Einkaufsliste)
+    # To-do-Liste (hier die eingebaute HA-Einkaufsliste)
     await _setup_shopping_list(hass)
     await hass.services.async_call("todo", "add_item", {"entity_id": "todo.einkaufsliste", "item": "Kaffee"}, blocking=True)
     netto = next(s for s in m.stores if s["name"] == "Netto")
@@ -2200,14 +2200,14 @@ async def test_zones_mascot_todo_sync(hass: HomeAssistant, setup, hass_ws_client
     assert not any(i["name"] == "Tee" for i in m.items)
     assert m.as_dict()["settings"]["todo_syncs"] == []
 
-    # 🏷️ Beschriftungen unter den Icons (für alle)
+    # Beschriftungen unter den Icons (für alle)
     assert m.as_dict()["settings"]["labels"] is False
     await client.send_json({"id": 90, "type": "einkaufsliste/labels/set", "on": True})
     assert (await client.receive_json())["success"]
     assert m.as_dict()["settings"]["labels"] is True
 
 async def test_mail_import_and_store_icon(hass: HomeAssistant, setup, hass_ws_client) -> None:
-    """📧 Produkte per E-Mail (IMAP-Ereignis) und 🏪 Geschäfts-Icon leer = automatisch."""
+    """Produkte per E-Mail (IMAP-Ereignis) und Geschäfts-Icon leer = automatisch."""
     from custom_components.einkaufsliste.mail_import import mail_text
     m = mgr(hass)
     assert mail_text("Milch\n6 Eier\n\n> alt\n-- \nMax\nSignatur") == "Milch\n6 Eier"
@@ -2230,7 +2230,7 @@ async def test_mail_import_and_store_icon(hass: HomeAssistant, setup, hass_ws_cl
     hass.bus.async_fire("imap_content", ev)
     await hass.async_block_till_done()
     kaffee = next(i for i in m.items if i["name"] == "Kaffee")
-    assert kaffee["store_id"] == aldi["id"] and kaffee["added_by"] == "📧 Papa"
+    assert kaffee["store_id"] == aldi["id"] and kaffee["added_by"] == "Papa"
     assert any(i["name"] == "Joghurt" and i["quantity"] == "2x" for i in m.items)
     assert m.log[-1]["v"] == "mail"
     n = len(m.items)
@@ -2241,7 +2241,7 @@ async def test_mail_import_and_store_icon(hass: HomeAssistant, setup, hass_ws_cl
     assert m.as_dict()["settings"]["mail_import"]["count"] == 2
     await client.send_json({"id": 4, "type": "einkaufsliste/mail/set", "entry_id": None})
     assert (await client.receive_json())["success"] and m.mail_import is None
-    # 🏪 Icon leer = automatisch
+    # Icon leer = automatisch
     m.update_group("stores", aldi["id"], icon="baguette")
     assert aldi["icon"] == "mdi:baguette"
     m.update_group("stores", aldi["id"], icon="")
@@ -2249,7 +2249,7 @@ async def test_mail_import_and_store_icon(hass: HomeAssistant, setup, hass_ws_cl
 
 
 async def test_mail_stores_and_after(hass: HomeAssistant, setup) -> None:
-    """📧 Geschäft aus Betreff/Überschrift, danach Mail löschen."""
+    """Geschäft aus Betreff/Überschrift, danach Mail löschen."""
     m = mgr(hass)
     aldi = next(s for s in m.stores if s["name"] == "Aldi")
     dm = next(s for s in m.stores if s["name"] == "DM")
@@ -2284,7 +2284,7 @@ async def test_mail_stores_and_after(hass: HomeAssistant, setup) -> None:
 
 
 async def test_todo_sync_keep_and_full(hass: HomeAssistant, setup) -> None:
-    """🔗 To-do-Liste abgleichen: bei beiden behalten (keep) und voller Abgleich (sync)."""
+    """To-do-Liste abgleichen: bei beiden behalten (keep) und voller Abgleich (sync)."""
     import os
     from datetime import timedelta
     from pytest_homeassistant_custom_component.common import async_fire_time_changed
@@ -2328,7 +2328,7 @@ async def test_todo_sync_keep_and_full(hass: HomeAssistant, setup) -> None:
 
 
 async def test_move_from_anywhere_relocates(hass: HomeAssistant, setup) -> None:
-    """🤷 Aus „Egal wo“ verschieben = einfach umziehen, kein abgehakter Rest bleibt zurück."""
+    """Aus „Egal wo“ verschieben = einfach umziehen, kein abgehakter Rest bleibt zurück."""
     m = mgr(hass)
     netto, aldi = m.find_store("Netto"), m.find_store("Aldi")
     milch = m.add_item("Milch", quantity="2x")
@@ -2353,7 +2353,7 @@ async def test_move_from_anywhere_relocates(hass: HomeAssistant, setup) -> None:
 
 
 async def test_mail_glued_text_and_fetch_part(hass: HomeAssistant, setup) -> None:
-    """📧 Mail ohne Zeilenumbrüche (Samsung-Mail): Teil selbst holen, Gruß/Signatur weg, „Netto: Milch, Brot“."""
+    """Mail ohne Zeilenumbrüche (Samsung-Mail): Teil selbst holen, Gruß/Signatur weg, „Netto: Milch, Brot“."""
     import base64
     from custom_components.einkaufsliste.mail_import import mail_groups, mail_text
     m = mgr(hass)
@@ -2388,7 +2388,7 @@ async def test_mail_glued_text_and_fetch_part(hass: HomeAssistant, setup) -> Non
 
 
 async def test_product_remove_logs_user(hass: HomeAssistant, setup, hass_ws_client, hass_admin_user) -> None:
-    """👤 „Ganz löschen“ im Verlauf mit Namen statt „Automatisch“."""
+    """„Ganz löschen“ im Verlauf mit Namen statt „Automatisch“."""
     m = mgr(hass)
     m.add_item("Gurke")
     client = await hass_ws_client(hass)
@@ -2400,7 +2400,7 @@ async def test_product_remove_logs_user(hass: HomeAssistant, setup, hass_ws_clie
 
 
 async def test_missed_ignores_anywhere_and_hide(hass: HomeAssistant, setup) -> None:
-    """📈 Umzug aus „Egal wo“ zählt nicht; ✖ ausgeblendet zählt ab da neu."""
+    """Umzug aus „Egal wo“ zählt nicht; ✕ ausgeblendet zählt ab da neu."""
     m = mgr(hass)
     aldi, netto = m.find_store("Aldi"), m.find_store("Netto")
     for _ in range(2):  # 2× aus „Egal wo“ umgezogen
@@ -2421,7 +2421,7 @@ async def test_missed_ignores_anywhere_and_hide(hass: HomeAssistant, setup) -> N
 
 
 async def test_data_files_brands_and_dictionary(hass: HomeAssistant, setup, tmp_path) -> None:
-    """🏷️📖 Eigenmarken und Kategorie-Wörterbuch kommen aus data/*.json – nach Land, ohne Python ergänzbar."""
+    """Eigenmarken und Kategorie-Wörterbuch kommen aus data/*.json – nach Land, ohne Python ergänzbar."""
     import json
     from custom_components.einkaufsliste import barcode
     from custom_components.einkaufsliste.categories import load_dictionary
@@ -2441,7 +2441,7 @@ async def test_data_files_brands_and_dictionary(hass: HomeAssistant, setup, tmp_
 
 
 async def test_store_cat_order(hass: HomeAssistant, setup, hass_ws_client) -> None:
-    """🗺️ Pro Geschäft eigene Kategorien-Reihenfolge – Standard: wie alle (None)."""
+    """Pro Geschäft eigene Kategorien-Reihenfolge – Standard: wie alle (None)."""
     m = mgr(hass)
     aldi = m.find_store("Aldi")
     ids = [c["id"] for c in m.categories]
@@ -2458,7 +2458,7 @@ async def test_store_cat_order(hass: HomeAssistant, setup, hass_ws_client) -> No
 
 
 async def test_recipe_import_blocks_home_network(hass, setup, hass_ws_client, aioclient_mock, monkeypatch):
-    """🔒 Rezept-Link: kein Heimnetz – weder direkt, noch per Umleitung, Bild oder Namen mit privater IP."""
+    """Rezept-Link: kein Heimnetz – weder direkt, noch per Umleitung, Bild oder Namen mit privater IP."""
     from custom_components.einkaufsliste import recipe_import
     ips = {"rezepte.example.com": ["93.184.216.34"], "boese.example.com": ["192.168.1.10"], "img.example.com": ["93.184.216.35"]}
     monkeypatch.setattr(recipe_import, "_resolve", lambda host, port: ips.get(host, ["10.0.0.1"]))
@@ -2482,7 +2482,7 @@ async def test_recipe_import_blocks_home_network(hass, setup, hass_ws_client, ai
 
 
 async def test_mail_and_sync_admin_only(hass: HomeAssistant, setup, hass_ws_client, hass_read_only_access_token) -> None:
-    """🔒 E-Mail- und To-do-Abgleich einstellen dürfen nur Admins."""
+    """E-Mail- und To-do-Abgleich einstellen dürfen nur Admins."""
     client = await hass_ws_client(hass, hass_read_only_access_token)
     for n, msg in enumerate([{"type": "einkaufsliste/mail/set", "entry_id": None},
                              {"type": "einkaufsliste/mail/sources"},
@@ -2493,7 +2493,7 @@ async def test_mail_and_sync_admin_only(hass: HomeAssistant, setup, hass_ws_clie
 
 
 async def test_move_to_anywhere_and_check_at_store(hass: HomeAssistant, setup) -> None:
-    """🤷 Nach „Egal wo“ schieben, im Geschäft abhaken -> gehört dorthin; wieder drauf -> dort."""
+    """Nach „Egal wo“ schieben, im Geschäft abhaken -> gehört dorthin; wieder drauf -> dort."""
     m = mgr(hass)
     edeka_like, netto = m.find_store("Aldi"), m.find_store("Netto")
     tee = m.add_item("Tee", store_id=netto)
@@ -2513,7 +2513,7 @@ async def test_move_to_anywhere_and_check_at_store(hass: HomeAssistant, setup) -
 
 
 async def test_offers_marktguru(hass: HomeAssistant, setup, aioclient_mock) -> None:
-    """🏷️ Angebote: Schlüssel von der Webseite holen (nicht im Code), passende Angebote zu offenen Artikeln."""
+    """Angebote: Schlüssel von der Webseite holen (nicht im Code), passende Angebote zu offenen Artikeln."""
     from custom_components.einkaufsliste import offers as mod
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -2545,7 +2545,7 @@ async def test_offers_marktguru(hass: HomeAssistant, setup, aioclient_mock) -> N
 
 
 async def test_offer_photo_is_taken_along(hass: HomeAssistant, setup, aioclient_mock) -> None:
-    """📸 Angebot übernehmen: das Foto des Angebots wird Produktfoto – nur von Marktguru, nie über ein eigenes Foto drüber."""
+    """Angebot übernehmen: das Foto des Angebots wird Produktfoto – nur von Marktguru, nie über ein eigenes Foto drüber."""
     from custom_components.einkaufsliste.offers import async_offer_photo
     m = mgr(hass)
     raw = b"RIFF" + (24).to_bytes(4, "little") + b"WEBP" + b"VP8 " + b"\x00" * 16
@@ -2564,7 +2564,7 @@ async def test_offer_photo_is_taken_along(hass: HomeAssistant, setup, aioclient_
 
 
 async def test_offer_take_and_expire(hass: HomeAssistant, setup) -> None:
-    """🛒 Angebot: eigener Artikel mit Angebots-Feld, Original abgehakt; abgelaufen -> Artikel weg, Original zurück."""
+    """Angebot: eigener Artikel mit Angebots-Feld, Original abgehakt; abgelaufen -> Artikel weg, Original zurück."""
     from datetime import timedelta as td
     m = mgr(hass)
     aldi, netto = m.find_store("Aldi"), m.find_store("Netto")
@@ -2624,7 +2624,7 @@ async def test_add_item_guesses_category_everywhere(hass, setup):
 
 
 async def test_purchases(hass, setup):
-    """🧾 Einkaufs-Protokoll: nur wenn eingeschaltet; wer, wann, wo, wie viel."""
+    """Einkaufs-Protokoll: nur wenn eingeschaltet; wer, wann, wo, wie viel."""
     m = mgr(hass)
     netto = m.stores[0]["id"]
     with pytest.raises(ValueError):
@@ -2657,7 +2657,7 @@ async def test_purchases(hass, setup):
 # ------------------------------------------------------------------ v2.40: neue Funktionen
 
 async def test_offer_without_end_expires_after_14_days(hass: HomeAssistant, setup) -> None:
-    """🏷️ Angebot ohne Enddatum läuft nach 14 Tagen ab."""
+    """Angebot ohne Enddatum läuft nach 14 Tagen ab."""
     m = mgr(hass)
     it = m.add_item("Kaffee", store_id=None)
     jac = m.take_offer({"p": 4.99, "r": "Lidl", "d": "Jacobs"}, item_id=it["id"], store_id=None)
@@ -2668,7 +2668,7 @@ async def test_offer_without_end_expires_after_14_days(hass: HomeAssistant, setu
 
 
 async def test_error_log(hass: HomeAssistant, setup) -> None:
-    """🐞 Fehler-Protokoll: gleiche Meldung zählt hoch, Limit, Leeren."""
+    """Fehler-Protokoll: gleiche Meldung zählt hoch, Limit, Leeren."""
     m = mgr(hass)
     m.log_error("x", "kaputt")
     m.log_error("x", "kaputt")
@@ -2683,7 +2683,7 @@ async def test_error_log(hass: HomeAssistant, setup) -> None:
 
 
 async def test_import_table_csv(hass: HomeAssistant, setup) -> None:
-    """🔁 Import aus CSV/TSV-Exporten (Beispieldaten, keine echten Bring!/AnyList-Exporte)."""
+    """Import aus CSV/TSV-Exporten (Beispieldaten, keine echten Bring!/AnyList-Exporte)."""
     from custom_components.einkaufsliste.transfer import import_text
     m = mgr(hass)
     csv_text = "Name,Menge,Notiz,Erledigt\nMilch,2 l,Bio,\nBrot,,,ja\nÄpfel,1 kg,,nein\n"
@@ -2697,7 +2697,7 @@ async def test_import_table_csv(hass: HomeAssistant, setup) -> None:
 
 
 async def test_merge_products(hass: HomeAssistant, setup) -> None:
-    """🧲 Produkte zusammenführen."""
+    """Produkte zusammenführen."""
     m = mgr(hass)
     m.add_item("Tomaten", store_id=None)
     m.add_item("Tomate", store_id=None)
@@ -2715,7 +2715,7 @@ async def test_photo_keys(hass: HomeAssistant, setup) -> None:
 
 
 async def test_seen_item_ack_pruned(hass: HomeAssistant, setup) -> None:
-    """✨ „n:<Artikel>“ = angetippt; alte Merker (> 2 Tage) werden aufgeräumt."""
+    """„n:<Artikel>“ = angetippt; alte Merker (> 2 Tage) werden aufgeräumt."""
     m = mgr(hass)
     m.seen["u1"] = {"n:alt": (dt_util.utcnow() - timedelta(days=3)).isoformat()}
     m.mark_seen("u1", "n:neu")
@@ -2723,7 +2723,7 @@ async def test_seen_item_ack_pruned(hass: HomeAssistant, setup) -> None:
 
 
 async def test_health_summary(hass: HomeAssistant, setup) -> None:
-    """🩺 Gesundheits-Ampel für den Sensor."""
+    """Gesundheits-Ampel für den Sensor."""
     m = mgr(hass)
     res = await m.async_health()
     assert res["level"] in ("ok", "hinweis", "problem") and res["probleme"] >= 0
@@ -2742,7 +2742,7 @@ async def test_spend_auto_option(hass: HomeAssistant, setup) -> None:
 
 
 async def test_import_text_by_store(hass: HomeAssistant, setup) -> None:
-    """📸 Zettel mit Geschäfts-Überschriften."""
+    """Zettel mit Geschäfts-Überschriften."""
     from custom_components.einkaufsliste.transfer import import_text_by_store
     m = mgr(hass)
     aldi, netto = m.find_store("Aldi"), m.find_store("Netto")
@@ -2755,7 +2755,7 @@ async def test_import_text_by_store(hass: HomeAssistant, setup) -> None:
 
 
 async def test_add_product_with_barcode(hass: HomeAssistant, setup) -> None:
-    """📦▥ Neues Produkt im Katalog direkt mit Barcode anlegen."""
+    """▥ Neues Produkt im Katalog direkt mit Barcode anlegen."""
     m = mgr(hass)
     p = m.add_product("Nudeln", barcode="4001 234-567890")
     assert p["barcodes"] == ["4001234567890"]
@@ -2767,7 +2767,7 @@ async def test_add_product_with_barcode(hass: HomeAssistant, setup) -> None:
 
 
 async def test_products_last_bought(hass: HomeAssistant, setup) -> None:
-    """🗓️ Katalog kennt „zuletzt abgehakt“ und „zuletzt eingetragen“."""
+    """Katalog kennt „zuletzt abgehakt“ und „zuletzt eingetragen“."""
     m = mgr(hass)
     it = m.add_item("Butter", added_by="x")
     assert next(p for p in m.products() if p["name"] == "Butter")["last_bought"] is None
@@ -2777,7 +2777,7 @@ async def test_products_last_bought(hass: HomeAssistant, setup) -> None:
 
 
 async def test_auto_shop_setting(hass: HomeAssistant, setup) -> None:
-    """📍 Laden-Modus automatisch: ein Schalter für alle Geräte."""
+    """Laden-Modus automatisch: ein Schalter für alle Geräte."""
     m = mgr(hass)
     assert m.auto_shop is False
     m.set_auto_shop(True)
@@ -2813,7 +2813,7 @@ async def test_read_limited_reads_all_chunks() -> None:
 
 
 async def test_photo_search_by_name(hass, setup, hass_ws_client, aioclient_mock):
-    """🔎 Foto per Name suchen (ohne Barcode): bis zu 4 Treffer mit Vorschaubild, antippen = übernehmen, eigene bleiben."""
+    """Foto per Name suchen (ohne Barcode): bis zu 4 Treffer mit Vorschaubild, antippen = übernehmen, eigene bleiben."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     base = "https://images.openfoodfacts.org/images/products/"
@@ -2856,7 +2856,7 @@ async def test_photo_search_by_name(hass, setup, hass_ws_client, aioclient_mock)
     await client.send_json({"id": 5, "type": "einkaufsliste/photo/take", "name": "Brezel", "url": "https://evil.example.com/x.jpg"})
     assert not (await client.receive_json())["success"]
 
-    # 🔒 Datenschutz an: keine Suche, kein Laden
+    # Datenschutz an: keine Suche, kein Laden
     m.privacy = True
     await client.send_json({"id": 6, "type": "einkaufsliste/photo/search", "query": "Brezel"})
     assert not (await client.receive_json())["success"]
@@ -2906,7 +2906,7 @@ async def test_cut_photos_found_and_refreshed(hass: HomeAssistant, setup, monkey
 
 
 async def test_refresh_all_photos_only_missing(hass: HomeAssistant, setup, monkeypatch) -> None:
-    """🔄 „Alle Fotos neu holen“: nur fehlende/abgeschnittene Fotos, ganze bleiben, nichts kommt doppelt."""
+    """„Alle Fotos neu holen“: nur fehlende/abgeschnittene Fotos, ganze bleiben, nichts kommt doppelt."""
     import base64
 
     import custom_components.einkaufsliste.barcode as bc
@@ -2938,7 +2938,7 @@ async def test_refresh_all_photos_only_missing(hass: HomeAssistant, setup, monke
 
 
 async def test_duplicate_photo_finding(hass: HomeAssistant, setup) -> None:
-    """🧹 „Alles ok?“ findet zwei Produkte mit genau demselben Foto und löscht auf Wunsch das doppelte."""
+    """„Alles ok?“ findet zwei Produkte mit genau demselben Foto und löscht auf Wunsch das doppelte."""
     import base64
 
     m = mgr(hass)
@@ -2957,7 +2957,7 @@ async def test_duplicate_photo_finding(hass: HomeAssistant, setup) -> None:
 
 
 async def test_todo_sync_multiple_lists(hass: HomeAssistant, setup) -> None:
-    """🔁 Mehrere To-do-/Alexa-Listen: jede mit eigenem Geschäft und eigener Abgleich-Art."""
+    """Mehrere To-do-/Alexa-Listen: jede mit eigenem Geschäft und eigener Abgleich-Art."""
     m = mgr(hass)
     netto = next(x for x in m.stores if x["name"] == "Netto")
     aldi = next(x for x in m.stores if x["name"] == "Aldi")
@@ -2983,7 +2983,7 @@ async def test_todo_sync_multiple_lists(hass: HomeAssistant, setup) -> None:
 
 
 async def test_check_findings_have_edit_and_choices(hass: HomeAssistant, setup) -> None:
-    """🔧 „Alles ok?“: Funde bringen Sprungziel (✏️) und – wo es mehrere Wege gibt – eine Auswahl mit."""
+    """ „Alles ok?“: Funde bringen Sprungziel () und – wo es mehrere Wege gibt – eine Auswahl mit."""
     import base64
 
     m = mgr(hass)
@@ -3033,7 +3033,7 @@ async def test_undo_keeps_original_date(hass: HomeAssistant, setup, freezer) -> 
 
 
 async def test_refresh_all_replaces_db_photo_keeps_own(hass: HomeAssistant, setup, monkeypatch) -> None:
-    """🔄 „Alle Fotos neu holen“ (replace): Datenbank-Foto wird ersetzt, eigene Fotos bleiben, gleiches Foto = unverändert."""
+    """„Alle Fotos neu holen“ (replace): Datenbank-Foto wird ersetzt, eigene Fotos bleiben, gleiches Foto = unverändert."""
     import base64
 
     import custom_components.einkaufsliste.barcode as bc
@@ -3070,7 +3070,7 @@ async def test_refresh_all_replaces_db_photo_keeps_own(hass: HomeAssistant, setu
 
 
 async def test_mail_initial_false_is_imported_once(hass: HomeAssistant, setup) -> None:
-    """📧 HA schickt manche neue Mails mit „initial: false“ – die werden trotzdem eingetragen, aber nur einmal."""
+    """HA schickt manche neue Mails mit „initial: false“ – die werden trotzdem eingetragen, aber nur einmal."""
     from datetime import datetime, timedelta, timezone
 
     m = mgr(hass)
@@ -3211,7 +3211,7 @@ def test_mail_text_is_capped():
 
 
 async def test_own_note(hass, setup):
-    """✏️ Eigene Notiz: bleibt beim Produkt, ist nicht Teil des Namens, wird vorgeschlagen und im Katalog änderbar."""
+    """Eigene Notiz: bleibt beim Produkt, ist nicht Teil des Namens, wird vorgeschlagen und im Katalog änderbar."""
     m = mgr(hass)
     a = m.add_item("Kaffee", note="Bohnen", own_note="nur die große Packung")
     assert a["own_note"] == "Nur die große Packung" and a["note"] == "Bohnen"
@@ -3237,7 +3237,7 @@ async def test_own_note(hass, setup):
 
 
 async def test_note_move_to_own(hass, setup):
-    """„Notiz → ✏️“: alte Notiz wandert in die Eigene Notiz, das Produkt verliert die 📝 Notiz."""
+    """„Notiz → “: alte Notiz wandert in die Eigene Notiz, das Produkt verliert die Notiz."""
     m = mgr(hass)
     a = m.add_item("Kaffee", note="Bohnen")
     m.update_product("kaffee|bohnen", note="", own_note="Arabica · Bohnen")
@@ -3277,7 +3277,7 @@ async def test_refresh_replace_removes_identical_duplicates(hass: HomeAssistant,
 
 
 async def test_add_product_barcode(hass: HomeAssistant, setup) -> None:
-    """📦 Barcode nachträglich im Katalog: speichert, erkennt Doppelte, lehnt Unsinn ab."""
+    """Barcode nachträglich im Katalog: speichert, erkennt Doppelte, lehnt Unsinn ab."""
     m = mgr(hass)
     m.add_item("Kaffee", note="Bohnen")
     res = m.add_product_barcode("kaffee|bohnen", "4006-3813 33931")
@@ -3296,7 +3296,7 @@ async def test_add_product_barcode(hass: HomeAssistant, setup) -> None:
 
 
 async def test_alias_for_several_products(hass: HomeAssistant, setup) -> None:
-    """🏷️ Ein Spitzname darf zu mehreren Produkten gehören."""
+    """Ein Spitzname darf zu mehreren Produkten gehören."""
     m = mgr(hass)
     m.add_item("Batterien", note="AA")
     m.add_item("Batterien", note="AAA")
@@ -3314,7 +3314,7 @@ async def test_alias_for_several_products(hass: HomeAssistant, setup) -> None:
 
 
 async def test_item_edit_sets_aliases(hass: HomeAssistant, setup) -> None:
-    """🏷️ Beim Bearbeiten eines Artikels lassen sich Spitznamen setzen; Umbenennen zieht sie mit."""
+    """Beim Bearbeiten eines Artikels lassen sich Spitznamen setzen; Umbenennen zieht sie mit."""
     m = mgr(hass)
     it = m.add_item("Taschentücher")
     m.update_item(it["id"], aliases=["Tempos", "Tempo"])
@@ -3331,7 +3331,7 @@ async def test_item_edit_sets_aliases(hass: HomeAssistant, setup) -> None:
 
 
 async def test_own_note_per_variant(hass: HomeAssistant, setup) -> None:
-    """✏️ Eigene Notiz hängt pro Variante (Name + Notiz): Batterien AA und AAA getrennt; alte Namens-Notiz wird verteilt."""
+    """Eigene Notiz hängt pro Variante (Name + Notiz): Batterien AA und AAA getrennt; alte Namens-Notiz wird verteilt."""
     m = mgr(hass)
     m.learn_barcode("111", "Batterien", None, None, "AA")
     m.learn_barcode("222", "Batterien", None, None, "AAA")
@@ -3353,7 +3353,7 @@ async def test_own_note_per_variant(hass: HomeAssistant, setup) -> None:
 
 
 async def test_auto_photo_follows_rename(hass: HomeAssistant, setup, monkeypatch) -> None:
-    """📸 Wird das Produkt während des Foto-Downloads umbenannt, landet das Foto beim neuen – kein Geister-Produkt."""
+    """Wird das Produkt während des Foto-Downloads umbenannt, landet das Foto beim neuen – kein Geister-Produkt."""
     import custom_components.einkaufsliste.barcode as bc
 
     m = mgr(hass)
@@ -3373,7 +3373,7 @@ async def test_auto_photo_follows_rename(hass: HomeAssistant, setup, monkeypatch
 
 
 async def test_add_product_same_name_with_note(hass: HomeAssistant, setup) -> None:
-    """📦 Katalog ➕: „Batterien“ gibt es schon -> mit Eigener Notiz zum Unterscheiden anlegen, so oft man will."""
+    """Katalog +: „Batterien“ gibt es schon -> mit Eigener Notiz zum Unterscheiden anlegen, so oft man will."""
     m = mgr(hass)
     m.add_product("Batterien")
     with pytest.raises(ValueError):
@@ -3394,7 +3394,7 @@ async def test_add_product_same_name_with_note(hass: HomeAssistant, setup) -> No
 
 
 async def test_own_note_is_identity_without_barcode(hass: HomeAssistant, setup) -> None:
-    """✏️ Eigene Notiz = Erkennungsmerkmal bei Produkten ohne Barcode; mit Barcode bleibt sie getrennt."""
+    """Eigene Notiz = Erkennungsmerkmal bei Produkten ohne Barcode; mit Barcode bleibt sie getrennt."""
     m = mgr(hass)
     a = m.add_item("Batterien", own_note="AA")
     b = m.add_item("Batterien", own_note="AAA")
@@ -3422,7 +3422,7 @@ async def test_own_note_known_stays_on_product(hass: HomeAssistant, setup) -> No
 
 
 async def test_own_notes_in_state(hass: HomeAssistant, setup) -> None:
-    """✏️ Eigene Notizen stehen im Zustand, damit alle Suchen in der Karte danach suchen können."""
+    """Eigene Notizen stehen im Zustand, damit alle Suchen in der Karte danach suchen können."""
     m = mgr(hass)
     m.learn_barcode("333", "Batterie", None, None, "9V Block")
     m.update_product("batterie|9v block", own_note="Rauchmelder")
@@ -3462,7 +3462,7 @@ async def test_old_notes_to_own_notes_no_clash(hass: HomeAssistant, setup) -> No
 
 
 async def test_offers_alt_type(hass: HomeAssistant, setup) -> None:
-    """🔀 Barcode-Artikel ohne eigenes Angebot: Angebote für den Typ („Proteinriegel“), höchstens 4, als „Andere Marke“."""
+    """Barcode-Artikel ohne eigenes Angebot: Angebote für den Typ („Proteinriegel“), höchstens 4, als „Andere Marke“."""
     from custom_components.einkaufsliste import barcode as bc
     from custom_components.einkaufsliste import offers as mod
     assert bc.product_type({"generic_name_de": "Proteinriegel"}, "Erdbeer Max Balance") == "Proteinriegel"
@@ -3492,7 +3492,7 @@ async def test_offers_alt_type(hass: HomeAssistant, setup) -> None:
 
 
 async def test_offers_words_and_category(hass: HomeAssistant, setup) -> None:
-    """🔤 „H-Milch“: Namen in Wörter zerlegen, einzeln suchen („Milch“), nach Treffern + Kategorie bewerten, höchstens 4."""
+    """„H-Milch“: Namen in Wörter zerlegen, einzeln suchen („Milch“), nach Treffern + Kategorie bewerten, höchstens 4."""
     from custom_components.einkaufsliste import offers as mod
     assert mod.name_words("H-Milch 3,5% Weihenstephan 1L") == ["milch", "weihenstephan"]
     assert mod.name_words("Eat Me! Erdbeer Max Balance") == ["erdbeer", "balance"]
@@ -3528,7 +3528,7 @@ def test_nice_hyphen_words():
 
 
 async def test_offer_take_extra_keeps_my_product(hass: HomeAssistant, setup) -> None:
-    """🔀 Ähnliches Angebot „zusätzlich“: dein Produkt bleibt offen, Angebots-Artikel kommt dazu und geht mit dem Angebot wieder."""
+    """Ähnliches Angebot „zusätzlich“: dein Produkt bleibt offen, Angebots-Artikel kommt dazu und geht mit dem Angebot wieder."""
     from datetime import timedelta as td
     m = mgr(hass)
     now = dt_util.utcnow()
@@ -3548,7 +3548,7 @@ async def test_offer_take_extra_keeps_my_product(hass: HomeAssistant, setup) -> 
 
 
 async def test_privacy_switch(hass: HomeAssistant, setup) -> None:
-    """🔒 Datenschutz-Schalter: gilt für alle, steht im Zustand und bleibt nach dem Neustart."""
+    """Datenschutz-Schalter: gilt für alle, steht im Zustand und bleibt nach dem Neustart."""
     m = mgr(hass)
     assert m.as_dict()["settings"]["privacy"] is False
     m.set_privacy(True)
@@ -3559,7 +3559,7 @@ async def test_privacy_switch(hass: HomeAssistant, setup) -> None:
 
 
 async def test_grocy_import(hass, setup, hass_ws_client, hass_read_only_access_token, aioclient_mock):
-    """🥫 Grocy-Import: Vorschau (Schlüssel im Header, nicht gespeichert), Auswahl, Katalog, Barcodes, Kategorien."""
+    """Grocy-Import: Vorschau (Schlüssel im Header, nicht gespeichert), Auswahl, Katalog, Barcodes, Kategorien."""
     from custom_components.einkaufsliste.grocy_import import clean_base
     assert clean_base("192.168.1.5:9283/api/") == "http://192.168.1.5:9283"
     assert clean_base("https://grocy.example.org/") == "https://grocy.example.org"
@@ -3617,7 +3617,7 @@ async def test_grocy_import(hass, setup, hass_ws_client, hass_read_only_access_t
 
 
 async def test_grocy_errors(hass, setup, hass_ws_client, aioclient_mock):
-    """🥫 Grocy-Fehler kommen als verständliche Meldung (falscher Schlüssel, falsche Adresse, nicht erreichbar)."""
+    """Grocy-Fehler kommen als verständliche Meldung (falscher Schlüssel, falsche Adresse, nicht erreichbar)."""
     import aiohttp
     client = await hass_ws_client(hass)
     aioclient_mock.get("http://g1/api/objects/products", status=401)
@@ -3638,7 +3638,7 @@ async def _grocy_set(client, n, **kw):
 
 
 async def test_grocy_sync_products_and_secret(hass, setup, hass_ws_client, hass_read_only_access_token, aioclient_mock):
-    """📦 Dauer-Sync B: neue Produkte kommen von selbst, nichts wird überschrieben; Schlüssel bleibt geheim."""
+    """Dauer-Sync B: neue Produkte kommen von selbst, nichts wird überschrieben; Schlüssel bleibt geheim."""
     import io, json, zipfile
     from custom_components.einkaufsliste.transfer import async_export
     m = mgr(hass)
@@ -3676,7 +3676,7 @@ async def test_grocy_sync_products_and_secret(hass, setup, hass_ws_client, hass_
 
 
 async def test_grocy_sync_lists(hass, setup, hass_ws_client, aioclient_mock):
-    """🛒 Dauer-Sync A: Holen & löschen, behalten + abhaken, voller Abgleich."""
+    """Dauer-Sync A: Holen & löschen, behalten + abhaken, voller Abgleich."""
     m = mgr(hass)
     base = "http://g:9283/api/objects"
     rows = [{"id": "10", "shopping_list_id": "1", "product_id": "1", "amount": "3", "note": None},
@@ -3726,7 +3726,7 @@ async def test_grocy_sync_lists(hass, setup, hass_ws_client, aioclient_mock):
 
 
 async def test_grocy_sync_full(hass, setup, hass_ws_client, aioclient_mock):
-    """🛒 Voller Abgleich: Offenes von uns wandert nach Grocy (Produkt oder Notiz), Zeile weg -> bei uns abgehakt."""
+    """Voller Abgleich: Offenes von uns wandert nach Grocy (Produkt oder Notiz), Zeile weg -> bei uns abgehakt."""
     m = mgr(hass)
     base = "http://g:9283/api/objects"
     aioclient_mock.get(f"{base}/shopping_list", json=[])
@@ -3745,7 +3745,7 @@ async def test_grocy_sync_full(hass, setup, hass_ws_client, aioclient_mock):
 
 
 async def test_catalog_csv_import(hass, setup, hass_ws_client, hass_read_only_access_token):
-    """📄 CSV/Text in den Katalog: Kopfzeile oder feste Reihenfolge, Kategorie, Barcode, Notiz; nur Admin."""
+    """ CSV/Text in den Katalog: Kopfzeile oder feste Reihenfolge, Kategorie, Barcode, Notiz; nur Admin."""
     m = mgr(hass)
     m.add_item("Milch")
     client = await hass_ws_client(hass)
@@ -3789,7 +3789,7 @@ async def test_barcode_twins(hass, setup):
 
 
 async def test_note_templates(hass, setup, hass_ws_client):
-    """📝 Notiz-Vorlagen: Standard, eigene Liste, zurücksetzen."""
+    """Notiz-Vorlagen: Standard, eigene Liste, zurücksetzen."""
     m = mgr(hass)
     assert "Bio" in m.as_dict()["settings"]["note_templates"] and not m.as_dict()["settings"]["note_templates_custom"]
     client = await hass_ws_client(hass)
@@ -3802,7 +3802,7 @@ async def test_note_templates(hass, setup, hass_ws_client):
 
 
 async def test_ai_cook(hass, setup, hass_ws_client, hass_read_only_access_token):
-    """🤖 KI-Kochen: aus ohne Assistent, Antwort mit ```json``` wird gelesen, Datenschutz sperrt, Fehler verständlich."""
+    """KI-Kochen: aus ohne Assistent, Antwort mit ```json``` wird gelesen, Datenschutz sperrt, Fehler verständlich."""
     from homeassistant.core import SupportsResponse
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -3860,7 +3860,7 @@ async def test_ai_cook(hass, setup, hass_ws_client, hass_read_only_access_token)
 
 
 async def test_ai_photo(hass, setup, hass_ws_client, tmp_path):
-    """📷🤖 Rezeptfoto per ai_task lesen: Bild geht als Medien-Datei raus und wird danach gelöscht, Antwort wird geprüft."""
+    """Rezeptfoto per ai_task lesen: Bild geht als Medien-Datei raus und wird danach gelöscht, Antwort wird geprüft."""
     import base64
     from pathlib import Path
     from homeassistant.core import SupportsResponse
@@ -3906,7 +3906,7 @@ async def test_ai_photo(hass, setup, hass_ws_client, tmp_path):
 
 
 async def test_recipe_ai_flag(hass, setup, hass_ws_client):
-    """🤖 Rezepte von der KI tragen ein Kennzeichen, das auch nach dem Bearbeiten bleibt."""
+    """Rezepte von der KI tragen ein Kennzeichen, das auch nach dem Bearbeiten bleibt."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     await client.send_json({"id": 1, "type": "einkaufsliste/recipe/add", "name": "KI-Nudeln", "items": [], "steps": "Kochen", "ai": True})
@@ -3922,7 +3922,7 @@ async def test_recipe_ai_flag(hass, setup, hass_ws_client):
 
 
 async def test_ai_cook_servings(hass, setup, hass_ws_client):
-    """👥 Personenzahl landet im Auftrag an die KI."""
+    """Personenzahl landet im Auftrag an die KI."""
     from homeassistant.core import SupportsResponse
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -3946,7 +3946,7 @@ async def test_ai_cook_servings(hass, setup, hass_ws_client):
 
 
 async def test_ai_prefs(hass, setup, hass_ws_client, hass_read_only_access_token):
-    """🧂 „Immer im Haus“ und 🚫 „Das nie vorschlagen“ gehen in den Auftrag an die KI (nur Admin darf ändern)."""
+    """Einstellungen„Immer im Haus“ und „Das nie vorschlagen“ gehen in den Auftrag an die KI (nur Admin darf ändern)."""
     from homeassistant.core import SupportsResponse
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -3979,7 +3979,7 @@ async def test_ai_prefs(hass, setup, hass_ws_client, hass_read_only_access_token
 
 
 def test_startliste_und_kategorie_schluessel():
-    """🛒 Startliste: gültiges JSON, Schlüssel = Wörterbuch-Kategorien, keine Doppelten; hints tragen den Schlüssel."""
+    """Startliste: gültiges JSON, Schlüssel = Wörterbuch-Kategorien, keine Doppelten; hints tragen den Schlüssel."""
     import json
     from pathlib import Path
 
@@ -3999,7 +3999,7 @@ def test_startliste_und_kategorie_schluessel():
 
 
 async def test_katalog_komplett_loeschen(hass, setup):
-    """🧹 Alles löschen: Liste + Katalog weg, Geschäfte/Kategorien bleiben."""
+    """Alles löschen: Liste + Katalog weg, Geschäfte/Kategorien bleiben."""
     m = mgr(hass)
     m.add_item("Milch")
     m.add_item("Brot")
@@ -4015,7 +4015,7 @@ async def test_katalog_komplett_loeschen(hass, setup):
 
 
 async def test_eigene_kategorien_pro_geschaeft(hass, setup):
-    """🗂️ Geschäft mit eigenen Kategorien: Auswahl wird geprüft, None = wie überall."""
+    """Geschäft mit eigenen Kategorien: Auswahl wird geprüft, None = wie überall."""
     m = mgr(hass)
     store = m.stores[0]["id"]
     c1, c2 = m.categories[0]["id"], m.categories[1]["id"]
@@ -4029,7 +4029,7 @@ async def test_eigene_kategorien_pro_geschaeft(hass, setup):
 
 
 async def test_werkseinstellungen(hass, setup):
-    """💣 Werkseinstellungen: alles weg, Standard-Geschäfte/-Kategorien kommen zurück, nur die PIN bleibt."""
+    """Werkseinstellungen: alles weg, Standard-Geschäfte/-Kategorien kommen zurück, nur die PIN bleibt."""
     m = mgr(hass)
     m.add_item("Milch")
     m.add_recipe("Suppe", [{"name": "Zwiebel"}])
@@ -4050,7 +4050,7 @@ async def test_werkseinstellungen(hass, setup):
 
 
 async def test_liste_loeschen_pro_geschaeft(hass, setup):
-    """🧽 Erledigte / alle Artikel pro Geschäft löschen – der Katalog (Verlauf, Notizen) bleibt."""
+    """Erledigte / alle Artikel pro Geschäft löschen – der Katalog (Verlauf, Notizen) bleibt."""
     m = mgr(hass)
     netto, aldi = m.find_store("netto"), m.find_store("aldi")
     a = m.add_item("Milch", store_id=aldi)
@@ -4067,7 +4067,7 @@ async def test_liste_loeschen_pro_geschaeft(hass, setup):
 
 
 def test_pdf_leser_dateien_vorhanden():
-    """📄 PDF einlesen: pdf.js liegt mit Lizenz im Paket und die Karte kennt den Knopf."""
+    """ PDF einlesen: pdf.js liegt mit Lizenz im Paket und die Karte kennt den Knopf."""
     from pathlib import Path
     www = Path(__file__).parent.parent / "custom_components" / "einkaufsliste" / "www"
     for name in ("pdf.min.js", "pdf.worker.min.js", "LICENSE-pdf.js.txt"):
@@ -4077,7 +4077,7 @@ def test_pdf_leser_dateien_vorhanden():
 
 
 async def test_pakete_werden_gebuendelt(hass, hass_ws_client, setup):
-    """⏱️ Viele schnelle Änderungen = wenige Pakete an die Karte; die Diagnose-Zähler laufen mit."""
+    """Viele schnelle Änderungen = wenige Pakete an die Karte; die Diagnose-Zähler laufen mit."""
     import asyncio
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -4101,7 +4101,7 @@ async def test_pakete_werden_gebuendelt(hass, hass_ws_client, setup):
 
 
 async def test_last_anzeige(hass, setup):
-    """📊 load_info liefert Zähler und Paketgröße."""
+    """load_info liefert Zähler und Paketgröße."""
     m = mgr(hass)
     m.add_item("Milch")
     info = m.load_info()
@@ -4109,7 +4109,7 @@ async def test_last_anzeige(hass, setup):
 
 
 async def test_cleanup_settings_in_card(hass: HomeAssistant, setup, freezer) -> None:
-    """🧹 Aufräumen in der Karte: Tag/Uhrzeit/Mindestalter ändern, ganz ausschalten – Wecker wird neu gestellt."""
+    """Aufräumen in der Karte: Tag/Uhrzeit/Mindestalter ändern, ganz ausschalten – Wecker wird neu gestellt."""
     m = mgr(hass)
     freezer.move_to(datetime(2026, 9, 22, 18, 0, tzinfo=tz()))  # Dienstag
     m.async_stop()
@@ -4152,7 +4152,7 @@ async def test_cleanup_settings_in_card(hass: HomeAssistant, setup, freezer) -> 
 
 
 async def test_cleanup_skip_stores(hass: HomeAssistant, setup) -> None:
-    """🏬 Beim Aufräumen lassen sich Geschäfte ausnehmen: dort bleibt alles offen (nur „Alles abhaken“ nimmt sie mit)."""
+    """Beim Aufräumen lassen sich Geschäfte ausnehmen: dort bleibt alles offen (nur „Alles abhaken“ nimmt sie mit)."""
     m = mgr(hass)
     m.set_cleanup(min_age_days=0)
     stores = m.as_dict()["stores"]
@@ -4174,7 +4174,7 @@ async def test_cleanup_skip_stores(hass: HomeAssistant, setup) -> None:
 
 
 async def test_cleanup_pin(hass: HomeAssistant, setup) -> None:
-    """📌 Anpinnen: nur mit Schalter, angepinnte Artikel bleiben beim Aufräumen offen; Schalter aus = Pins zählen nicht."""
+    """Anpinnen: nur mit Schalter, angepinnte Artikel bleiben beim Aufräumen offen; Schalter aus = Pins zählen nicht."""
     m = mgr(hass)
     m.set_cleanup(min_age_days=0)
     assert m.as_dict()["settings"]["pin_on"] is False  # Standard aus
@@ -4218,7 +4218,7 @@ async def test_cleanup_settings_ws(hass, setup, hass_ws_client) -> None:
 
 
 async def test_view_prefs_all_and_per_user(hass, setup, hass_ws_client, hass_admin_user) -> None:
-    """👁️ Listenansicht: Standard für alle + eigene Einstellung pro Benutzer."""
+    """Listenansicht: Standard für alle + eigene Einstellung pro Benutzer."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     await client.send_json({"id": 1, "type": "einkaufsliste/view/set", "scope": "all", "prefs": {"photo": False, "quatsch": True}})
@@ -4238,7 +4238,7 @@ async def test_view_prefs_all_and_per_user(hass, setup, hass_ws_client, hass_adm
 
 
 async def test_view_prefs_ausblenden_und_schrift(hass, setup, hass_ws_client) -> None:
-    """👁️ Ansicht: Eingabefelder ausblenden + Schriftgröße (nur s/l gültig)."""
+    """Ansicht: Eingabefelder ausblenden + Schriftgröße (nur s/l gültig)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     await client.send_json({"id": 1, "type": "einkaufsliste/view/set", "scope": "all",
@@ -4253,7 +4253,7 @@ async def test_view_prefs_ausblenden_und_schrift(hass, setup, hass_ws_client) ->
 
 
 async def test_view_prefs_labels_pro_benutzer(hass, setup, hass_ws_client) -> None:
-    """🏷️ Beschriftungen: eigene Wahl (an UND aus) wird gespeichert."""
+    """Beschriftungen: eigene Wahl (an UND aus) wird gespeichert."""
     client = await hass_ws_client(hass)
     for i, val in enumerate((True, False), start=1):
         await client.send_json({"id": i, "type": "einkaufsliste/view/set", "scope": "me", "prefs": {"labels": val}})
@@ -4263,7 +4263,7 @@ async def test_view_prefs_labels_pro_benutzer(hass, setup, hass_ws_client) -> No
 
 
 async def test_catalog_add_is_logged(hass, setup) -> None:
-    """📜 Neues Produkt im Katalog steht im Verlauf (Grocy-Import nicht – sonst hunderte Zeilen)."""
+    """Neues Produkt im Katalog steht im Verlauf (Grocy-Import nicht – sonst hunderte Zeilen)."""
     m = mgr(hass)
     m.add_product("Kichererbsen", note="Dose", barcode="4001234567890")
     e = m.get_log()["entries"][0]
@@ -4274,7 +4274,7 @@ async def test_catalog_add_is_logged(hass, setup) -> None:
 
 
 async def test_more_than_ten_todo_lists(hass, setup) -> None:
-    """🔁 Mehr als 10 To-do-Listen gehen jetzt."""
+    """Mehr als 10 To-do-Listen gehen jetzt."""
     m = mgr(hass)
     for i in range(12):
         hass.states.async_set(f"todo.liste_{i}", "0", {"friendly_name": f"Liste {i}"})
@@ -4283,7 +4283,7 @@ async def test_more_than_ten_todo_lists(hass, setup) -> None:
 
 
 async def test_full_sync_only_sends_items_of_the_lists_store(hass, setup) -> None:
-    """🏪 Voller Abgleich mit mehreren Bring!-Listen: Lidl-Artikel nur auf die Lidl-Liste, nicht auf alle."""
+    """Voller Abgleich mit mehreren Bring!-Listen: Lidl-Artikel nur auf die Lidl-Liste, nicht auf alle."""
     from custom_components.einkaufsliste.todo_sync import TodoSync
 
     m = mgr(hass)
@@ -4340,7 +4340,7 @@ async def test_full_sync_only_sends_items_of_the_lists_store(hass, setup) -> Non
 
 
 async def test_menge_standard_ist_1x(hass, setup):
-    """🔢 Ohne Menge wird es 1x; eine vorhandene Menge bleibt beim nochmaligen Eintragen ohne Menge."""
+    """Ohne Menge wird es 1x; eine vorhandene Menge bleibt beim nochmaligen Eintragen ohne Menge."""
     m = mgr(hass)
     a = m.add_item("Milch")
     assert a["quantity"] == "1x"
@@ -4358,7 +4358,7 @@ async def test_komma_im_namen_bleibt_ein_produkt(hass, setup):
 
 # ---------------------------------------------------------------- Review-Fixes (Python-Seite)
 async def test_grocy_links_cleared_on_list_or_mode_change(hass, setup, aioclient_mock):
-    """🔗 Wechselt Liste oder Abgleich-Art, werden die Verknüpfungen verworfen (sonst: „in Grocy gelöscht“ -> abgehakt)."""
+    """Wechselt Liste oder Abgleich-Art, werden die Verknüpfungen verworfen (sonst: „in Grocy gelöscht“ -> abgehakt)."""
     m = mgr(hass)
     base = "http://g:9283/api/objects"
     aioclient_mock.get(f"{base}/shopping_list", json=[])
@@ -4381,7 +4381,7 @@ async def test_grocy_links_cleared_on_list_or_mode_change(hass, setup, aioclient
 
 
 async def test_pin_bruteforce_lock(hass, setup, hass_ws_client) -> None:
-    """🛡️ 5 falsche PINs -> 60 s Sperre (pin/check und alte PIN bei pin/set), danach geht es wieder."""
+    """5 falsche PINs -> 60 s Sperre (pin/check und alte PIN bei pin/set), danach geht es wieder."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     m.set_pin("2310")
@@ -4419,7 +4419,7 @@ def _zip_backup(data_json: bytes | str, extra: dict[str, bytes] | None = None) -
 
 
 async def test_backup_restore_validation(hass, setup, hass_client, hass_read_only_access_token) -> None:
-    """🛡️ Kaputte/manipulierte Sicherung: klare Fehlermeldung, alte Daten bleiben unverändert; Nicht-Admin darf nicht."""
+    """Kaputte/manipulierte Sicherung: klare Fehlermeldung, alte Daten bleiben unverändert; Nicht-Admin darf nicht."""
     import json as _json
     from custom_components.einkaufsliste import transfer
     m = mgr(hass)
@@ -4451,7 +4451,7 @@ async def test_backup_restore_validation(hass, setup, hass_client, hass_read_onl
 
 
 async def test_backup_restore_size_cap_and_rollback(hass, setup) -> None:
-    """🛡️ Zu große Sicherung (ausgepackt) wird abgelehnt; scheitert das Laden, werden die alten Daten zurückgeholt."""
+    """Zu große Sicherung (ausgepackt) wird abgelehnt; scheitert das Laden, werden die alten Daten zurückgeholt."""
     import json as _json
     from custom_components.einkaufsliste import transfer
     m = mgr(hass)
@@ -4476,7 +4476,7 @@ async def test_backup_restore_size_cap_and_rollback(hass, setup) -> None:
 
 
 async def test_stop_cancels_background_tasks(hass, setup) -> None:
-    """🧹 stop() bricht laufende Hintergrund-Aufgaben ab (Grocy, To-do, Mail, Angebote)."""
+    """stop() bricht laufende Hintergrund-Aufgaben ab (Grocy, To-do, Mail, Angebote)."""
     import asyncio
     from custom_components.einkaufsliste.grocy_sync import GrocySync
     from custom_components.einkaufsliste.mail_import import MailImport
@@ -4509,7 +4509,7 @@ async def test_stop_cancels_background_tasks(hass, setup) -> None:
 
 
 async def test_offers_small_fixes(hass, setup, aioclient_mock) -> None:
-    """🏷️ Kaputtes „last“-Datum bricht nichts, Skript-Adressen werden über den Rechnernamen geprüft, Datenschutz sperrt."""
+    """Kaputtes „last“-Datum bricht nichts, Skript-Adressen werden über den Rechnernamen geprüft, Datenschutz sperrt."""
     from custom_components.einkaufsliste.offers import trusted_url
     assert trusted_url("https://www.marktguru.de/app.js", "de")
     assert trusted_url("https://cdn.marktguru.de/x.js", "de") and trusted_url("https://marktguru.de/x", "de")
@@ -4531,7 +4531,7 @@ async def test_offers_small_fixes(hass, setup, aioclient_mock) -> None:
 
 
 async def test_privacy_blocks_internet_lookups(hass, setup, hass_ws_client, aioclient_mock) -> None:
-    """🔒 Datenschutz an: Barcode-Suche (Internet), Foto-Neuholen, Produkt-Infos und Auto-Foto sind serverseitig gesperrt."""
+    """Datenschutz an: Barcode-Suche (Internet), Foto-Neuholen, Produkt-Infos und Auto-Foto sind serverseitig gesperrt."""
     from custom_components.einkaufsliste.barcode import async_auto_photo
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -4560,7 +4560,7 @@ async def test_privacy_blocks_internet_lookups(hass, setup, hass_ws_client, aioc
 
 
 async def test_barcode_weird_product_types(hass, setup, hass_ws_client, aioclient_mock) -> None:
-    """🧱 Die Datenbank liefert Unsinn („product“ ist eine Liste, „brands“ eine Zahl) -> kein Absturz."""
+    """Die Datenbank liefert Unsinn („product“ ist eine Liste, „brands“ eine Zahl) -> kein Absturz."""
     m = mgr(hass)
     client = await hass_ws_client(hass)
     aioclient_mock.get("https://world.openfoodfacts.org/api/v2/product/4008400402222.json", json={"status": 1, "product": ["x"]})
@@ -4581,7 +4581,7 @@ async def test_barcode_weird_product_types(hass, setup, hass_ws_client, aioclien
 
 
 async def test_liste_loeschen_behaelt_notizen(hass, setup):
-    """🧽 Nach „Listen löschen“ bleiben im Katalog auch die Notizen (Notiz am Artikel + Eigene Notiz)."""
+    """Nach „Listen löschen“ bleiben im Katalog auch die Notizen (Notiz am Artikel + Eigene Notiz)."""
     m = mgr(hass)
     m.add_item("Bohnen", note="Dose", own_note="Marke Bonduelle")
     m.add_item("Tee")
@@ -4594,7 +4594,7 @@ async def test_liste_loeschen_behaelt_notizen(hass, setup):
 
 
 async def test_view_prefs_anim_pro_benutzer(hass, setup, hass_ws_client) -> None:
-    """✔️ Abhak-Animation: eigene Wahl (an UND aus) wird gespeichert."""
+    """✓️ Abhak-Animation: eigene Wahl (an UND aus) wird gespeichert."""
     client = await hass_ws_client(hass)
     for i, val in enumerate((False, True), start=1):
         await client.send_json({"id": i, "type": "einkaufsliste/view/set", "scope": "me", "prefs": {"anim": val}})
@@ -4604,7 +4604,7 @@ async def test_view_prefs_anim_pro_benutzer(hass, setup, hass_ws_client) -> None
 
 
 async def test_view_prefs_gruss_pro_benutzer(hass, setup, hass_ws_client) -> None:
-    """👋 Gruß in der Leiste: eigene Wahl (an UND aus) wird gespeichert."""
+    """Gruß in der Leiste: eigene Wahl (an UND aus) wird gespeichert."""
     client = await hass_ws_client(hass)
     for i, val in enumerate((False, True), start=1):
         await client.send_json({"id": i, "type": "einkaufsliste/view/set", "scope": "me", "prefs": {"greet": val}})
@@ -4614,7 +4614,7 @@ async def test_view_prefs_gruss_pro_benutzer(hass, setup, hass_ws_client) -> Non
 
 
 async def test_wochenplan_rezepte(hass, setup) -> None:
-    """📅 Rezepte: Wunsch / Diese Woche; Zurücksetzen am Wochentag lässt Wünsche stehen."""
+    """Rezepte: Wunsch / Diese Woche; Zurücksetzen am Wochentag lässt Wünsche stehen."""
     m = mgr(hass)
     a = m.add_recipe("Lasagne", [{"name": "Nudelplatten"}])
     b = m.add_recipe("Pizza", [{"name": "Mehl"}])
@@ -4642,7 +4642,7 @@ async def test_wochenplan_rezepte(hass, setup) -> None:
 
 
 async def test_eigene_notiz_rezept_zutaten(hass, setup) -> None:
-    """✏️ Eigene Notiz im Rezept: gehört zum Produkt, steht auf der Liste und bei Änderung im Katalog."""
+    """Eigene Notiz im Rezept: gehört zum Produkt, steht auf der Liste und bei Änderung im Katalog."""
     from custom_components.einkaufsliste.manager import product_key
     m = mgr(hass)
     r = m.add_recipe("Obstsalat", [{"name": "Pfirsich", "own_note": "Dose"}, {"name": "Banane"}])
@@ -4672,7 +4672,7 @@ async def test_eigene_notiz_rezept_zutaten(hass, setup) -> None:
 
 
 async def test_kochtimer(hass, setup, freezer) -> None:
-    """⏲️ Kochtimer läuft in HA: Ereignis am Ende, bleibt als „fertig“ stehen, ✕ löscht, Sensor, Neustart."""
+    """Kochtimer läuft in HA: Ereignis am Ende, bleibt als „fertig“ stehen, ✕ löscht, Sensor, Neustart."""
     from pytest_homeassistant_custom_component.common import async_capture_events
     m = mgr(hass)
     r = m.add_recipe("Lasagne", [{"name": "Mehl"}], steps="Anbraten\nBacken 30 Minuten")
@@ -4687,14 +4687,14 @@ async def test_kochtimer(hass, setup, freezer) -> None:
     assert st.attributes["naechster"] == "Lasagne – Backen"
     assert st.attributes["timer"][0]["name"] == "Lasagne – Backen" and st.attributes["timer"][0]["rezept"] == "Lasagne"
     assert st.attributes["timer"][0]["id"]  # 🏃 das Laufband braucht die ID zum Wegdrücken
-    # 🖼️ Die Markdown-Karte aus der Anleitung muss mit diesen Attributen wirklich funktionieren
+    # Die Markdown-Karte aus der Anleitung muss mit diesen Attributen wirklich funktionieren
     from homeassistant.helpers.template import Template
     card = (
         "{% for x in state_attr('sensor.einkaufsliste_kochtimer','timer') or [] %}"
-        "- {{ '⏰ **' ~ x.name ~ '** – fertig!' if x.fertig else '⏲️ **' ~ x.name ~ '** – noch ' ~ (((as_datetime(x.ende) - now()).total_seconds() // 60) | int) ~ ' Min' }}\n"
-        "{% else %}Kein Timer läuft 😴{% endfor %}"
+        "- {{ '**' ~ x.name ~ '** – fertig!' if x.fertig else '**' ~ x.name ~ '** – noch ' ~ (((as_datetime(x.ende) - now()).total_seconds() // 60) | int) ~ ' Min' }}\n"
+        "{% else %}Kein Timer läuft{% endfor %}"
     )
-    assert Template(card, hass).async_render().strip() == "- ⏲️ **Lasagne – Backen** – noch 1 Min"
+    assert Template(card, hass).async_render().strip() == "- **Lasagne – Backen** – noch 1 Min"
     with pytest.raises(ValueError):
         m.start_timer(0)
     with pytest.raises(ValueError):
@@ -4711,7 +4711,7 @@ async def test_kochtimer(hass, setup, freezer) -> None:
     assert m.timers == []
     await hass.async_block_till_done()
     assert hass.states.get("sensor.einkaufsliste_kochtimer").state == "unknown"  # weggedrückt: leer
-    assert Template(card, hass).async_render().strip() == "Kein Timer läuft 😴"
+    assert Template(card, hass).async_render().strip() == "Kein Timer läuft"
     # Nicht weggedrückt: nach einer Stunde räumt sich der fertige Timer selbst weg, der Sensor wird leer
     m.start_timer(60, "Ei")
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=65))
@@ -4735,7 +4735,7 @@ async def test_kochtimer(hass, setup, freezer) -> None:
 
 
 async def test_view_prefs_essensplan_pro_benutzer(hass, setup, hass_ws_client) -> None:
-    """📅 Essensplan anzeigen: eigene Wahl (an UND aus) wird gespeichert."""
+    """Essensplan anzeigen: eigene Wahl (an UND aus) wird gespeichert."""
     client = await hass_ws_client(hass)
     for i, val in enumerate((False, True), start=1):
         await client.send_json({"id": i, "type": "einkaufsliste/view/set", "scope": "me", "prefs": {"plan": val}})
@@ -4746,7 +4746,7 @@ async def test_view_prefs_essensplan_pro_benutzer(hass, setup, hass_ws_client) -
 
 
 async def test_jahresrueckblick_zaehler(hass, setup, hass_ws_client) -> None:
-    """🎁 Euer Jahr in Einkäufen: zählt Eintragen und Abhaken, Schalter und Löschen gehen."""
+    """Euer Jahr in Einkäufen: zählt Eintragen und Abhaken, Schalter und Löschen gehen."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -4782,7 +4782,7 @@ async def test_jahresrueckblick_zaehler(hass, setup, hass_ws_client) -> None:
 
 
 async def test_rezept_quelle_und_karte_am_geschaeft(hass, setup, hass_ws_client) -> None:
-    """🔗 Rezept-Quelle (nur http/https) und 💳 Kundenkarte am Geschäft."""
+    """Rezept-Quelle (nur http/https) und Kundenkarte am Geschäft."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     await client.send_json({"id": 1, "type": "einkaufsliste/recipe/add", "name": "Pfannkuchen", "items": [], "source": "https://example.com/pfannkuchen"})
@@ -4801,7 +4801,7 @@ async def test_rezept_quelle_und_karte_am_geschaeft(hass, setup, hass_ws_client)
 
 
 async def test_geschaeft_egal_wo_abschalten(hass, setup, hass_ws_client) -> None:
-    """🤷 Pro Geschäft lassen sich „Egal wo“-Artikel abschalten (Schalter no_any)."""
+    """Pro Geschäft lassen sich „Egal wo“-Artikel abschalten (Schalter no_any)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -4816,7 +4816,7 @@ async def test_geschaeft_egal_wo_abschalten(hass, setup, hass_ws_client) -> None
 
 
 async def test_nicht_bei_pro_artikel(hass, setup, hass_ws_client) -> None:
-    """🚫 „Nicht bei …“: ein „Egal wo“-Artikel fehlt nur in den abgehakten Geschäften (Issue #45)."""
+    """„Nicht bei …“: ein „Egal wo“-Artikel fehlt nur in den abgehakten Geschäften (Issue #45)."""
     from custom_components.einkaufsliste.guest import visible_items  # noqa: PLC0415
 
     client = await hass_ws_client(hass)
@@ -4832,10 +4832,10 @@ async def test_nicht_bei_pro_artikel(hass, setup, hass_ws_client) -> None:
     assert m.shows_in_store(cola, m.store_by_id(netto))
     milch = m.add_item("Milch")
     assert "not_in" not in milch and m.shows_in_store(milch, m.store_by_id(aldi))
-    # 🎫 Gast-Link für Aldi sieht Milch, aber keine Cola
+    # Gast-Link für Aldi sieht Milch, aber keine Cola
     names = [i["name"] for i in visible_items(m, {"store_id": aldi, "created": ""})]
     assert "Milch" in names and "Cola" not in names
-    # ✏️ Bearbeiten per WebSocket: Netto dazu, Unsinn fliegt raus
+    # Bearbeiten per WebSocket: Netto dazu, Unsinn fliegt raus
     await client.send_json({"id": 1, "type": "einkaufsliste/item/update", "item_id": cola["id"], "not_in": [netto, "gibtsnicht", aldi]})
     assert (await client.receive_json())["success"]
     assert cola["not_in"] == [netto, aldi]  # Reihenfolge wie die Geschäfte
@@ -4857,7 +4857,7 @@ async def test_nicht_bei_pro_artikel(hass, setup, hass_ws_client) -> None:
 
 
 async def test_nicht_bei_beim_anlegen(hass, setup, hass_ws_client) -> None:
-    """🚫 „Nicht bei …“ gleich beim Eintragen (WebSocket item/add, Nachfrage in Issue #45)."""
+    """„Nicht bei …“ gleich beim Eintragen (WebSocket item/add, Nachfrage in Issue #45)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi, netto = m.find_store("Aldi"), m.find_store("Netto")
@@ -4880,7 +4880,7 @@ async def test_nicht_bei_beim_anlegen(hass, setup, hass_ws_client) -> None:
 
 
 async def test_nicht_bei_bleibt_gemerkt(hass, setup) -> None:
-    """🚫 „Nicht bei …“ hängt am Produkt (auch nach Aufräumen/Löschen); im Geschäft abgehakt bleibt er „Egal wo“."""
+    """„Nicht bei …“ hängt am Produkt (auch nach Aufräumen/Löschen); im Geschäft abgehakt bleibt er „Egal wo“."""
     m = mgr(hass)
     aldi, netto = m.find_store("Aldi"), m.find_store("Netto")
     cola = m.add_item("Cola", not_in=[aldi])
@@ -4911,7 +4911,7 @@ async def test_nicht_bei_bleibt_gemerkt(hass, setup) -> None:
 
 
 async def test_remove_item_alle_treffer(hass, setup) -> None:
-    """🧹 remove_item mit all: true löscht jeden Artikel mit dem Namen, ohne all nur den ersten."""
+    """remove_item mit all: true löscht jeden Artikel mit dem Namen, ohne all nur den ersten."""
     m = mgr(hass)
     m.add_item("Cola", store_id=m.find_store("Aldi"))
     m.add_item("Cola")
@@ -4923,7 +4923,7 @@ async def test_remove_item_alle_treffer(hass, setup) -> None:
 
 
 async def test_geschaeft_nicht_unter_alle(hass, setup, hass_ws_client) -> None:
-    """🔨 Pro Geschäft: nicht unter „Alle“ zeigen (z. B. Baumarkt, Issue #23)."""
+    """Pro Geschäft: nicht unter „Alle“ zeigen (z. B. Baumarkt, Issue #23)."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     aldi = m.find_store("Aldi")
@@ -4936,7 +4936,7 @@ async def test_geschaeft_nicht_unter_alle(hass, setup, hass_ws_client) -> None:
 
 
 async def test_recipe_cook_note_over_websocket(hass, setup, hass_ws_client):
-    """📝 Notiz nach dem Kochen: wird gespeichert, gekürzt, und leer löscht sie wieder."""
+    """Notiz nach dem Kochen: wird gespeichert, gekürzt, und leer löscht sie wieder."""
     m = mgr(hass)
     r = m.add_recipe("Gulasch", [{"name": "Rindfleisch"}], steps="Anbraten\nSchmoren")
     client = await hass_ws_client(hass)
@@ -4953,7 +4953,7 @@ async def test_recipe_cook_note_over_websocket(hass, setup, hass_ws_client):
 
 
 async def test_rename_everywhere(hass: HomeAssistant, setup, hass_ws_client) -> None:
-    """🔁 Idee 810: beim Umbenennen „Überall“ – Katalog, Rezepte, Favoriten ziehen mit; „Nur hier“ lässt sie stehen."""
+    """Idee 810: beim Umbenennen „Überall“ – Katalog, Rezepte, Favoriten ziehen mit; „Nur hier“ lässt sie stehen."""
     m = mgr(hass)
     aldi = m.find_store("aldi")
     it = m.add_item("Joghurt", store_id=aldi)
@@ -4974,7 +4974,7 @@ async def test_rename_everywhere(hass: HomeAssistant, setup, hass_ws_client) -> 
 
 
 async def test_category_learns_words(hass: HomeAssistant, setup) -> None:
-    """🧠 Idee 811: zweimal „…tofu“ nach Kühlregal verschoben -> „Räuchertofu“ landet von allein dort."""
+    """Idee 811: zweimal „…tofu“ nach Kühlregal verschoben -> „Räuchertofu“ landet von allein dort."""
     m = mgr(hass)
     cats = {c["name"]: c["id"] for c in m.categories}
     guessed = {m.guess_category(n) for n in ("Tofu natur", "Tofu Basilikum", "Räuchertofu")}
@@ -4993,11 +4993,11 @@ async def test_category_learns_words(hass: HomeAssistant, setup) -> None:
 
 
 def test_opening_logic() -> None:
-    """🕒 Idee 859: offen/zu, Mittagspause, Feiertag, Filialen."""
+    """Idee 859: offen/zu, Mittagspause, Feiertag, Filialen."""
     from custom_components.einkaufsliste.opening import holiday_name, open_now, store_open, easter
     from datetime import date as _d
     assert easter(2026) == _d(2026, 4, 5)
-    hol = {"2026-12-25": "1. Weihnachtstag", "2026-08-01": "Bundesfeier"}  # 🎌 kommt jetzt aus dem HA-Feiertagskalender
+    hol = {"2026-12-25": "1. Weihnachtstag", "2026-08-01": "Bundesfeier"}  # kommt jetzt aus dem HA-Feiertagskalender
     assert holiday_name(_d(2026, 8, 1), hol) == "Bundesfeier" and holiday_name(_d(2026, 8, 2), hol) is None and holiday_name(_d(2026, 8, 1), None) is None
     week = [[["08:00", "12:00"], ["14:00", "20:00"]]] * 6 + [None]
     wed = datetime(2026, 10, 28, 10, 0)  # Mittwoch
@@ -5016,7 +5016,7 @@ def test_opening_logic() -> None:
 
 
 async def test_store_open_sensor(hass: HomeAssistant, setup) -> None:
-    """🕒 binary_sensor.einkaufsliste_aldi_offen: unbekannt ohne Zeiten, an/aus mit Zeiten, neue Geschäfte bekommen einen."""
+    """binary_sensor.einkaufsliste_aldi_offen: unbekannt ohne Zeiten, an/aus mit Zeiten, neue Geschäfte bekommen einen."""
     m = mgr(hass)
     aldi = m.find_store("aldi")
     assert hass.states.get("binary_sensor.einkaufsliste_aldi_offen").state == "unknown"
@@ -5036,13 +5036,13 @@ async def test_store_open_sensor(hass: HomeAssistant, setup) -> None:
 
 
 async def test_view_calm(hass: HomeAssistant, setup) -> None:
-    """🧘 Idee 969: „calm“ ist eine erlaubte Ansicht-Einstellung."""
+    """Idee 969: „calm“ ist eine erlaubte Ansicht-Einstellung."""
     from custom_components.einkaufsliste.manager import _clean_view
     assert _clean_view({"calm": True, "quatsch": True}) == {"calm": True}
 
 
 async def test_pdf_share(hass: HomeAssistant, setup, hass_ws_client, hass_client_no_auth) -> None:
-    """📄 Karte schickt eine PDF, Home Assistant hält sie per Zufalls-Link 10 Minuten bereit (für die HA-App)."""
+    """ Karte schickt eine PDF, Home Assistant hält sie per Zufalls-Link 10 Minuten bereit (für die HA-App)."""
     import base64
 
     from custom_components.einkaufsliste.pdf_share import PDF_KEEP, PDF_TTL, get_pdf, store_pdf
@@ -5057,7 +5057,7 @@ async def test_pdf_share(hass: HomeAssistant, setup, hass_ws_client, hass_client
     web = await hass_client_no_auth()
     resp = await web.get(url)
     assert resp.status == 200
-    # 🔐 ohne Unterschrift kein Zugriff (auch mit richtigem Zufalls-Teil)
+    # ohne Unterschrift kein Zugriff (auch mit richtigem Zufalls-Teil)
     assert (await web.get(url.split("?")[0])).status == 401
     assert resp.headers["Content-Type"].startswith("application/pdf")
     assert await resp.read() == pdf
@@ -5081,7 +5081,7 @@ async def test_pdf_share(hass: HomeAssistant, setup, hass_ws_client, hass_client
 
 
 async def test_war_nicht_da(hass, setup, hass_ws_client) -> None:
-    """❌ „War nicht da“: bleibt 2 Tage stehen, dann ohne Kauf abgehakt (kein Kauf-Ereignis, keine Statistik)."""
+    """„War nicht da“: bleibt 2 Tage stehen, dann ohne Kauf abgehakt (kein Kauf-Ereignis, keine Statistik)."""
     from pytest_homeassistant_custom_component.common import async_capture_events
 
     m = mgr(hass)
@@ -5101,7 +5101,7 @@ async def test_war_nicht_da(hass, setup, hass_ws_client) -> None:
     assert bought == []
     assert m.year_stats.get(str(dt_util.now().year), {}).get("bought", 0) == stats_before
     assert m.log[-1]["a"] == "gone_done"
-    # wieder drauf = ganz normal offen, ❌ weg
+    # wieder drauf = ganz normal offen, weg
     m.set_checked(it["id"], False)
     assert "gone_at" not in it
     # doch gekauft = ganz normal abgehakt
@@ -5119,7 +5119,7 @@ async def test_war_nicht_da(hass, setup, hass_ws_client) -> None:
 
 
 async def test_angebote_melden(hass, setup) -> None:
-    """📬 Dienst „angebote_melden“: eigene Automation meldet Angebote (z. B. Denner, CHF) – die Karte zeigt sie am Artikel."""
+    """Dienst „angebote_melden“: eigene Automation meldet Angebote (z. B. Denner, CHF) – die Karte zeigt sie am Artikel."""
     m = mgr(hass)
     apfel = m.add_item("Äpfel")
     m.add_item("Milch")
@@ -5142,7 +5142,7 @@ async def test_angebote_melden(hass, setup) -> None:
     o = offers["äpfel"][0]
     assert o["r"] == "Denner" and o["p"] == 2.95 and o["op"] == 3.95 and o["cur"] == "CHF" and o["src"] == "denner"
     assert o["d"] == "Pink Lady 1 kg" and o["id"].startswith("ext-") and "n" not in o
-    # 🛒 übernehmen: Währung bleibt dran
+    # übernehmen: Währung bleibt dran
     item = m.take_offer(o, apfel["id"], store_id=m.find_store("Aldi"))
     assert item["offer"]["cur"] == "CHF" and "CHF" in m.offer_note(item["offer"])
     # Ersetzen: neue Meldung ersetzt die alte dieser Quelle, andere Quellen bleiben
@@ -5157,7 +5157,7 @@ async def test_angebote_melden(hass, setup) -> None:
                                    {"source": "coop", "replace": False,
                                     "offers": [{"name": "Birnen", "store": "Coop City", "price": 2.5}]}, blocking=True)
     assert len(m.offers_ext["coop"]) == 2
-    # ⌛ abgelaufen fällt weg
+    #  abgelaufen fällt weg
     m.offers_ext["coop"][0]["to"] = past
     assert m.prune_offers_ext() == 1 and len(m.offers_ext["coop"]) == 1
     # Datenschutz an: gemeldete Angebote bleiben sichtbar (kommen aus dem eigenen Haus)
@@ -5168,7 +5168,7 @@ async def test_angebote_melden(hass, setup) -> None:
 
 
 async def test_angebote_melden_link(hass, setup) -> None:
-    """🔗 Gemeldete Angebote dürfen einen https-Link zur Produktseite mitbringen – andere Links fallen weg."""
+    """Gemeldete Angebote dürfen einen https-Link zur Produktseite mitbringen – andere Links fallen weg."""
     m = mgr(hass)
     wein = m.add_item("Wein")
     m.add_item("Bananen")
@@ -5190,14 +5190,14 @@ async def test_angebote_melden_link(hass, setup) -> None:
 
 
 def test_view_prefs_erledigt() -> None:
-    """✔️ „Erledigt“ ausblenden / eingeklappt starten wird gespeichert (für alle und pro Benutzer)."""
+    """✓️ „Erledigt“ ausblenden / eingeklappt starten wird gespeichert (für alle und pro Benutzer)."""
     from custom_components.einkaufsliste.manager import _clean_view
 
     assert _clean_view({"done": False, "done_open": 0, "quatsch": True}) == {"done": False, "done_open": False}
 
 
 async def test_international_currency_location_details(hass: HomeAssistant, setup) -> None:
-    """🌍 Beträge in jeder Schreibweise, 📍 Standort + Land am Sensor, 🤖 details je Artikel, 🏷️ CH-Eigenmarken."""
+    """Beträge in jeder Schreibweise, Standort + Land am Sensor, details je Artikel, CH-Eigenmarken."""
     from custom_components.einkaufsliste.manager import _money_value, split_address
     from custom_components.einkaufsliste import barcode
     assert [_money_value(x) for x in ("23,40", "23.40", "1.234,50", "1'234.50", "CHF 12.50", "£12.50", "12,5 €")] == [23.4, 23.4, 1234.5, 1234.5, 12.5, 12.5, 12.5]
@@ -5220,14 +5220,14 @@ async def test_international_currency_location_details(hass: HomeAssistant, setu
     assert det[0]["name"] == "Äpfel" and det[0]["menge"] == "1 Sack" and det[0]["notiz"] == "Pink Lady" and det[0]["kategorie_id"] == cat["id"] and det[0]["kategorie"] == cat["name"]
     assert st.attributes["plz"] == "48565" and st.attributes["ort"] == "Steinfurt" and st.attributes["land"] == hass.config.country
     assert st.attributes["filialen"][0] == {"name": "Lugano", "adresse": "Via Roma 3, 6900 Lugano", "plz": "6900", "ort": "Lugano", "land": "CH"}
-    # 🏷️ erst eigenes Land, dann alle anderen
+    # erst eigenes Land, dann alle anderen
     lists = barcode.private_label_lists("CH")
     assert "m-budget" in lists[0]["migros"] and any("milsani" in c.get("aldi", ()) for c in lists[1:])
     assert barcode.private_label_lists("DE")[0] is barcode.PRIVATE_LABELS_BY_COUNTRY["DE"]
 
 
 async def test_holidays_from_ha_calendar(hass: HomeAssistant, setup) -> None:
-    """🎌 Feiertage kommen aus allen Kalendern der HA-Integration „Feiertage“ (hier nachgebaut)."""
+    """Feiertage kommen aus allen Kalendern der HA-Integration „Feiertage“ (hier nachgebaut)."""
     from homeassistant.helpers import entity_registry as er
     from homeassistant.core import SupportsResponse
     m = mgr(hass)
@@ -5235,7 +5235,7 @@ async def test_holidays_from_ha_calendar(hass: HomeAssistant, setup) -> None:
     assert m.holidays == {} and m.holiday_cals == []
     er.async_get(hass).async_get_or_create("calendar", "holiday", "ch_ti", suggested_object_id="schweiz_tessin")
     day = dt_util.now().date().isoformat()
-    # ⏳ Kalender da, aber noch nicht geladen (kurz nach dem Start): kein Fehler, später nochmal
+    # Kalender da, aber noch nicht geladen (kurz nach dem Start): kein Fehler, später nochmal
     errs = len(m.errors)
     await m.async_refresh_holidays()
     assert m.holidays == {} and len(m.errors) == errs
@@ -5248,7 +5248,7 @@ async def test_holidays_from_ha_calendar(hass: HomeAssistant, setup) -> None:
     await m.async_refresh_holidays()
     assert m.holiday_cals == ["calendar.schweiz_tessin"] and m.holidays == {day: "Bundesfeier"}
     assert m.as_dict()["holidays"] == {day: "Bundesfeier"}
-    # 🎌 pro Geschäft: Automatisch / bestimmter Kalender / Keine
+    # pro Geschäft: Automatisch / bestimmter Kalender / Keine
     st = {"holiday_cal": None}
     assert m.holidays_for(st) == {day: "Bundesfeier"}
     assert m.holidays_for({"holiday_cal": "none"}) == {}
@@ -5258,7 +5258,7 @@ async def test_holidays_from_ha_calendar(hass: HomeAssistant, setup) -> None:
 
 
 async def test_geo_stores_without_zone(hass: HomeAssistant, setup, monkeypatch) -> None:
-    """📍 Adresse -> Punkt (einmal nachschlagen, merken), Filialen einzeln, Datenschutz = nichts fragen."""
+    """Adresse -> Punkt (einmal nachschlagen, merken), Filialen einzeln, Datenschutz = nichts fragen."""
     from custom_components.einkaufsliste import manager as manager_mod
     m = mgr(hass)
     asked: list[tuple[str, str | None]] = []
@@ -5285,13 +5285,13 @@ async def test_geo_stores_without_zone(hass: HomeAssistant, setup, monkeypatch) 
     info = m.geo_info()[sid]
     assert len(info["points"]) == 1 and len(info["missing"]) == 1
     assert ("Via Roma 3, 6900 Lugano", "CH") in asked
-    assert not any(k.endswith("hauptstr. 1, 48565 steinfurt") for k in m.geo)  # 🧹 alte Adresse aufgeräumt
-    # 🔒 Datenschutz an: nichts nachschlagen
+    assert not any(k.endswith("hauptstr. 1, 48565 steinfurt") for k in m.geo)  # alte Adresse aufgeräumt
+    # Datenschutz an: nichts nachschlagen
     m.privacy = True
     m.update_group("stores", m.stores[1]["id"], address="Markt 2, 48565 Steinfurt")
     await m._geo_task
     assert not any(a == "Markt 2, 48565 Steinfurt" for a, _ in asked) and m.geo_info()[m.stores[1]["id"]]["waiting"] == [None]
-    # 📏 Umkreis 20–500, sonst 50
+    # Umkreis 20–500, sonst 50
     m.set_geo_radius(10)
     assert m.geo_radius == 20 and m.as_dict()["settings"]["geo_radius"] == 20
     m.set_geo_radius("quatsch")
@@ -5302,7 +5302,7 @@ async def test_geo_stores_without_zone(hass: HomeAssistant, setup, monkeypatch) 
 
 
 async def test_offer_currency_is_cleaned(hass: HomeAssistant, setup) -> None:
-    """💱 Währung: nur kurze, harmlose Zeichen kommen an (kein HTML in der Karte)."""
+    """Währung: nur kurze, harmlose Zeichen kommen an (kein HTML in der Karte)."""
     m = mgr(hass)
     it = m.add_item("Milch", store_id=None)
     got = m.take_offer({"p": 1.0, "r": "Lidl", "d": "Milch", "cur": '<img src=x onerror="alert(1)">'}, item_id=it["id"], store_id=None)
@@ -5313,7 +5313,7 @@ async def test_offer_currency_is_cleaned(hass: HomeAssistant, setup) -> None:
 
 
 async def test_geo_point_for_store(hass: HomeAssistant, setup) -> None:
-    """📍 Die OSM-Suche nimmt den Punkt aus der eingetragenen Adresse des Geschäfts."""
+    """Die OSM-Suche nimmt den Punkt aus der eingetragenen Adresse des Geschäfts."""
     m = mgr(hass)
     aldi = m.find_store("Aldi")
     assert m.geo_point(aldi) is None
@@ -5325,7 +5325,7 @@ async def test_geo_point_for_store(hass: HomeAssistant, setup) -> None:
 
 
 async def test_kochmodus_anzeige(hass, setup, hass_ws_client, freezer) -> None:
-    """📺 Kochmodus meldet Rezept + Schritt: sensor.einkaufsliste_kochmodus für die Anzeige-Karte (Fire TV), ohne Paket an die Karten."""
+    """Kochmodus meldet Rezept + Schritt: sensor.einkaufsliste_kochmodus für die Anzeige-Karte (Fire TV), ohne Paket an die Karten."""
     client = await hass_ws_client(hass)
     m = mgr(hass)
     nid = 0
@@ -5344,23 +5344,23 @@ async def test_kochmodus_anzeige(hass, setup, hass_ws_client, freezer) -> None:
     pushes = m.stat_changes
     await ws(type="einkaufsliste/cook/set", sid="a1", recipe_id="r1", name="Lasagne", step=2, total=5,
              text="Hackfleisch anbraten", next="Soße kochen", persons=4, unit="Personen",
-             items=["500 g Hack", "1 Zwiebel"], done=[1], heat=["🔥 Backofen 180 °C Umluft, 30 Min"], note="weniger Salz")
+             items=["500 g Hack", "1 Zwiebel"], done=[1], heat=["Backofen 180 °C Umluft, 30 Min"], note="weniger Salz")
     await hass.async_block_till_done()
     st = hass.states.get("sensor.einkaufsliste_kochmodus")
     assert st.state == "Lasagne"
     a = st.attributes
     assert a["aktiv"] is True and a["schritt"] == 2 and a["schritte"] == 5 and a["personen"] == 4
     assert a["text"] == "Hackfleisch anbraten" and a["naechster"] == "Soße kochen"
-    assert a["zutaten"] == ["500 g Hack", "1 Zwiebel"] and a["geraete"][0].startswith("🔥") and a["notiz"] == "weniger Salz"
-    assert a["erledigt"] == [1] and a["rezept_id"] == "r1"  # ✔️ durchgestrichen + 🟢 welches Rezept
+    assert a["zutaten"] == ["500 g Hack", "1 Zwiebel"] and a["geraete"][0].startswith("") and a["notiz"] == "weniger Salz"
+    assert a["erledigt"] == [1] and a["rezept_id"] == "r1"  # ✓️ durchgestrichen + welches Rezept
     assert a["foto_schluessel"] is None
-    assert m.stat_changes == pushes  # ⚡ kein Speichern, kein Paket an alle Karten
+    assert m.stat_changes == pushes  # kein Speichern, kein Paket an alle Karten
     seit = a["seit"]
     await ws(type="einkaufsliste/cook/set", sid="a1", recipe_id="r1", name="Lasagne", step=3, total=5, text="Soße kochen", photo_key="Rezept#r1#S2")
     await hass.async_block_till_done()
     a = hass.states.get("sensor.einkaufsliste_kochmodus").attributes
     assert a["schritt"] == 3 and a["seit"] == seit and a["zutaten"] == []
-    assert a["foto_schluessel"] == "rezept#r1#s2"  # 📷 klein geschrieben wie bei den Fotos
+    assert a["foto_schluessel"] == "rezept#r1#s2"  # klein geschrieben wie bei den Fotos
     # Ein anderes Koch-Fenster schließt: Anzeige bleibt (gemeldet ist ja „a1“)
     await ws(type="einkaufsliste/cook/clear", sid="zz")
     await hass.async_block_till_done()
@@ -5380,9 +5380,9 @@ async def test_kochmodus_anzeige(hass, setup, hass_ws_client, freezer) -> None:
     assert hass.states.get("sensor.einkaufsliste_kochmodus").state == "aus" and m.cooking is None
 
 
-# ---------------------------------------------------------------- 🆕 Beta 2.76.28
+# ---------------------------------------------------------------- Beta 2.76.28
 async def test_offers_get_country(hass, setup):
-    """🌍 Angebote merken sich ihr Land: am Angebot, am Aufruf oder aus der Währung (CHF = Schweiz)."""
+    """Angebote merken sich ihr Land: am Angebot, am Aufruf oder aus der Währung (CHF = Schweiz)."""
     m = mgr(hass)
     m.report_offers([
         {"name": "Milch", "price": 1.2, "store": "Aldi", "country": "ch"},
@@ -5398,7 +5398,7 @@ async def test_offers_get_country(hass, setup):
 
 
 async def test_basics_list(hass, setup):
-    """🧂 Grundvorrat-Liste wird gespeichert und als Einstellung geliefert."""
+    """EinstellungenGrundvorrat-Liste wird gespeichert und als Einstellung geliefert."""
     m = mgr(hass)
     m.set_basics(True, ["Salz", "Pfeffer", "Salz", ""])
     assert m.basics_on is True
@@ -5408,7 +5408,7 @@ async def test_basics_list(hass, setup):
 
 
 def test_mealie_zip_and_schema_json():
-    """🍲 Mealie-Export (.zip mit Bild) und schema.org-JSON werden gelesen."""
+    """Mealie-Export (.zip mit Bild) und schema.org-JSON werden gelesen."""
     import io, json, zipfile
     from custom_components.einkaufsliste.recipe_import import OwnFormat, parse_recipe_file
 
@@ -5452,7 +5452,7 @@ def test_mealie_zip_and_schema_json():
 
 
 def test_heat_from_steps():
-    """🔥 Backofen & Airfryer aus den Schritten herauslesen."""
+    """Backofen & Airfryer aus den Schritten herauslesen."""
     from custom_components.einkaufsliste.recipe_heat import guess_heat
 
     rows = guess_heat([
@@ -5473,7 +5473,7 @@ def test_heat_from_steps():
 
 
 async def test_basics_one_list_moves_old_marks(hass, hass_storage):
-    """🧂 Nur noch EIN Grundvorrat: alte 🧂-Haken in Rezepten wandern einmal auf die zentrale Liste, „abgewählt“ fällt weg."""
+    """EinstellungenNur noch EIN Grundvorrat: alteEinstellungen-Haken in Rezepten wandern einmal auf die zentrale Liste, „abgewählt“ fällt weg."""
     await hass.config.async_set_time_zone(TZ)
     rec = {"id": "r1", "name": "Suppe", "items": [{"name": "Pfeffer", "no_basic": True}, {"name": "Lauch", "basic": True}], "steps": None}
     hass_storage["einkaufsliste.data"] = {
@@ -5494,7 +5494,7 @@ async def test_basics_one_list_moves_old_marks(hass, hass_storage):
 
 
 async def test_recipe_basic_mark_goes_to_central_list(hass, setup):
-    """🧂 Zutat im Rezept als Grundvorrat markiert = steht auf der zentralen Liste (gilt in allen Rezepten)."""
+    """EinstellungenZutat im Rezept als Grundvorrat markiert = steht auf der zentralen Liste (gilt in allen Rezepten)."""
     m = mgr(hass)
     m.set_basics(False, [])
     m.add_recipe("Nudeln", [{"name": "Nudeln"}, {"name": "Olivenöl", "basic": True}])
@@ -5503,7 +5503,7 @@ async def test_recipe_basic_mark_goes_to_central_list(hass, setup):
 
 
 def test_mealie_export_with_underscores():
-    """🍲 Echter Mealie-Export (Felder mit Unterstrich, z. B. „recipe_ingredient“) – Rudis Lasagne aus Issue #24."""
+    """Echter Mealie-Export (Felder mit Unterstrich, z. B. „recipe_ingredient“) – Rudis Lasagne aus Issue #24."""
     import json
     from custom_components.einkaufsliste.recipe_import import parse_recipe_file
 
@@ -5525,7 +5525,7 @@ def test_mealie_export_with_underscores():
                       "fiber_content": None, "sodium_content": None, "sugar_content": None},
     }
     r = parse_recipe_file(json.dumps(mealie).encode(), "lasagne-bolognese.json")[0]
-    assert [i["name"] for i in r["items"]] == ["Lasagne-Platte", "Gemischtes Hackfleisch", "Butter", "Milch"]  # 🔀 Reihenfolge bleibt
+    assert [i["name"] for i in r["items"]] == ["Lasagne-Platte", "Gemischtes Hackfleisch", "Butter", "Milch"]  # Reihenfolge bleibt
     assert len(r["steps"].split("\n")) == 2
     assert r["servings"] == 4 and r["minutes"] == 120
     assert r["source"].startswith("https://www.chefkoch.de/")
@@ -5533,7 +5533,7 @@ def test_mealie_export_with_underscores():
 
 
 def test_link_import_servings_and_nutrition():
-    """🍽️ Chefkoch & Co.: Portionen und 🧮 Nährwerte aus dem schema.org-Rezept der Seite."""
+    """Chefkoch & Co.: Portionen und Nährwerte aus dem schema.org-Rezept der Seite."""
     from custom_components.einkaufsliste.recipe_import import parse_html
 
     page = """<script type="application/ld+json">{"@type":"Recipe","name":"Lasagne Bolognese","recipeYield":"4 Portionen",
@@ -5542,12 +5542,12 @@ def test_link_import_servings_and_nutrition():
                    "carbohydrateContent":"46,7g","sodiumContent":"400 mg"}}</script>"""
     info = parse_html(page)
     assert info["servings"] == 4
-    assert [i["name"] for i in info["items"]][0].startswith("Lasagneplatte")  # 🔀 nicht ABC
+    assert [i["name"] for i in info["items"]][0].startswith("Lasagneplatte")  # nicht ABC
     assert info["nutrition"] == {"kcal": 898, "protein": 44.8, "fat": 55.2, "carbs": 46.7, "salt": 1.0}
 
 
 def test_clean_nutrition():
-    """🧮 Nährwerte: nur bekannte Felder, Zahlen im sinnvollen Bereich, kJ werden zu kcal."""
+    """Nährwerte: nur bekannte Felder, Zahlen im sinnvollen Bereich, kJ werden zu kcal."""
     from custom_components.einkaufsliste.nutrition import clean_nutrition, nutrition_from_schema
 
     assert clean_nutrition({"kcal": "898,4", "fat": 55.25, "foo": 3, "protein": -1, "salt": "abc"}) == {"kcal": 898, "fat": 55.2}
@@ -5556,7 +5556,7 @@ def test_clean_nutrition():
 
 
 async def test_recipe_nutrition_saved(hass: HomeAssistant, setup) -> None:
-    """🧮 Nährwerte am Rezept speichern, ändern und wieder leeren."""
+    """Nährwerte am Rezept speichern, ändern und wieder leeren."""
     m = mgr(hass)
     r = m.add_recipe("Lasagne", [{"name": "Nudeln"}], nutrition={"kcal": 898, "protein": "44.8", "bla": 1})
     assert r["nutrition"] == {"kcal": 898, "protein": 44.8}
@@ -5567,7 +5567,7 @@ async def test_recipe_nutrition_saved(hass: HomeAssistant, setup) -> None:
 
 
 async def test_ai_nutrition(hass, setup, hass_ws_client):
-    """🤖🧮 Rezept-Editor: Nährwerte von der KI schätzen – Antwort aufgeräumt, aus/Datenschutz/Müll verständlich."""
+    """Rezept-Editor: Nährwerte von der KI schätzen – Antwort aufgeräumt, aus/Datenschutz/Müll verständlich."""
     from homeassistant.core import SupportsResponse
     m = mgr(hass)
     client = await hass_ws_client(hass)
@@ -5602,7 +5602,7 @@ async def test_ai_nutrition(hass, setup, hass_ws_client):
 
 
 async def test_service_get_update_and_groups(hass, setup):
-    """📋 get_items, ✏️ update_item, 🏪 add_store/add_category und create_missing (Issues #37–#39)."""
+    """get_items, update_item, add_store/add_category und create_missing (Issues #37–#39)."""
     m = mgr(hass)
     await hass.services.async_call(DOMAIN, "add_item", {"name": "Milch", "store": "Aldi", "quantity": "2"}, blocking=True)
     await hass.services.async_call(DOMAIN, "add_item", {"name": "Brot"}, blocking=True)
@@ -5616,7 +5616,7 @@ async def test_service_get_update_and_groups(hass, setup):
     res = await hass.services.async_call(DOMAIN, "get_items", {"store": "aldi"}, blocking=True, return_response=True)
     assert [i["name"] for i in res["items"]] == ["Milch"]
 
-    # ✏️ nur die Menge und das Geschäft ändern – Notiz bleibt, Platz in der Liste bleibt
+    # nur die Menge und das Geschäft ändern – Notiz bleibt, Platz in der Liste bleibt
     res = await hass.services.async_call(
         DOMAIN, "update_item", {"name": "milch", "quantity": "3 Liter", "new_store": "Lidl", "note": "Bio"},
         blocking=True, return_response=True,
@@ -5635,7 +5635,7 @@ async def test_service_get_update_and_groups(hass, setup):
     assert {"Milch", "Brot"} <= {i["name"] for i in res["items"]}
     assert all("count" in i for i in res["items"])
 
-    # 🏪 Geschäft/Kategorie anlegen – doppelt = nichts passiert
+    # Geschäft/Kategorie anlegen – doppelt = nichts passiert
     n = len(m.stores)
     res = await hass.services.async_call(DOMAIN, "add_store", {"name": "Edeka", "icon": "mdi:cart"}, blocking=True, return_response=True)
     assert res["created"] and len(m.stores) == n + 1
@@ -5644,7 +5644,7 @@ async def test_service_get_update_and_groups(hass, setup):
     res = await hass.services.async_call(DOMAIN, "add_category", {"name": "Tierbedarf", "icon": "dog"}, blocking=True, return_response=True)
     assert res["created"] and m.category_by_id(res["id"])["icon"] == "mdi:dog"
 
-    # 🆕 create_missing: nur auf Wunsch wird Unbekanntes angelegt
+    # create_missing: nur auf Wunsch wird Unbekanntes angelegt
     with pytest.raises(HomeAssistantError):
         await hass.services.async_call(DOMAIN, "add_item", {"name": "Futter", "store": "Fressnapf"}, blocking=True)
     res = await hass.services.async_call(
@@ -5655,9 +5655,9 @@ async def test_service_get_update_and_groups(hass, setup):
     assert m.category_by_id(res["item"]["category_id"])["name"] == "Haustier"
 
 
-# ---------------------------------------------------------------- 🆕 Beta 2.76.29
+# ---------------------------------------------------------------- Beta 2.76.29
 async def test_offers_foreign_store(hass, setup, aioclient_mock) -> None:
-    """🌍 #43: Geschäft im Nachbarland (Land + PLZ aus der Adresse) wird zusätzlich auf marktguru.<land> gesucht."""
+    """#43: Geschäft im Nachbarland (Land + PLZ aus der Adresse) wird zusätzlich auf marktguru.<land> gesucht."""
     from custom_components.einkaufsliste import offers as mod
     m = mgr(hass)
     hass.config.country = "AT"
@@ -5692,7 +5692,7 @@ async def test_offers_foreign_store(hass, setup, aioclient_mock) -> None:
 
 
 async def test_timer_notify(hass, setup) -> None:
-    """⏰ Kochtimer fertig → Handy-Meldung ohne eigene Automation; „nur an den Starter“ über Person + App-Gerät."""
+    """Kochtimer fertig → Handy-Meldung ohne eigene Automation; „nur an den Starter“ über Person + App-Gerät."""
     from pytest_homeassistant_custom_component.common import async_mock_service
     m = mgr(hass)
     calls_a = async_mock_service(hass, "notify", "mobile_app_marco")
@@ -5704,7 +5704,7 @@ async def test_timer_notify(hass, setup) -> None:
     m._timer_due(t["id"])
     await hass.async_block_till_done()
     assert len(calls_a) == 1 and len(calls_b) == 1
-    assert calls_a[0].data["title"] == "⏲️ Timer fertig" and calls_a[0].data["message"] == "Ei"
+    assert calls_a[0].data["title"] == "Timer fertig" and calls_a[0].data["message"] == "Ei"
     # nur an den Starter
     m.set_timer_notify(["mobile_app_marco", "mobile_app_jana"], starter=True)
     t = m.start_timer(60, "Nudeln", by_id="u1")
@@ -5732,7 +5732,7 @@ async def test_timer_notify(hass, setup) -> None:
 
 
 async def test_photo_search_new_then_old(hass, setup, aioclient_mock):
-    """🔎 Neue OFF-Suche ohne Bild-Adresse → Foto über den Barcode; neue Suche kaputt → alte als Ersatz; Name + Notiz zusätzlich."""
+    """Neue OFF-Suche ohne Bild-Adresse → Foto über den Barcode; neue Suche kaputt → alte als Ersatz; Name + Notiz zusätzlich."""
     from custom_components.einkaufsliste.barcode import async_search_photos
     m = mgr(hass)
     base = "https://images.openfoodfacts.org/images/products/"
@@ -5761,7 +5761,7 @@ async def test_photo_search_new_then_old(hass, setup, aioclient_mock):
 
 
 async def test_rezepte_sensor(hass, setup, hass_ws_client) -> None:
-    """👨‍🍳 sensor.einkaufsliste_rezepte: Anzahl + Namen (A–Z) + 📅 diese Woche – für eine input_select-Automation."""
+    """sensor.einkaufsliste_rezepte: Anzahl + Namen (A–Z) + diese Woche – für eine input_select-Automation."""
     client = await hass_ws_client(hass)
     nid = 0
 
@@ -5787,7 +5787,7 @@ async def test_rezepte_sensor(hass, setup, hass_ws_client) -> None:
     await hass.async_block_till_done()
     st = hass.states.get("sensor.einkaufsliste_rezepte")
     assert st.attributes["rezepte"] == ["Lasagne", "Zwiebelkuchen"] and st.attributes["diese_woche"] == ["Zwiebelkuchen"]
-    # ⚡ Ein Artikel ändert nichts an den Rezepten → Sensor wird nicht neu geschrieben
+    # Ein Artikel ändert nichts an den Rezepten → Sensor wird nicht neu geschrieben
     before = st.last_updated
     await ws(type="einkaufsliste/item/add", name="Milch")
     await hass.async_block_till_done()
@@ -5798,9 +5798,9 @@ async def test_rezepte_sensor(hass, setup, hass_ws_client) -> None:
     assert st.state == "1" and st.attributes["rezepte"] == ["Lasagne"] and st.attributes["diese_woche"] == []
 
 
-# ---------------------------------------------------------------- 🆕 Beta 2.76.30-beta.10
+# ---------------------------------------------------------------- Beta 2.76.30-beta.10
 async def test_kochmodus_letzter_schritt_selbst_aus(hass, setup, freezer) -> None:
-    """💤 Auf dem letzten Schritt geht die Kochmodus-Anzeige nach 30 Min von selbst aus – läuft ein Timer, erst 30 Min nach dessen Ende."""
+    """Auf dem letzten Schritt geht die Kochmodus-Anzeige nach 30 Min von selbst aus – läuft ein Timer, erst 30 Min nach dessen Ende."""
     m = mgr(hass)
 
     async def tick(**kw):

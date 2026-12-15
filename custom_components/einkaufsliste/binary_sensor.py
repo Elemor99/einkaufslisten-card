@@ -109,7 +109,7 @@ class GeschaeftOffenSensor(BinarySensorEntity):
 
     async def async_added_to_hass(self) -> None:
         self.async_on_remove(async_dispatcher_connect(self.hass, SIGNAL_UPDATED, self._refresh))
-        # ⏱️ jede Minute nachsehen – Öffnungszeiten ändern sich mit der Uhr, nicht mit der Liste
+        # jede Minute nachsehen – Öffnungszeiten ändern sich mit der Uhr, nicht mit der Liste
         self.async_on_remove(async_track_time_interval(self.hass, self._tick, timedelta(minutes=1)))
 
     @callback

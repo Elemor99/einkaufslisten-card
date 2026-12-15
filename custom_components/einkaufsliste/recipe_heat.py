@@ -1,9 +1,9 @@
-"""🔥 Backofen & Airfryer aus den Zubereitungs-Schritten herauslesen.
+"""Backofen & Airfryer aus den Zubereitungs-Schritten herauslesen.
 
 Für Doofe: Steht in einem Schritt „Backofen auf 180 °C Umluft vorheizen“ oder
 „in der Heißluftfritteuse bei 200 Grad 15 Min“, macht diese Datei daraus einen
 Eintrag für „Backofen & Co.“ – verknüpft mit genau diesem Schritt. Beim Airfryer
-erscheint dann im Kochmodus der 🍟-Knopf für Airfryer Control.
+erscheint dann im Kochmodus der -Knopf für Airfryer Control.
 
 Ehrlich: Das klappt nicht bei jedem Rezept. Darum immer im Editor kurz prüfen.
 """

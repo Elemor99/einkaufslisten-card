@@ -67,7 +67,7 @@ async def test_recipe_stars(hass: HomeAssistant, setup, hass_ws_client) -> None:
 
 
 async def test_recipe_stars_per_person(hass: HomeAssistant, setup, hass_ws_client) -> None:  # noqa: F811
-    """⭐ beta.4: jeder bewertet selbst, am Rezept steht der Durchschnitt; alte Einzel-Sterne werden abgelöst."""
+    """★ beta.4: jeder bewertet selbst, am Rezept steht der Durchschnitt; alte Einzel-Sterne werden abgelöst."""
     m = mgr(hass)
     r = m.add_recipe("Pizza", [{"name": "Mehl"}])
     m.update_recipe(r["id"], stars=4)  # alte Einzel-Bewertung

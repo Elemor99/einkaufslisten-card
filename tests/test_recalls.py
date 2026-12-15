@@ -1,4 +1,4 @@
-"""⚠️ Rückruf-Warnung: Feed lesen, mit Einkäufen abgleichen, melden (ohne echtes Netz)."""
+"""Rückruf-Warnung: Feed lesen, mit Einkäufen abgleichen, melden (ohne echtes Netz)."""
 
 from datetime import timedelta
 
@@ -95,7 +95,7 @@ async def test_recall_respects_privacy_and_errors(hass: HomeAssistant, m, aiocli
     m.set_recalls(True)
     m.set_privacy(True)
     await m.recalls.run()
-    assert aioclient_mock.call_count == 0  # 🔒 Datenschutz: nichts abfragen
+    assert aioclient_mock.call_count == 0  # Datenschutz: nichts abfragen
     m.set_privacy(False)
     aioclient_mock.get(mod.FEED_URL, status=503)
     info = await m.recalls.run()
@@ -114,7 +114,7 @@ async def test_old_purchases_do_not_count(hass: HomeAssistant, m) -> None:
 
 
 def test_prune_hits_after_30_days_or_old_warning():
-    """🧹 Treffer räumen sich selbst auf: Kauf > 30 Tage oder Warnung > 60 Tage – nochmal gekauft = Uhr läuft neu."""
+    """Treffer räumen sich selbst auf: Kauf > 30 Tage oder Warnung > 60 Tage – nochmal gekauft = Uhr läuft neu."""
     now = dt_util.utcnow()
     ago = lambda d: (now - timedelta(days=d)).isoformat()  # noqa: E731
     hits = [
@@ -159,7 +159,7 @@ async def test_dismiss_and_purchase_remove_over_real_websocket(hass: HomeAssista
 
 
 def test_no_command_uses_reserved_id_field():
-    """🛡️ Kein Befehl darf ein eigenes Feld „id“ haben – das überschreibt HA mit der Nachrichtennummer."""
+    """Kein Befehl darf ein eigenes Feld „id“ haben – das überschreibt HA mit der Nachrichtennummer."""
     import re
     from pathlib import Path
     base = Path(__file__).resolve().parents[1] / "custom_components" / "einkaufsliste"
@@ -170,7 +170,7 @@ def test_no_command_uses_reserved_id_field():
 
 
 def test_brand_check_from_note():
-    """🏷️ 321: Steht die Marke aus der Notiz in der Warnung? match / other / unbekannt."""
+    """321: Steht die Marke aus der Notiz in der Warnung? match / other / unbekannt."""
     w = mod.parse_feed(_feed())[0]  # Kaffee, Hersteller Bialetti
     assert mod.brand_check(["Bialetti"], w) == "match"
     assert mod.brand_check(["bialetti gemahlen"], w) == "match"

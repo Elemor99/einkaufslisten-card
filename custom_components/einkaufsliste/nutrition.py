@@ -1,4 +1,4 @@
-"""🧮 Nährwerte pro Portion: aufräumen und aus schema.org/Mealie herauslesen."""
+"""Nährwerte pro Portion: aufräumen und aus schema.org/Mealie herauslesen."""
 
 from __future__ import annotations
 

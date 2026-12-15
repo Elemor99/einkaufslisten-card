@@ -1,4 +1,4 @@
-"""🔢 Mengen einheitlich schreiben.
+"""Mengen einheitlich schreiben.
 
 „3 milch“ -> Milch · 3x, „3el“ -> „3 EL“, „500gr“ -> „500 g“, „1/2 tl“ -> „0,5 TL“,
 „2 bis 3 el“ -> „2-3 EL“, „2 tasse“ -> „2 Tassen“, „1 zehen“ -> „1 Zehe“.
@@ -198,7 +198,7 @@ def split_qty_ex(name: str | None) -> tuple[str | None, str | None, bool]:
 
 
 def amount_of(qty: str | None) -> float | None:
-    """🔢 Wie viel ist es? „3x“ -> 3, „2 Pck.“ -> 2, „500 g“ -> 500. Bereiche („2-3“) und Text („etwas“) -> None."""
+    """Wie viel ist es? „3x“ -> 3, „2 Pck.“ -> 2, „500 g“ -> 500. Bereiche („2-3“) und Text („etwas“) -> None."""
     m = _QTY.match(qty or "")
     if not m or not _RANGE.match(m.group("num").strip()) or _RANGE.match(m.group("num").strip()).group("b"):
         return None
@@ -206,6 +206,6 @@ def amount_of(qty: str | None) -> float | None:
 
 
 def with_amount(qty: str | None, value: float) -> str | None:
-    """🔢 Gleiche Einheit, andere Zahl: („3 Pck.“, 1) -> „1 Pck.“, („3x“, 2) -> „2x“."""
+    """Gleiche Einheit, andere Zahl: („3 Pck.“, 1) -> „1 Pck.“, („3x“, 2) -> „2x“."""
     unit = unit_of(qty)
     return _fmt(_num_text(value).replace(",", "."), None if unit in (None, "x") else unit)

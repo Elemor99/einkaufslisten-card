@@ -234,7 +234,7 @@ def ws_subscribe(hass, connection, msg):
         )
         return
 
-    pending: list[Any] = [None]  # ⏱️ wartender Sendetermin: viele schnelle Änderungen = nur EIN Paket
+    pending: list[Any] = [None]  # wartender Sendetermin: viele schnelle Änderungen = nur EIN Paket
 
     @callback
     def _send(_now: Any = None) -> None:
@@ -272,10 +272,10 @@ def ws_subscribe(hass, connection, msg):
         vol.Optional("category_id"): OPT_STR,
         vol.Optional("quantity"): OPT_STR,
         vol.Optional("note"): OPT_STR,
-        vol.Optional("own_note"): OPT_STR,  # ✏️ Eigene Notiz
+        vol.Optional("own_note"): OPT_STR,  # Eigene Notiz
         vol.Optional("for_whom"): OPT_STR,
         vol.Optional("barcode"): OPT_STR,
-        vol.Optional("not_in"): [str],  # 🚫 „Nicht bei …“ (Geschäfts-IDs, nur bei „Egal wo“)
+        vol.Optional("not_in"): [str],  # „Nicht bei …“ (Geschäfts-IDs, nur bei „Egal wo“)
     }
 )
 @callback
@@ -320,11 +320,11 @@ def _auto_photo(hass, manager, code, name) -> None:
         vol.Optional("category_id"): OPT_STR,
         vol.Optional("quantity"): OPT_STR,
         vol.Optional("note"): OPT_STR,
-        vol.Optional("own_note"): OPT_STR,  # ✏️ Eigene Notiz
+        vol.Optional("own_note"): OPT_STR,  # Eigene Notiz
         vol.Optional("for_whom"): OPT_STR,
-        vol.Optional("not_in"): [str],  # 🚫 „Nicht bei …“ (Geschäfts-IDs, nur bei „Egal wo“)
-        vol.Optional("aliases"): [str],  # 🏷️ Spitznamen des Produkts
-        vol.Optional("everywhere"): bool,  # 🔁 umbenennen auch in Katalog, Rezepten, Favoriten
+        vol.Optional("not_in"): [str],  # „Nicht bei …“ (Geschäfts-IDs, nur bei „Egal wo“)
+        vol.Optional("aliases"): [str],  # Spitznamen des Produkts
+        vol.Optional("everywhere"): bool,  # umbenennen auch in Katalog, Rezepten, Favoriten
     }
 )
 @callback
@@ -339,7 +339,7 @@ def ws_item_update(hass, connection, msg):
         vol.Optional("via"): vol.In(VIA),
         vol.Required("item_id"): str,
         vol.Optional("checked"): bool,
-        vol.Optional("store_id"): OPT_STR,  # 🤷 „Egal wo“ in diesem Geschäft abgehakt
+        vol.Optional("store_id"): OPT_STR,  # „Egal wo“ in diesem Geschäft abgehakt
         vol.Optional("undo"): bool,  # ↩️ Rückgängig: altes Datum behalten
     }
 )
@@ -362,7 +362,7 @@ def ws_item_toggle(hass, connection, msg):
         vol.Required("type"): "einkaufsliste/item/move",
         vol.Optional("via"): vol.In(VIA),
         vol.Required("item_id"): str,
-        vol.Required("store_id"): OPT_STR,  # None = 🤷 „Egal wo“
+        vol.Required("store_id"): OPT_STR,  # None = „Egal wo“
     }
 )
 @callback
@@ -397,7 +397,7 @@ def ws_item_remove(hass, connection, msg):
 )
 @callback
 def ws_cleanup_settings(hass, connection, msg):
-    """🧹 Aufräumen in der Karte einstellen: an/aus, Tag, Uhrzeit, Mindestalter, ausgenommene Geschäfte, 📌 Anpinnen (gilt für alle)."""
+    """Aufräumen in der Karte einstellen: an/aus, Tag, Uhrzeit, Mindestalter, ausgenommene Geschäfte, Anpinnen (gilt für alle)."""
     _run(hass, connection, msg, lambda m: m.set_cleanup(msg.get("on"), msg.get("weekday"), msg.get("time"), msg.get("min_age_days"), msg.get("skip_stores"), msg.get("pin_on")))
 
 
@@ -452,15 +452,15 @@ def ws_group_add(hass, connection, msg):
         vol.Optional("hours"): vol.Any(None, list),
         vol.Optional("flyer"): OPT_STR,
         vol.Optional("branches"): vol.Any(None, list),
-        vol.Optional("address"): OPT_STR,  # ℹ️ Steckbrief des Geschäfts
+        vol.Optional("address"): OPT_STR,  # 🛈 Steckbrief des Geschäfts
         vol.Optional("phone"): OPT_STR,
         vol.Optional("website"): OPT_STR,
         vol.Optional("tips"): OPT_STR,
-        vol.Optional("country"): OPT_STR,  # 🌍 Land des Geschäfts (leer = Land aus HA)
+        vol.Optional("country"): OPT_STR,  # Land des Geschäfts (leer = Land aus HA)
         vol.Optional("holiday_state"): OPT_STR,
-        vol.Optional("holiday_cal"): OPT_STR,  # 🎌 Feiertage: leer = automatisch (alle), "none" = keine, sonst calendar.xyz
-        vol.Optional("no_any"): bool,  # 🤷 „Egal wo“-Artikel in diesem Geschäft nicht zeigen
-        vol.Optional("not_in_all"): bool,  # 🔨 dieses Geschäft nicht unter „Alle“ zeigen
+        vol.Optional("holiday_cal"): OPT_STR,  # Feiertage: leer = automatisch (alle), "none" = keine, sonst calendar.xyz
+        vol.Optional("no_any"): bool,  # „Egal wo“-Artikel in diesem Geschäft nicht zeigen
+        vol.Optional("not_in_all"): bool,  # dieses Geschäft nicht unter „Alle“ zeigen
     }
 )
 @callback
@@ -518,8 +518,8 @@ RECIPE_ITEM = vol.Schema(
         vol.Optional("category_id"): OPT_STR,
         vol.Optional("barcode"): OPT_STR,
         vol.Optional("basic"): bool,
-        vol.Optional("no_basic"): bool,  # 🧂 trotz Grundvorrat-Liste hier abgewählt
-        vol.Optional("own_note"): OPT_STR,  # ✏️ Eigene Notiz (beim Produkt)
+        vol.Optional("no_basic"): bool,  #Einstellungen trotz Grundvorrat-Liste hier abgewählt
+        vol.Optional("own_note"): OPT_STR,  # Eigene Notiz (beim Produkt)
     }
 )
 
@@ -604,7 +604,7 @@ async def ws_proposal_reject(hass, connection, msg):
         vol.Optional("plan"): vol.In(["", "wish", "week"]),
         vol.Optional("source"): OPT_STR,
         vol.Optional("cook_note"): OPT_STR,
-        vol.Optional("stars"): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=0, max=5))),  # ⭐ 0 = keine
+        vol.Optional("stars"): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=0, max=5))),  # ★ 0 = keine
     }
 )
 @callback
@@ -622,7 +622,7 @@ def ws_recipe_update(hass, connection, msg):
 )
 @callback
 def ws_recipe_rate(hass, connection, msg):
-    """⭐ Eigene Sterne für ein Rezept (pro Person), 0 = eigene Bewertung weg."""
+    """★ Eigene Sterne für ein Rezept (pro Person), 0 = eigene Bewertung weg."""
     who = _user_name(hass, connection)
     _run(hass, connection, msg, lambda m: m.rate_recipe(
         msg["recipe_id"], connection.user.id if connection.user else None, who, msg["stars"]))
@@ -641,7 +641,7 @@ def ws_recipe_remove(hass, connection, msg):
         vol.Required("type"): "einkaufsliste/recipe/apply",
         vol.Required("recipe_id"): str,
         vol.Optional("items"): [vol.Coerce(int)],
-        # pro Zutat-Nummer: angepasste Menge (👥 Personen) und/oder gewähltes Geschäft ("" = Egal wo)
+        # pro Zutat-Nummer: angepasste Menge (Personen) und/oder gewähltes Geschäft ("" = Egal wo)
         vol.Optional("overrides"): {
             vol.Coerce(str): {
                 vol.Optional("quantity"): vol.Any(None, str),
@@ -683,9 +683,9 @@ async def ws_recipe_import(hass, connection, msg):
 @websocket_api.async_response
 async def ws_hours_search(hass, connection, msg):
     async def go(m):
-        center = m.geo_point(msg.get("store_id")) if msg.get("store_id") else None  # 📍 dort suchen, wo das Geschäft laut Adresse ist
+        center = m.geo_point(msg.get("store_id")) if msg.get("store_id") else None  # dort suchen, wo das Geschäft laut Adresse ist
         results = await async_search_hours(hass, m, msg["name"], msg.get("zone"), center=center)
-        for r in results:  # 📍 die Punkte kennt OpenStreetMap schon – merken, dann muss später niemand nachschlagen
+        for r in results:  # die Punkte kennt OpenStreetMap schon – merken, dann muss später niemand nachschlagen
             if r.get("address") and r.get("lat") is not None:
                 m.geo_remember(r["address"], r["lat"], r["lon"])
         return {"results": results}
@@ -702,7 +702,7 @@ async def ws_hours_search(hass, connection, msg):
 )
 @callback
 def ws_pdf_store(hass, connection, msg):
-    """📄 Die Karte hat eine PDF gebaut: kurz bereithalten, Link zurück (für die HA-App)."""
+    """ Die Karte hat eine PDF gebaut: kurz bereithalten, Link zurück (für die HA-App)."""
     try:
         result = store_pdf(hass, msg["data"], msg.get("name"), refresh_token_id=connection.refresh_token_id)
     except ValueError as err:
@@ -733,10 +733,10 @@ def ws_products(hass, connection, msg):
         vol.Optional("note"): OPT_STR,
         vol.Optional("category_id"): OPT_STR,
         vol.Optional("store_id"): OPT_STR,
-        vol.Optional("unit"): OPT_STR,  # 📏 "" oder None = automatisch lernen
-        vol.Optional("aliases"): [str],  # 🏷️ Spitznamen („Tempos“)
-        vol.Optional("stores"): [str],  # 🏪 „Gibt's bei“
-        vol.Optional("own_note"): OPT_STR,  # ✏️ Eigene Notiz
+        vol.Optional("unit"): OPT_STR,  # "" oder None = automatisch lernen
+        vol.Optional("aliases"): [str],  # Spitznamen („Tempos“)
+        vol.Optional("stores"): [str],  # „Gibt's bei“
+        vol.Optional("own_note"): OPT_STR,  # Eigene Notiz
     }
 )
 @callback
@@ -764,7 +764,7 @@ def ws_product_update(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_product_remove(hass, connection, msg):
-    # 🗑️ ganz löschen: Fotos, Barcodes, Vorschlag und von der Einkaufsliste (Rezepte bleiben)
+    # ganz löschen: Fotos, Barcodes, Vorschlag und von der Einkaufsliste (Rezepte bleiben)
     await _run_async(hass, connection, msg, lambda m: m.async_delete_product(msg["key"]))
 
 
@@ -774,7 +774,7 @@ async def ws_product_remove(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_items_purge(hass, connection, msg):
-    # 🧽 Erledigte (oder alle) Artikel von der Liste löschen, pro Geschäft oder für alle – der Katalog bleibt (nur Admins)
+    # Erledigte (oder alle) Artikel von der Liste löschen, pro Geschäft oder für alle – der Katalog bleibt (nur Admins)
     _run(hass, connection, msg, lambda m: m.purge_items(msg["scope"], msg.get("store") or None))
 
 
@@ -782,14 +782,14 @@ def ws_items_purge(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_catalog_wipe(hass, connection, msg):
-    # 🧹 Einkaufsliste + ganzer Katalog mit Fotos, Barcodes usw. löschen (nur Admins; Rezepte, Geschäfte … bleiben)
+    # Einkaufsliste + ganzer Katalog mit Fotos, Barcodes usw. löschen (nur Admins; Rezepte, Geschäfte … bleiben)
     await _run_async(hass, connection, msg, lambda m: m.async_delete_all_products())
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/load"})
 @callback
 def ws_load(hass, connection, msg):
-    # 📊 Last-Zahlen (Änderungen pro Minute, gesendete Pakete, Paketgröße)
+    # Last-Zahlen (Änderungen pro Minute, gesendete Pakete, Paketgröße)
     _run(hass, connection, msg, lambda m: m.load_info())
 
 
@@ -797,7 +797,7 @@ def ws_load(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_factory_reset(hass, connection, msg):
-    # 💣 Werkseinstellungen: alles zurück auf Anfang (nur Admins; nur die PIN bleibt)
+    # Werkseinstellungen: alles zurück auf Anfang (nur Admins; nur die PIN bleibt)
     await _run_async(hass, connection, msg, lambda m: m.async_factory_reset())
 
 
@@ -808,7 +808,7 @@ async def ws_factory_reset(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_recipe_parse_file(hass, connection, msg):
-    """🍲 Mealie-.zip/.json oder schema.org lesen – nichts wird gespeichert, der Editor zeigt es zum Prüfen."""
+    """Mealie-.zip/.json oder schema.org lesen – nichts wird gespeichert, der Editor zeigt es zum Prüfen."""
     import base64
     import binascii
 
@@ -819,7 +819,7 @@ async def ws_recipe_parse_file(hass, connection, msg):
         return
 
     async def go(m):
-        try:  # 📦 Entpacken im Hintergrund (blockiert Home Assistant nicht), Zuordnen danach
+        try:  # Entpacken im Hintergrund (blockiert Home Assistant nicht), Zuordnen danach
             recipes = await hass.async_add_executor_job(parse_recipe_file, raw, msg.get("filename"))
         except OwnFormat:
             return {"own": True}
@@ -833,7 +833,7 @@ async def ws_recipe_parse_file(hass, connection, msg):
 )
 @callback
 def ws_recipe_heat_guess(hass, connection, msg):
-    """🔥 Backofen & Airfryer aus Schritten herauslesen (z. B. nach „Rezept aus Fotos“)."""
+    """Backofen & Airfryer aus Schritten herauslesen (z. B. nach „Rezept aus Fotos“)."""
     connection.send_result(msg["id"], {"heat": guess_heat(msg["steps"][:20000])})
 
 
@@ -852,7 +852,7 @@ def ws_recipe_import_file(hass, connection, msg):
         vol.Required("type"): "einkaufsliste/import/text",
         vol.Required("text"): str,
         vol.Optional("store_id"): OPT_STR,
-        vol.Optional("by_store"): bool,  # 📸 Geschäfts-Überschriften im Text beachten
+        vol.Optional("by_store"): bool,  # Geschäfts-Überschriften im Text beachten
     }
 )
 @callback
@@ -889,7 +889,7 @@ async def ws_import_todo(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_todo_sync(hass, connection, msg):
-    """🔁 To-do-Liste zum automatischen Herüberholen hinzufügen/ändern (ohne entity_id = alle aus)."""
+    """To-do-Liste zum automatischen Herüberholen hinzufügen/ändern (ohne entity_id = alle aus)."""
     _run(hass, connection, msg, lambda m: m.set_todo_sync(msg.get("entity_id") or None, msg.get("store_id") or None, msg.get("mode")))
 
 
@@ -897,7 +897,7 @@ def ws_todo_sync(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_todo_sync_remove(hass, connection, msg):
-    """🔁 Eine To-do-Liste nicht mehr herüberholen."""
+    """Eine To-do-Liste nicht mehr herüberholen."""
     _run(hass, connection, msg, lambda m: m.remove_todo_sync(msg["entity_id"]))
 
 
@@ -905,7 +905,7 @@ def ws_todo_sync_remove(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_mail_sources(hass, connection, msg):
-    """📧 Eingerichtete IMAP-Postfächer."""
+    """Eingerichtete IMAP-Postfächer."""
     connection.send_result(msg["id"], mail_sources(hass))
 
 
@@ -921,7 +921,7 @@ def ws_mail_sources(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_mail_import(hass, connection, msg):
-    """📧 „Per E-Mail auf die Liste“ einstellen (ohne entry_id = aus)."""
+    """„Per E-Mail auf die Liste“ einstellen (ohne entry_id = aus)."""
     _run(hass, connection, msg, lambda m: m.set_mail_import(msg.get("entry_id") or None, msg.get("store_id") or None,
                                                          msg.get("senders"), msg.get("after")))
 
@@ -929,14 +929,14 @@ def ws_mail_import(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/autoshop/set", vol.Required("on"): bool})
 @callback
 def ws_auto_shop_set(hass, connection, msg):
-    """📍 Laden-Modus automatisch für alle an/aus."""
+    """Laden-Modus automatisch für alle an/aus."""
     _run(hass, connection, msg, lambda m: m.set_auto_shop(msg["on"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/georadius/set", vol.Required("radius"): vol.All(int, vol.Range(min=20, max=500))})
 @callback
 def ws_geo_radius_set(hass, connection, msg):
-    """📍 Umkreis für Geschäfte ohne Zone (Meter, gilt für alle)."""
+    """Umkreis für Geschäfte ohne Zone (Meter, gilt für alle)."""
     _run(hass, connection, msg, lambda m: m.set_geo_radius(msg["radius"]))
 
 
@@ -944,14 +944,14 @@ def ws_geo_radius_set(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_privacy_set(hass, connection, msg):
-    """🔒 Datenschutz für alle an/aus (an = keine Kamera, keine Fotos, kein Barcode-Scanner)."""
+    """Datenschutz für alle an/aus (an = keine Kamera, keine Fotos, kein Barcode-Scanner)."""
     _run(hass, connection, msg, lambda m: m.set_privacy(msg["on"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/labels/set", vol.Required("on"): bool})
 @callback
 def ws_labels(hass, connection, msg):
-    """🏷️ Text unter den Icons für alle an/aus."""
+    """Text unter den Icons für alle an/aus."""
     _run(hass, connection, msg, lambda m: m.set_labels(msg["on"]))
 
 
@@ -964,7 +964,7 @@ def ws_labels(hass, connection, msg):
 )
 @callback
 def ws_view_set(hass, connection, msg):
-    """👁️ Listenansicht: was beim Artikel zu sehen ist – für alle oder nur für mich."""
+    """Listenansicht: was beim Artikel zu sehen ist – für alle oder nur für mich."""
     _run(hass, connection, msg, lambda m: m.set_view(msg["scope"], msg["prefs"]))
 
 
@@ -991,7 +991,7 @@ def ws_plan_reset(hass, connection, msg):
 )
 @callback
 def ws_timer_start(hass, connection, msg):
-    """⏲️ Kochtimer starten (läuft in Home Assistant)."""
+    """Kochtimer starten (läuft in Home Assistant)."""
     who = _user_name(hass, connection)
     _run(hass, connection, msg, lambda m: m.start_timer(msg["seconds"], msg.get("label"), msg.get("recipe_id"), msg.get("step"), who, connection.user.id if connection.user else None))
 
@@ -999,7 +999,7 @@ def ws_timer_start(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/timer/cancel", vol.Required("timer_id"): str})
 @callback
 def ws_timer_cancel(hass, connection, msg):
-    """⏲️ Kochtimer löschen (laufend oder abgelaufen)."""
+    """Kochtimer löschen (laufend oder abgelaufen)."""
     _run(hass, connection, msg, lambda m: m.cancel_timer(msg["timer_id"]))
 
 
@@ -1029,7 +1029,7 @@ _COOK_LIST = vol.All([vol.All(str, vol.Length(max=200))], vol.Length(max=80))
 )
 @callback
 def ws_cook_set(hass, connection, msg):
-    """👨‍🍳 Kochmodus meldet Rezept + Schritt (für die Kochmodus-Anzeige, z. B. am Fernseher in der Küche)."""
+    """Kochmodus meldet Rezept + Schritt (für die Kochmodus-Anzeige, z. B. am Fernseher in der Küche)."""
     who = _user_name(hass, connection)
     data = {k: v for k, v in msg.items() if k not in ("type", "id")}
     _run(hass, connection, msg, lambda m: m.set_cooking(data, who))
@@ -1038,28 +1038,28 @@ def ws_cook_set(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/cook/clear", vol.Optional("sid"): OPT_STR})
 @callback
 def ws_cook_clear(hass, connection, msg):
-    """👨‍🍳 Kochmodus geschlossen: Anzeige aus (nur wenn noch dieses Koch-Fenster gemeldet ist)."""
+    """Kochmodus geschlossen: Anzeige aus (nur wenn noch dieses Koch-Fenster gemeldet ist)."""
     _run(hass, connection, msg, lambda m: m.clear_cooking(msg.get("sid")))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/mascot/set", vol.Required("on"): bool})
 @callback
 def ws_mascot(hass, connection, msg):
-    """🛒😊 Maskottchen für alle an/aus."""
+    """Maskottchen für alle an/aus."""
     _run(hass, connection, msg, lambda m: m.set_mascot(msg["on"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/spend/set", vol.Required("on"): bool})
 @callback
 def ws_spend_set(hass, connection, msg):
-    """🧾 Einkaufs-Protokoll für alle an/aus."""
+    """Einkaufs-Protokoll für alle an/aus."""
     _run(hass, connection, msg, lambda m: m.set_spend(msg["on"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/year/get", vol.Optional("year"): vol.Coerce(int)})
 @callback
 def ws_year_get(hass, connection, msg):
-    """🎁 Jahresrückblick lesen (nur Zahlen und Bestenlisten)."""
+    """Jahresrückblick lesen (nur Zahlen und Bestenlisten)."""
     _run(hass, connection, msg, lambda m: m.year_summary(msg.get("year")))
 
 
@@ -1067,7 +1067,7 @@ def ws_year_get(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_year_set(hass, connection, msg):
-    """🎁 Jahresrückblick für alle an/aus (nur Admins)."""
+    """Jahresrückblick für alle an/aus (nur Admins)."""
     _run(hass, connection, msg, lambda m: m.set_year_on(msg["on"]))
 
 
@@ -1075,14 +1075,14 @@ def ws_year_set(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_year_reset(hass, connection, msg):
-    """🎁 Alle Zähler des Jahresrückblicks löschen (nur Admins)."""
+    """Alle Zähler des Jahresrückblicks löschen (nur Admins)."""
     _run(hass, connection, msg, lambda m: m.reset_year())
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/spend/auto", vol.Required("on"): bool})
 @callback
 def ws_spend_auto_set(hass, connection, msg):
-    """🧾 Option: Protokoll von selbst anbieten, wenn alles abgehakt ist."""
+    """Option: Protokoll von selbst anbieten, wenn alles abgehakt ist."""
     _run(hass, connection, msg, lambda m: m.set_spend_auto(msg["on"]))
 
 
@@ -1124,7 +1124,7 @@ def ws_item_out(hass, connection, msg):
 )
 @callback
 def ws_item_pin(hass, connection, msg):
-    """📌 Artikel anpinnen/lösen – bleibt beim automatischen Aufräumen offen."""
+    """Artikel anpinnen/lösen – bleibt beim automatischen Aufräumen offen."""
     _run(hass, connection, msg, lambda m: m.pin_item(msg["item_id"], msg["pinned"]))
 
 
@@ -1133,7 +1133,7 @@ def ws_item_pin(hass, connection, msg):
 )
 @callback
 def ws_item_gone(hass, connection, msg):
-    """❌ War nicht da – nach 2 Tagen ohne Kauf abgehakt."""
+    """✕ War nicht da – nach 2 Tagen ohne Kauf abgehakt."""
     _run(hass, connection, msg, lambda m: m.mark_gone(msg["item_id"]))
 
 
@@ -1148,7 +1148,7 @@ def ws_barcode_remove(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/product/confirm", vol.Required("key"): str})
 @callback
 def ws_product_confirm(hass, connection, msg):
-    """📷 Neu gescanntes Produkt geprüft – „Passt so“."""
+    """Neu gescanntes Produkt geprüft – „Passt so“."""
     _run(hass, connection, msg, lambda m: m.confirm_scanned(msg["key"]))
 
 
@@ -1172,7 +1172,7 @@ def ws_typo_forget(hass, connection, msg):
 )
 @callback
 def ws_pin_set(hass, connection, msg):
-    """🔒 PIN für die Einstellungen setzen (leer = aus). Gibt es schon eine, muss die alte stimmen."""
+    """PIN für die Einstellungen setzen (leer = aus). Gibt es schon eine, muss die alte stimmen."""
     _run(hass, connection, msg, lambda m: m.set_pin(msg.get("pin"), msg.get("old")))
 
 
@@ -1190,7 +1190,7 @@ async def _run_async(hass, connection, msg, coro_factory) -> None:
         )
         return
     try:
-        with manager.acting(  # 👤 damit im Verlauf der richtige Name steht (nicht „Automatisch“)
+        with manager.acting(  # damit im Verlauf der richtige Name steht (nicht „Automatisch“)
             _user_name(hass, connection),
             connection.user.id if connection.user else None,
             msg.get("via") or "card",
@@ -1263,7 +1263,7 @@ def ws_photo_move(hass, connection, msg):
     {
         vol.Required("type"): "einkaufsliste/check",
         vol.Optional("fix", default=False): bool,
-        # ✅ nur diese Funde reparieren: {Fund-ID: gewählter Wert ("" = Vorschlag / leer)}
+        # nur diese Funde reparieren: {Fund-ID: gewählter Wert ("" = Vorschlag / leer)}
         vol.Optional("fixes"): {str: vol.Any(str, None)},
     }
 )
@@ -1362,7 +1362,7 @@ def ws_product_add(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_product_refresh(hass, connection, msg):
-    """🔄 Foto zu einem Produkt neu aus der Barcode-Datenbank holen."""
+    """Foto zu einem Produkt neu aus der Barcode-Datenbank holen."""
     await _run_async(hass, connection, msg, lambda m: async_refresh_photo(hass, m, msg["key"], bool(msg.get("only_missing")), bool(msg.get("replace"))))
 
 
@@ -1372,7 +1372,7 @@ async def ws_product_refresh(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_photo_search(hass, connection, msg):
-    """🔎 Produktfotos per Name in Open Food Facts & Co. suchen (bis zu 4 zur Auswahl)."""
+    """Produktfotos per Name in Open Food Facts & Co. suchen (bis zu 4 zur Auswahl)."""
     await _run_async(hass, connection, msg, lambda m: async_search_photos(hass, m, msg["query"], msg.get("extra")))
 
 
@@ -1382,14 +1382,14 @@ async def ws_photo_search(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_photo_take(hass, connection, msg):
-    """🔎 Ausgesuchtes Foto aus der Suche zum Produkt speichern (kommt dazu, eigene bleiben)."""
+    """Ausgesuchtes Foto aus der Suche zum Produkt speichern (kommt dazu, eigene bleiben)."""
     await _run_async(hass, connection, msg, lambda m: async_take_search_photo(hass, m, msg["name"], msg["url"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/photos/refresh_plan"})
 @websocket_api.async_response
 async def ws_photos_refresh_plan(hass, connection, msg):
-    """🔄 Alle Fotos neu holen: welche Produkte mit Barcode brauchen ein Foto?"""
+    """Alle Fotos neu holen: welche Produkte mit Barcode brauchen ein Foto?"""
     await _run_async(hass, connection, msg, lambda m: m.async_photo_refresh_plan())
 
 
@@ -1400,7 +1400,7 @@ async def ws_photos_refresh_plan(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_offers_set(hass, connection, msg):
-    """🏷️ Angebote (Marktguru, inoffiziell) ein-/ausschalten."""
+    """Angebote (Marktguru, inoffiziell) ein-/ausschalten."""
     _run(hass, connection, msg, lambda m: m.set_offers(msg["enabled"], msg.get("zip"), msg.get("stores"), msg.get("hours")))
 
 
@@ -1408,7 +1408,7 @@ def ws_offers_set(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_offers_refresh(hass, connection, msg):
-    """🏷️ Jetzt nachschauen."""
+    """Jetzt nachschauen."""
     async def _go(m):
         if getattr(m, "offers", None) is None:
             raise ValueError("Angebote sind aus.")
@@ -1420,7 +1420,7 @@ async def ws_offers_refresh(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_recalls_set(hass, connection, msg):
-    """⚠️ Rückruf-Warnung ein-/ausschalten (nur Admins)."""
+    """Rückruf-Warnung ein-/ausschalten (nur Admins)."""
     _run(hass, connection, msg, lambda m: m.set_recalls(msg["enabled"]))
 
 
@@ -1440,7 +1440,7 @@ def ws_timer_notify_set(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_recalls_check(hass, connection, msg):
-    """⚠️ Jetzt nachschauen."""
+    """Jetzt nachschauen."""
     async def _go(m):
         if getattr(m, "recalls", None) is None or not (m.recalls_cfg or {}).get("enabled"):
             raise ValueError("Die Rückruf-Warnung ist aus.")
@@ -1451,14 +1451,14 @@ async def ws_recalls_check(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/recalls/dismiss", vol.Required("recall_id"): str})  # nicht „id“ – das ist die Nachrichtennummer von HA
 @callback
 def ws_recalls_dismiss(hass, connection, msg):
-    """⚠️ Einen Treffer wegklicken (darf jeder)."""
+    """Einen Treffer wegklicken (darf jeder)."""
     _run(hass, connection, msg, lambda m: m.dismiss_recall(msg["recall_id"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/offers/search", vol.Required("q"): str})
 @websocket_api.async_response
 async def ws_offers_search(hass, connection, msg):
-    """🔎 Angebote zu einem getippten Produkt."""
+    """Angebote zu einem getippten Produkt."""
     async def _go(m):
         if getattr(m, "offers", None) is None:
             return []
@@ -1478,7 +1478,7 @@ OFFER = vol.Schema({vol.Required("p"): vol.Coerce(float), vol.Optional("to"): OP
 )
 @websocket_api.async_response
 async def ws_offers_take(hass, connection, msg):
-    """🛒 Angebot übernehmen („Hier kaufen“ / „Auf die Liste“) – das Foto des Angebots kommt mit, wenn der Artikel noch keins hat."""
+    """Angebot übernehmen („Hier kaufen“ / „Auf die Liste“) – das Foto des Angebots kommt mit, wenn der Artikel noch keins hat."""
     who = _user_name(hass, connection)
     uid = connection.user.id if connection.user else None
 
@@ -1519,7 +1519,7 @@ def ws_log_clear(hass, connection, msg):
     _run(hass, connection, msg, lambda m: m.clear_log())
 
 
-# ------------------------------------------------------------------ 🐞 Fehler-Protokoll
+# ------------------------------------------------------------------ Fehler-Protokoll
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/errors/get"})
 @callback
 def ws_errors_get(hass, connection, msg):
@@ -1545,7 +1545,7 @@ def ws_errors_report(hass, connection, msg):
     _run(hass, connection, msg, lambda m: m.log_error(msg["where"], msg["message"]))
 
 
-# ------------------------------------------------------------------ 🧲 Produkte zusammenführen
+# ------------------------------------------------------------------ Produkte zusammenführen
 @websocket_api.websocket_command(
     {
         vol.Required("type"): "einkaufsliste/product/merge",
@@ -1558,7 +1558,7 @@ async def ws_product_merge(hass, connection, msg):
     await _run_async(hass, connection, msg, lambda m: m.async_merge_products(msg["from_key"], msg["into_key"]))
 
 
-# ---------------------------------------------------------------- ⭐ Favoriten
+# ---------------------------------------------------------------- ★ Favoriten
 @websocket_api.websocket_command(
     {
         vol.Required("type"): "einkaufsliste/favorite/set",
@@ -1569,21 +1569,21 @@ async def ws_product_merge(hass, connection, msg):
 )
 @callback
 def ws_favorite_set(hass, connection, msg):
-    """⭐ Produkt als Favorit merken/loslassen."""
+    """★ Produkt als Favorit merken/loslassen."""
     _run(hass, connection, msg, lambda m: m.set_favorite(msg["name"], msg.get("note"), msg["value"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/favorites/add"})
 @callback
 def ws_favorites_add(hass, connection, msg):
-    """⭐ Alle Favoriten auf die Einkaufsliste."""
+    """★ Alle Favoriten auf die Einkaufsliste."""
     _run(
         hass, connection, msg,
         lambda m: m.add_favorites(_user_name(hass, connection), connection.user.id if connection.user else None),
     )
 
 
-# ---------------------------------------------------------------- 💳 Kundenkarten
+# ---------------------------------------------------------------- Kundenkarten
 def _uid(connection) -> str | None:
     return connection.user.id if connection.user else None
 
@@ -1591,14 +1591,14 @@ def _uid(connection) -> str | None:
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/cards/enable", vol.Required("on"): bool})
 @callback
 def ws_cards_enable(hass, connection, msg):
-    """💳 Kundenkarten für alle an/aus."""
+    """Kundenkarten für alle an/aus."""
     _run(hass, connection, msg, lambda m: m.set_cards_on(msg["on"]))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/cards/list"})
 @callback
 def ws_cards_list(hass, connection, msg):
-    """💳 Meine Karten (eigene + „für alle“). Die Codes gehen NICHT in die große Daten-Antwort, damit „nur für mich“ privat bleibt."""
+    """Meine Karten (eigene + „für alle“). Die Codes gehen NICHT in die große Daten-Antwort, damit „nur für mich“ privat bleibt."""
     _run(hass, connection, msg, lambda m: m.cards_for(_uid(connection)))
 
 
@@ -1608,7 +1608,7 @@ CARD_FIELDS = {
     vol.Optional("fmt"): str,
     vol.Optional("color"): OPT_STR,
     vol.Optional("photo"): str,
-    vol.Optional("store_id"): OPT_STR,  # 🏪 Kundenkarte am Geschäft
+    vol.Optional("store_id"): OPT_STR,  # Kundenkarte am Geschäft
 }
 
 
@@ -1617,7 +1617,7 @@ CARD_FIELDS = {
 )
 @callback
 def ws_card_add(hass, connection, msg):
-    """💳 Karte anlegen („für alle“ oder nur für mich)."""
+    """Karte anlegen („für alle“ oder nur für mich)."""
     _run(
         hass, connection, msg,
         lambda m: m.add_card(msg["name"], msg["code"], msg.get("fmt"), msg.get("color"), msg["shared"],
@@ -1639,7 +1639,7 @@ def ws_card_add(hass, connection, msg):
 )
 @callback
 def ws_card_update(hass, connection, msg):
-    """💳 Karte ändern."""
+    """Karte ändern."""
     fields = _pick(msg, "name", "code", "fmt", "color", "photo", "store_id")
     _run(hass, connection, msg, lambda m: m.update_card(msg["card_id"], _uid(connection), **fields))
 
@@ -1647,18 +1647,18 @@ def ws_card_update(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/card/photo", vol.Required("card_id"): str})
 @callback
 def ws_card_photo(hass, connection, msg):
-    """💳 Das Foto einer Karte holen (nur wer die Karte sehen darf)."""
+    """Das Foto einer Karte holen (nur wer die Karte sehen darf)."""
     _run(hass, connection, msg, lambda m: m.card_photo(msg["card_id"], _uid(connection)))
 
 
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/card/remove", vol.Required("card_id"): str})
 @callback
 def ws_card_remove(hass, connection, msg):
-    """💳 Karte löschen."""
+    """Karte löschen."""
     _run(hass, connection, msg, lambda m: m.remove_card(msg["card_id"], _uid(connection)))
 
 
-# ---------------------------------------------------------------- 🥫 Grocy-Import (nur Admin: es ruft ein anderes Gerät im Netz ab)
+# ---------------------------------------------------------------- Grocy-Import (nur Admin: es ruft ein anderes Gerät im Netz ab)
 @websocket_api.websocket_command(
     {vol.Required("type"): "einkaufsliste/grocy/preview", vol.Optional("url", default=""): str,
      vol.Optional("api_key", default=""): str}
@@ -1666,7 +1666,7 @@ def ws_card_remove(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_grocy_preview(hass, connection, msg):
-    """🥫 Produkte aus Grocy holen (Vorschau). Der Schlüssel wird nicht gespeichert."""
+    """Produkte aus Grocy holen (Vorschau). Der Schlüssel wird nicht gespeichert."""
     manager = _manager(hass)
     url, key = msg["url"].strip(), msg["api_key"].strip()
     saved = (manager.grocy if manager is not None else {}) or {}
@@ -1703,7 +1703,7 @@ async def ws_grocy_preview(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_grocy_import(hass, connection, msg):
-    """🥫 Die gewählten Grocy-Produkte in den Katalog übernehmen."""
+    """Die gewählten Grocy-Produkte in den Katalog übernehmen."""
     _run(hass, connection, msg, lambda m: import_rows(m, msg["rows"], msg["make_categories"]))
 
 
@@ -1731,7 +1731,7 @@ def clean_base_safe(url: str) -> str:
 @websocket_api.require_admin
 @callback
 def ws_grocy_set(hass, connection, msg):
-    """🛒 Dauerabgleich mit Grocy einstellen (Schlüssel bleibt auf dem Server)."""
+    """Dauerabgleich mit Grocy einstellen (Schlüssel bleibt auf dem Server)."""
     fields = {k: v for k, v in msg.items() if k not in ("id", "type")}
     _run(hass, connection, msg, lambda m: m.set_grocy(**fields))
 
@@ -1740,7 +1740,7 @@ def ws_grocy_set(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_grocy_clear(hass, connection, msg):
-    """🛒 Verbindung zu Grocy entfernen."""
+    """Verbindung zu Grocy entfernen."""
     _run(hass, connection, msg, lambda m: m.clear_grocy())
 
 
@@ -1748,7 +1748,7 @@ def ws_grocy_clear(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_grocy_run(hass, connection, msg):
-    """🛒 Jetzt sofort mit Grocy abgleichen."""
+    """Jetzt sofort mit Grocy abgleichen."""
     manager = _manager(hass)
     gs = getattr(manager, "grocy_sync", None) if manager is not None else None
     if gs is None or not (manager.grocy or {}).get("url"):
@@ -1765,7 +1765,7 @@ async def ws_grocy_run(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_catalog_csv(hass, connection, msg):
-    """📄 Produkte aus CSV/Text in den Katalog (preview = nur zählen, nichts anlegen)."""
+    """ Produkte aus CSV/Text in den Katalog (preview = nur zählen, nichts anlegen)."""
     rows = parse_catalog_text(msg["text"])
     if msg["preview"]:
         m = _manager(hass)
@@ -1781,7 +1781,7 @@ def ws_catalog_csv(hass, connection, msg):
 )
 @callback
 def ws_note_templates(hass, connection, msg):
-    """📝 Vorlagen für die Eigene Notiz (null = Standard)."""
+    """Vorlagen für die Eigene Notiz (null = Standard)."""
     _run(hass, connection, msg, lambda m: m.set_note_templates(msg["items"]))
 
 
@@ -1791,7 +1791,7 @@ def ws_note_templates(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_ai_agent(hass, connection, msg):
-    """🤖 KI-Assistent fürs Kochen wählen (null = aus)."""
+    """KI-Assistent fürs Kochen wählen (null = aus)."""
     _run(hass, connection, msg, lambda m: m.set_ai_agent(msg["entity_id"] or None, msg.get("on")))
 
 
@@ -1804,7 +1804,7 @@ def ws_ai_agent(hass, connection, msg):
 )
 @callback
 def ws_recipe_basics(hass, connection, msg):
-    """🧂 Zentrale Grundvorrat-Liste speichern (gilt für alle Rezepte)."""
+    """EinstellungenZentrale Grundvorrat-Liste speichern (gilt für alle Rezepte)."""
     _run(hass, connection, msg, lambda m: m.set_basics(msg.get("on"), msg.get("names")))
 
 
@@ -1818,7 +1818,7 @@ def ws_recipe_basics(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_ai_prefs(hass, connection, msg):
-    """🤖 KI-Kochen: „Immer im Haus“ und „Das nie vorschlagen“ speichern."""
+    """KI-Kochen: „Immer im Haus“ und „Das nie vorschlagen“ speichern."""
     _run(hass, connection, msg, lambda m: m.set_ai_prefs(msg.get("pantry"), msg.get("avoid")))
 
 
@@ -1833,7 +1833,7 @@ def ws_ai_prefs(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_ai_cook(hass, connection, msg):
-    """🤖 „Was kann ich damit kochen?“ – Ideen vom KI-Assistenten."""
+    """„Was kann ich damit kochen?“ – Ideen vom KI-Assistenten."""
     manager = _manager(hass)
     if manager is None:
         connection.send_error(msg["id"], "not_ready", "Die Einkaufsliste ist noch nicht bereit.")
@@ -1855,7 +1855,7 @@ async def ws_ai_cook(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_ai_nutrition(hass, connection, msg):
-    """🤖🧮 Rezept-Editor: Nährwerte pro Portion von der KI schätzen lassen."""
+    """Rezept-Editor: Nährwerte pro Portion von der KI schätzen lassen."""
     manager = _manager(hass)
     if manager is None:
         connection.send_error(msg["id"], "not_ready", "Die Einkaufsliste ist noch nicht bereit.")
@@ -1876,7 +1876,7 @@ async def ws_ai_nutrition(hass, connection, msg):
 )
 @websocket_api.async_response
 async def ws_ai_photo(hass, connection, msg):
-    """📷🤖 Rezeptfoto(s) vom KI-Assistenten lesen lassen (Name, Zutaten, Schritte)."""
+    """Rezeptfoto(s) vom KI-Assistenten lesen lassen (Name, Zutaten, Schritte)."""
     manager = _manager(hass)
     if manager is None:
         connection.send_error(msg["id"], "not_ready", "Die Einkaufsliste ist noch nicht bereit.")
@@ -1908,7 +1908,7 @@ async def ws_ai_photo(hass, connection, msg):
 )
 @callback
 def ws_item_partial(hass, connection, msg):
-    """🧺 Teilweise gekauft: „2 von 3 bekommen“ – Gekauftes ist erledigt, der Rest bleibt offen."""
+    """Teilweise gekauft: „2 von 3 bekommen“ – Gekauftes ist erledigt, der Rest bleibt offen."""
     who = _user_name(hass, connection)
     _run(hass, connection, msg, lambda m: m.check_partial(
         msg["item_id"], msg["got"], who, connection.user.id if connection.user else None, msg.get("store_id") or None))
@@ -1917,7 +1917,7 @@ def ws_item_partial(hass, connection, msg):
 @websocket_api.websocket_command({vol.Required("type"): "einkaufsliste/stats/summary"})
 @callback
 def ws_stats_summary(hass, connection, msg):
-    """📊 Statistik: meistgekauft, je Geschäft, je Person, je Monat."""
+    """Statistik: meistgekauft, je Geschäft, je Person, je Monat."""
     _run(hass, connection, msg, lambda m: m.stats_summary())
 
 
@@ -1932,7 +1932,7 @@ def ws_stats_summary(hass, connection, msg):
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_guest_create(hass, connection, msg):
-    """🎫 Gast-Link erstellen (nur Admins). Der Schlüssel kommt nur in dieser einen Antwort vor."""
+    """Gast-Link erstellen (nur Admins). Der Schlüssel kommt nur in dieser einen Antwort vor."""
     from .guest import async_create  # noqa: PLC0415
 
     who = _user_name(hass, connection)
@@ -1943,7 +1943,7 @@ async def ws_guest_create(hass, connection, msg):
 @websocket_api.require_admin
 @callback
 def ws_guest_revoke(hass, connection, msg):
-    """🔒 Gast-Link sofort sperren (nur Admins)."""
+    """Gast-Link sofort sperren (nur Admins)."""
     from .guest import revoke  # noqa: PLC0415
 
     _run(hass, connection, msg, lambda m: revoke(m, _user_name(hass, connection)) or {"ok": True})

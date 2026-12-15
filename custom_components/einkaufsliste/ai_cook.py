@@ -30,8 +30,8 @@ PROMPT = (
     "{wishes}"
     "Schlage bis zu {n} einfache Gerichte vor. Nimm vor allem diese Zutaten; übliche Vorräte (Salz, Pfeffer, Öl, "
     "Wasser) darfst du voraussetzen. Antworte NUR mit JSON, ohne Text davor oder danach, genau in dieser Form:\n"
-    '{{"ideas":[{{"name":"Name des Gerichts","time":"z. B. 25 Min.","servings":2,'
-    '"have":["Zutat mit Menge, die ich schon habe"],"missing":["Zutat mit Menge, die ich noch kaufen muss"],'
+    '{{"ideas":[{{"name":"Name des Gerichts","time":"Zeit","servings":2,'
+    '"have":["Zutat, die ich schon habe"],"missing":["Zutat, die ich noch kaufen muss"],'
     '"steps":["Schritt 1","Schritt 2"]}}]}}\n'
     "Schreibe alles auf Deutsch. Jede Zutat als kurze Zeile wie \"2 Zwiebeln\" oder \"Nudeln\"."
 )
@@ -90,9 +90,9 @@ async def async_cook(hass: HomeAssistant, manager: EinkaufslisteManager, ingredi
                      servings: int | None = None) -> list[dict[str, Any]]:
     agent = manager.ai_agent if manager.ai_on else None
     if not agent:
-        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den ⚙️ Einstellungen → Extras einschalten.")
+        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen Einstellungen → Extras einschalten.")
     if manager.privacy:
-        raise ValueError("🔒 Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
+        raise ValueError("Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
     names = _clean_list(list(ingredients), MAX_INGREDIENTS)
     if use_list:
         for it in manager.items:
@@ -143,7 +143,7 @@ NUT_PROMPT = (
 
 
 def parse_nutrition(text: str) -> dict[str, float]:
-    """🧮 Aus der KI-Antwort die Nährwerte holen (auch mit ```json … ``` drumherum)."""
+    """Aus der KI-Antwort die Nährwerte holen (auch mit ```json … ``` drumherum)."""
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", str(text or "").strip(), flags=re.I)
     a, b = text.find("{"), text.rfind("}")
     try:
@@ -158,12 +158,12 @@ def parse_nutrition(text: str) -> dict[str, float]:
 
 async def async_nutrition(hass: HomeAssistant, manager: EinkaufslisteManager, items: list[str],
                           servings: int | None = None) -> dict[str, float]:
-    """🤖🧮 Nährwerte pro Portion vom KI-Assistenten schätzen lassen (Rezept-Editor)."""
+    """Nährwerte pro Portion vom KI-Assistenten schätzen lassen (Rezept-Editor)."""
     agent = manager.ai_agent if manager.ai_on else None
     if not agent:
-        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den ⚙️ Einstellungen → Extras einschalten.")
+        raise ValueError("KI-Kochen ist aus. Ein Admin kann es in den Einstellungen Einstellungen → Extras einschalten.")
     if manager.privacy:
-        raise ValueError("🔒 Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
+        raise ValueError("Der Datenschutz ist an – deshalb wird nichts an eine KI geschickt.")
     lines = _clean_list(list(items), MAX_INGREDIENTS, 120)
     if not lines:
         raise ValueError("Trag erst Zutaten ein – sonst kann die KI nichts schätzen.")
@@ -179,7 +179,7 @@ PHOTO_MAX_BYTES = 6 * 1024 * 1024
 PHOTO_INSTRUCTIONS = (
     "Das Bild zeigt ein Rezept. Lies es genau ab und gib es auf Deutsch zurück: "
     "Name des Gerichts, Portionen, Dauer in Minuten, "
-    "Zutaten (eine Zeile pro Zutat mit Menge, z. B. \"400 g Nudeln\"), Zubereitungsschritte (ein Eintrag pro Schritt, "
+    "Zutaten (eine Zeile pro Zutat mit Menge), Zubereitungsschritte (ein Eintrag pro Schritt, "
     "ohne Nummerierung). Erfinde nichts dazu; was du nicht lesen kannst, lässt du weg."
 )
 PHOTO_STRUCTURE = {
@@ -238,7 +238,7 @@ def parse_photo_recipe(data: Any) -> dict[str, Any]:
 
 
 async def async_photo_recipe(hass: HomeAssistant, manager: EinkaufslisteManager, images: list[bytes]) -> dict[str, Any]:
-    """📷🤖 Rezeptfoto(s) vom KI-Assistenten lesen lassen (ai_task.generate_data mit Bild)."""
+    """Rezeptfoto(s) vom KI-Assistenten lesen lassen (ai_task.generate_data mit Bild)."""
     import uuid
     from pathlib import Path
 

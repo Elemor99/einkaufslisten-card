@@ -18,7 +18,7 @@ permissions:
 env:
   #  Diese Versionen werden nie gelöscht (mit Leerzeichen getrennt)
   BEHALTEN: "v1.0.0 v1.6.0 v2.3.0 v2.10.0 v2.21.2"
-  # 🆕 So viele der neuesten Releases bleiben zusätzlich stehen
+  # So viele der neuesten Releases bleiben zusätzlich stehen
   NEUESTE: "10"
 
 jobs:

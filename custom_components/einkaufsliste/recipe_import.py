@@ -1,4 +1,4 @@
-"""📋 Rezept einfügen: Zutaten aus Text oder aus einem Rezept-Link herausholen."""
+"""Rezept einfügen: Zutaten aus Text oder aus einem Rezept-Link herausholen."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ _NUM = NUM
 _UNIT = "|".join(sorted((re.escape(u) for u in UNITS), key=len, reverse=True))
 # „1x Milch“ / „2 x Eier“: das x gehört zur Menge (sonst bleibt es im Namen hängen: „X Milch“)
 _LINE = re.compile(rf"^(?P<qty>{_NUM})\s*(?P<unit>(?:{_UNIT})\.?(?=\s|$)|[x×](?=\s|$))?\s*(?P<rest>.*)$", re.IGNORECASE)
-_BULLET = re.compile(r"^\s*(?:[-–•*·▪►✓✔☐□]+|\d+[.)](?=\s))\s*")
+_BULLET = re.compile(r"^\s*(?:[-–•*·▪►✓✓☐□]+|\d+[.)](?=\s))\s*")
 _SKIP = re.compile(
     r"^(zutaten|zubereitung|anleitung|für\s+\d+|für den|für die|portionen?|zeit|dauer|schwierigkeit)\b",
     re.IGNORECASE,
@@ -53,7 +53,7 @@ def _nice(text: str) -> str:
 def parse_line(line: str) -> dict[str, Any] | None:
     """Eine Zutaten-Zeile zerlegen: „200 g Mehl (Type 405)“ -> Menge 200 g, Name Mehl, Notiz Type 405."""
     line = html.unescape(line)
-    line = convert_line(_BULLET.sub("", line).strip())  # ⚖️ cup, oz, lb … -> g, ml
+    line = convert_line(_BULLET.sub("", line).strip())  # cup, oz, lb … -> g, ml
     if not line or len(line) > 120 or line.endswith(":") or _SKIP.match(line):
         return None
     qty = None
@@ -150,14 +150,14 @@ def parse_html(page: str) -> dict[str, Any]:
             "image_url": _image_url(recipe.get("image")),
             "steps": _steps(recipe.get("recipeInstructions")),
             "minutes": _total_minutes(recipe),
-            "servings": _servings_of(recipe.get("recipeYield")),  # 🍽️ „4 Portionen“ (Chefkoch & Co.)
-            "nutrition": nutrition_from_schema(recipe.get("nutrition")),  # 🧮 Nährwerte pro Portion
+            "servings": _servings_of(recipe.get("recipeYield")),  # „4 Portionen“ (Chefkoch & Co.)
+            "nutrition": nutrition_from_schema(recipe.get("nutrition")),  # Nährwerte pro Portion
         }
     return {"name": None, "items": [], "image_url": None, "steps": None, "minutes": None, "servings": None, "nutrition": None}
 
 
 def _iso_minutes(value: Any) -> int | None:
-    """⏱️ schema.org-Zeit wie „PT1H30M“ oder „P0DT0H45M“ in Minuten."""
+    """schema.org-Zeit wie „PT1H30M“ oder „P0DT0H45M“ in Minuten."""
     m = re.fullmatch(r"\s*P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:\d+(?:\.\d+)?S)?)?\s*", str(value or ""), re.IGNORECASE)
     if not m or not any(m.groups()):
         return None
@@ -166,7 +166,7 @@ def _iso_minutes(value: Any) -> int | None:
 
 
 def _total_minutes(recipe: dict[str, Any]) -> int | None:
-    """⏱️ Gesamtzeit von der Rezeptseite (totalTime, sonst Vorbereitung + Kochen)."""
+    """Gesamtzeit von der Rezeptseite (totalTime, sonst Vorbereitung + Kochen)."""
     total = _iso_minutes(recipe.get("totalTime"))
     if total:
         return total
@@ -176,7 +176,7 @@ def _total_minutes(recipe: dict[str, Any]) -> int | None:
 
 
 def _steps(node: Any) -> str | None:
-    """👨‍🍳 Zubereitung aus schema.org holen (Text, HowToStep oder HowToSection)."""
+    """Zubereitung aus schema.org holen (Text, HowToStep oder HowToSection)."""
     out: list[str] = []
 
     def walk(n: Any) -> None:
@@ -195,7 +195,7 @@ def _steps(node: Any) -> str | None:
                 walk(n.get("text") or n.get("name") or "")
 
     walk(node)
-    return convert_temps("\n".join(out))[:8000] or None  # ⚖️ °F -> °C
+    return convert_temps("\n".join(out))[:8000] or None  # °F -> °C
 
 
 def _bad_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
@@ -223,7 +223,7 @@ def _resolve(host: str, port: int) -> list[str]:
 
 
 async def _check_url(hass: HomeAssistant, url: str) -> bool:
-    """🔒 Nur echte Internet-Adressen: kein Heimnetz, auch nicht über einen Namen, der auf eine private IP zeigt."""
+    """Nur echte Internet-Adressen: kein Heimnetz, auch nicht über einen Namen, der auf eine private IP zeigt."""
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https") or not parsed.hostname or _is_local(parsed.hostname):
         return False
@@ -244,7 +244,7 @@ async def _download(hass: HomeAssistant, session: aiohttp.ClientSession, url: st
         async with asyncio.timeout(15):
             for _ in range(6):
                 if not await _check_url(hass, url):
-                    _LOGGER.info("🔒 Adresse im Heimnetz oder ungültig – nicht geladen: %s", url)
+                    _LOGGER.info("Adresse im Heimnetz oder ungültig %s", url)
                     return None
                 resp = await session.get(url, headers={"User-Agent": USER_AGENT}, allow_redirects=False)
                 if resp.status in (301, 302, 303, 307, 308) and resp.headers.get("Location"):
@@ -267,23 +267,23 @@ async def async_import(hass: HomeAssistant, manager: Any, text: str) -> dict[str
     """Text oder Link auswerten. Gibt Name, Zutaten und (bei Links) das Rezeptbild zurück."""
     text = (text or "").strip()
     if not text:
-        raise ValueError("Da steht ja noch nichts drin 😉")
+        raise ValueError("Da steht ja noch nichts drin")
     result: dict[str, Any] = {"name": None, "items": [], "image": None, "source": "text", "steps": None}
     first = text.split()[0]
     if re.match(r"^https?://", first, re.IGNORECASE) and len(text.split()) == 1:
         parsed = urlparse(first)
         if not parsed.hostname:
-            raise ValueError("Das ist kein gültiger Link.")
+            raise ValueError("Kein gültiger Link.")
         if _is_local(parsed.hostname):
             raise ValueError("Links ins eigene Heimnetz werden nicht geöffnet.")
         session = async_get_clientsession(hass)
         got = await _download(hass, session, first, MAX_PAGE)
         if got is None:
-            raise ValueError("Die Seite konnte nicht geladen werden. Kopier lieber die Zutaten als Text rein.")
+            raise ValueError("Seite konnte nicht geladen werden. Zutaten als Text einfügen.")
         page = got[0].decode("utf-8", errors="replace")
         info = parse_html(page)
         if not info["items"]:
-            raise ValueError("Auf der Seite habe ich keine Zutaten-Liste gefunden. Kopier sie lieber als Text rein.")
+            raise ValueError("Keine Zutaten-Liste gefunden. Text kopieren.")
         result.update(source="link", name=info["name"], items=info["items"], steps=info.get("steps"), source_url=first[:500], minutes=info.get("minutes"),
                       servings=info.get("servings"), nutrition=info.get("nutrition"))
         img_url = info.get("image_url")
@@ -295,10 +295,10 @@ async def async_import(hass: HomeAssistant, manager: Any, text: str) -> dict[str
     else:
         result["items"] = parse_text(text)
         if not result["items"]:
-            raise ValueError("Ich habe keine Zutaten erkannt. Am besten eine Zutat pro Zeile, z. B. „200 g Mehl“.")
+            raise ValueError("Keine Zutaten erkannt. Nur eine Zutat pro Zeile.")
     enrich_items(manager, result["items"])
     if result.get("steps"):
-        result["heat"] = guess_heat(result["steps"])  # 🔥 Backofen & Airfryer aus den Schritten
+        result["heat"] = guess_heat(result["steps"])  # Backofen & Airfryer aus den Schritten
     return result
 
 
@@ -312,7 +312,7 @@ def enrich_items(manager: Any, items: list[dict[str, Any]]) -> None:
 
 
 def prepare_file_recipes(manager: Any, recipes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """🍲 Rezepte aus einer Datei für den Editor fertig machen (Geschäft/Kategorie, 🔥 Backofen & Co.)."""
+    """Rezepte aus einer Datei für den Editor fertig machen (Geschäft/Kategorie, Backofen & Co.)."""
     for rec in recipes:
         enrich_items(manager, rec["items"])
         rec["heat"] = guess_heat(rec.get("steps")) if rec.get("steps") else []
@@ -320,7 +320,7 @@ def prepare_file_recipes(manager: Any, recipes: list[dict[str, Any]]) -> list[di
     return recipes
 
 
-# ------------------------------------------------------------------ 🍲 Mealie & schema.org aus Dateien
+# ------------------------------------------------------------------ Mealie & schema.org aus Dateien
 
 MAX_FILE = 25 * 1024 * 1024  # .zip aus Mealie (Bild darin) – mehr braucht kein Rezept
 MAX_FILE_RECIPES = 50
@@ -343,7 +343,7 @@ def _num_text(value: Any) -> str | None:
 
 
 def _text_minutes(value: Any) -> int | None:
-    """⏱️ „PT1H30M“, „1 Stunde 30 Minuten“, „45 min“ oder 45 -> Minuten."""
+    """„PT1H30M“, „1 Stunde 30 Minuten“, „45 min“ oder 45 -> Minuten."""
     if isinstance(value, (int, float)) and 0 < value <= 1440:
         return int(value)
     iso = _iso_minutes(value)
@@ -395,7 +395,7 @@ def _pick(node: dict[str, Any], *keys: str) -> Any:
 
 
 def _seconds_minutes(value: Any) -> int | None:
-    """⏱️ Mealie „total_time_seconds“: 7200 -> 120 Minuten."""
+    """Mealie „total_time_seconds“: 7200 -> 120 Minuten."""
     try:
         n = round(float(value) / 60)
     except (TypeError, ValueError):
@@ -423,7 +423,7 @@ def recipe_from_schema(node: dict[str, Any]) -> dict[str, Any]:
         "steps": steps,
         "minutes": minutes if minutes and minutes <= 1440 else None,
         "servings": _servings_of(_pick(node, "recipeServings", "recipe_servings", "recipeYield", "recipe_yield")),
-        "nutrition": nutrition_from_schema(node.get("nutrition")),  # 🧮 Nährwerte pro Portion
+        "nutrition": nutrition_from_schema(node.get("nutrition")),  # Nährwerte pro Portion
         "source": source if isinstance(source, str) and source.startswith("http") else None,
         "image_url": _image_url(node.get("image")) if isinstance(node.get("image"), (dict, list)) or str(node.get("image") or "").startswith("http") else None,
     }
@@ -462,7 +462,7 @@ def _data_url(raw: bytes, name: str) -> str | None:
 
 
 def parse_recipe_file(data: bytes, filename: str | None = None) -> list[dict[str, Any]]:
-    """🍲 Mealie-Export (.zip mit .json + Bild, oder nur die .json) bzw. schema.org-JSON lesen.
+    """Mealie-Export (.zip mit .json + Bild, oder nur die .json) bzw. schema.org-JSON lesen.
 
     Gibt die Rezepte zurück (nichts gespeichert). Eigenes Format -> OwnFormat (dann nimmt
     der normale Datei-Import). Kaputt/leer -> ValueError mit verständlicher Meldung.
@@ -473,7 +473,7 @@ def parse_recipe_file(data: bytes, filename: str | None = None) -> list[dict[str
     if not data:
         raise ValueError("Die Datei ist leer.")
     if len(data) > MAX_FILE:
-        raise ValueError("Die Datei ist zu groß (höchstens 25 MB).")
+        raise ValueError("Die Datei ist zu groß (bis 25 MB).")
     name = (filename or "").lower()
     if data[:2] == b"PK" or name.endswith(".zip"):
         try:
@@ -491,7 +491,7 @@ def parse_recipe_file(data: bytes, filename: str | None = None) -> list[dict[str
                 continue
             folder = info.filename.rsplit("/", 1)[0] if "/" in info.filename else ""
             for rec in found:
-                # 📷 Bild aus der .zip: „original“ im selben Ordner zuerst (so legt Mealie es ab)
+                # Bild aus der .zip: „original“ im selben Ordner zuerst (so legt Mealie es ab)
                 near = sorted(
                     (i for i in images if not folder or i.filename.startswith(folder)),
                     key=lambda i: (0 if "original" in i.filename.lower() and "min-" not in i.filename.lower() and "tiny" not in i.filename.lower() else 1, -i.file_size),
@@ -500,7 +500,7 @@ def parse_recipe_file(data: bytes, filename: str | None = None) -> list[dict[str
                     rec["image"] = _data_url(zf.read(near[0]), near[0].filename)
                 recipes.append(rec)
         if not recipes:
-            raise ValueError("In der .zip habe ich kein Rezept gefunden (es fehlt die .json von Mealie).")
+            raise ValueError(".json von Mealie fehlt.")
         return recipes[:MAX_FILE_RECIPES]
     try:
         parsed = json.loads(data.decode("utf-8-sig"))

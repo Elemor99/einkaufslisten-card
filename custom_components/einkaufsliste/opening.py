@@ -1,4 +1,4 @@
-"""🕒 Hat das Geschäft gerade offen? Gleiche Regeln wie in der Karte (Öffnungszeiten + Feiertage aus dem HA-Feiertagskalender)."""
+"""Hat das Geschäft gerade offen? Gleiche Regeln wie in der Karte (Öffnungszeiten + Feiertage aus dem HA-Feiertagskalender)."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def easter(year: int) -> date:
 
 
 def holiday_name(day: date, holidays: dict[str, str] | None) -> str | None:
-    """🎌 Feiertag laut HA-Integration „Feiertage“ (Kalender, z. B. calendar.deutschland_nrw) – oder None."""
+    """Feiertag laut HA-Integration „Feiertage“ (Kalender, z. B. calendar.deutschland_nrw) – oder None."""
     return (holidays or {}).get(day.isoformat()) if isinstance(holidays, dict) else None
 
 
@@ -72,7 +72,7 @@ def open_now(hours: Any, now: datetime, state: dict[str, str] | None = None) -> 
 def store_open(store: dict[str, Any], now: datetime, holidays: dict[str, str] | None = None) -> dict[str, Any]:
     """Geschäft (mit oder ohne Filialen): offen, sobald EINE Filiale offen hat. state None = unbekannt.
 
-    🎌 Feiertage gelten für alle Geschäfte (aus dem HA-Feiertagskalender); das alte Bundesland je Geschäft ist weg.
+    Feiertage gelten für alle Geschäfte (aus dem HA-Feiertagskalender); das alte Bundesland je Geschäft ist weg.
     """
     state = holidays
     branches = store.get("branches") if isinstance(store.get("branches"), list) and store.get("branches") else None

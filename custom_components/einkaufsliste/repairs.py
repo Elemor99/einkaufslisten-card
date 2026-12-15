@@ -1,4 +1,4 @@
-"""🩺 Reparatur-Hinweise in Home Assistant (Einstellungen → System → Reparaturen).
+"""Reparatur-Hinweise in Home Assistant (Einstellungen → System → Reparaturen).
 
 Probleme, die man sonst nur in der Karte sieht, stehen zusätzlich dort, wo Home Assistant alle Baustellen sammelt:
 ungültiger Grocy-Schlüssel, Grocy nicht erreichbar, Marktguru-Angebote oder die Rückruf-Warnung gerade nicht abrufbar.

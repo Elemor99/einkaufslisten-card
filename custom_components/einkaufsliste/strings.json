@@ -247,7 +247,6 @@
   }
 }
 
-Note: All "description" properties have been removed, including service, field, configuration and issue descriptions. All other properties are preserved.
 {
   "config": {
     "step": {

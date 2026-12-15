@@ -1,4 +1,4 @@
-"""📧 Produkte per E-Mail auf die Liste.
+"""Produkte per E-Mail auf die Liste.
 
 Home Assistant bringt die Integration „IMAP“ mit: Sie schaut in ein Postfach und meldet jede neue Mail
 als Ereignis („imap_content“). Hier hören wir darauf: Kommt eine Mail von einem erlaubten Absender in
@@ -36,24 +36,24 @@ _STOP = re.compile(
 
 # jede Art Zeilenumbruch (manche Mail-Apps schicken \r, \u2028 & Co.)
 _LINES = re.compile(r"\r\n|[\r\n\v\f\x85\u2028\u2029]")
-# 👋 A) Grußformel mitten im (zusammengeklebten) Text: ab hier ist Schluss
+# A) Grußformel mitten im (zusammengeklebten) Text: ab hier ist Schluss
 _GREET_INLINE = re.compile(
     r"(mit\s+)?(freundliche[mn]?|herzliche[mn]?|liebe[n]?|viele[n]?|beste[n]?|schöne[n]?|sonnige[n]?)\s+gr(ü|ue)(ß|ss)(e|en)?\b"
     r"|\b(best|kind|warm)\s+regards\b|\bmfg\b",
     re.I,
 )
-# 👋 A) kurzer Gruß als ganze Zeile („LG“, „Danke!“, „Tschüss Marco“)
+# A) kurzer Gruß als ganze Zeile („LG“, „Danke!“, „Tschüss Marco“)
 _GREET_LINE = re.compile(
     r"^(lg|vg|glg|gruß|gruss|grüße|gruesse|danke(schön)?|vielen dank|tschüss|tschüs|ciao|bye|cheers|bis (dann|später|bald)"
     r"|thanks|thank you|regards)\b[\s,!.:]*([\w\u00c0-\u017f-]+[\s,!.]*){0,2}$",
     re.I,
 )
-# 👋 Anrede oben („Hallo Schatz,“) – wird übersprungen
+# Anrede oben („Hallo Schatz,“) – wird übersprungen
 _HELLO = re.compile(r"^(hallo|hi|hey|moin|servus|guten (morgen|tag|abend)|liebe[rs]?|hello|dear)\b.{0,40}$", re.I)
 
 
 def _is_sentence(line: str) -> bool:
-    """✂️ B) Sieht aus wie ein Satz statt wie ein Artikel? („Einen schönen Tag noch!“)"""
+    """B) Sieht aus wie ein Satz statt wie ein Artikel? („Einen schönen Tag noch!“)"""
     words = line.split()
     return len(words) >= 9 or (len(words) >= 4 and line.rstrip()[-1:] in ".!?")
 
@@ -134,7 +134,7 @@ def _find_store(manager: Any, text: str, whole: bool) -> str | None:
 
 
 def mail_groups(manager: Any, text: str, subject: str | None, default_store: str | None) -> list[tuple[str | None, str]]:
-    """🏪 Zeilen nach Geschäft sortieren: Betreff = Geschäft für alles, Überschrift „Aldi:“ gilt bis zur nächsten."""
+    """Zeilen nach Geschäft sortieren: Betreff = Geschäft für alles, Überschrift „Aldi:“ gilt bis zur nächsten."""
     store = _find_store(manager, subject or "", whole=False) or default_store
     groups: list[tuple[str | None, list[str]]] = [(store, [])]
     for line in text.split("\n"):
@@ -180,13 +180,13 @@ class MailImport:
 
     @callback
     def _on_mail(self, event: Event) -> None:
-        # ⚠️ Der Absender („From“) wird NICHT geprüft/beglaubigt: Wer die Adresse eines erlaubten Absenders fälscht,
+        # Der Absender („From“) wird NICHT geprüft/beglaubigt: Wer die Adresse eines erlaubten Absenders fälscht,
         # kann Artikel auf die Liste setzen. Darum nur Postfächer verwenden, die Fälschungen (SPF/DKIM) selbst aussortieren.
         cfg = self.manager.mail_import
         data = event.data
         if not cfg or data.get("entry_id") != cfg.get("entry_id"):
             return
-        # 📬 „initial: false“ heißt nur „HA schickt dieselbe letzte Mail nochmal“ (gleiche Message-ID) – das kann auch
+        # „initial: false“ heißt nur „HA schickt dieselbe letzte Mail nochmal“ (gleiche Message-ID) – das kann auch
         # eine ganz neue Mail sein. Darum nicht pauschal wegwerfen, sondern über eigene Nummer|Datum-Liste auf Doppelte prüfen.
         key = f"{data.get('uid')}|{data.get('date')}"
         if key in self._seen or key in self.manager.mail_seen:
@@ -202,12 +202,12 @@ class MailImport:
         address = address.lower()
         allowed = [s.lower() for s in cfg.get("senders", [])]
         if address not in allowed:
-            _LOGGER.info("📧 Mail von %s ignoriert – steht nicht bei den erlaubten Absendern", address or "?")
+            _LOGGER.info("Mail von %s ignoriert – steht nicht bei den erlaubten Absendern", address or "?")
             return
         track_task(self.hass, self._tasks, self._import(data, cfg, name, address))
 
     async def _body(self, data: dict[str, Any], entry_id: str) -> str | None:
-        """📬 Mailtext selbst holen, wenn er fehlt oder ohne Zeilenumbrüche ankommt (z. B. Samsung-Mail-App)."""
+        """Mailtext selbst holen, wenn er fehlt oder ohne Zeilenumbrüche ankommt (z. B. Samsung-Mail-App)."""
         text = data.get("text") or ""
         if text.strip() and _LINES.search(text.strip()):
             return text
@@ -225,7 +225,7 @@ class MailImport:
                     blocking=True, return_response=True,
                 )
             except Exception as err:  # noqa: BLE001 – ältere HA-Version / Postfach weg: mit dem Ereignis-Text weiter
-                _LOGGER.debug("📧 Teil %s der Mail %s nicht abholbar: %s", idx, uid, err)
+                _LOGGER.debug("Teil %s der Mail %s nicht abholbar: %s", idx, uid, err)
                 break
             found[ctype] = decode_part((resp or {}).get("part_data"), (resp or {}).get("content_transfer_encoding"))
         plain, page = found.get("text/plain", ""), found.get("text/html", "")
@@ -242,7 +242,7 @@ class MailImport:
                 )
                 return (resp or {}).get("text") or ""
             except Exception as err:  # noqa: BLE001
-                _LOGGER.debug("📧 Mail %s nicht abholbar: %s", uid, err)
+                _LOGGER.debug("Mail %s nicht abholbar: %s", uid, err)
         return text
 
     async def _import(self, data: dict[str, Any], cfg: dict[str, Any], name: str, address: str) -> None:
@@ -253,13 +253,13 @@ class MailImport:
         # Nur der Betreff ist ein Geschäft? Dann ist er keine Einkaufszeile
         text = mail_text(body, None if _find_store(self.manager, subject or "", whole=False) else subject)
         if not text:
-            _LOGGER.info("📧 Mail von %s: keine Einkaufszeilen gefunden", address)
+            _LOGGER.info("Mail von %s: keine Einkaufszeilen gefunden", address)
             return
         from .transfer import import_text  # noqa: PLC0415 – erst hier, sonst Kreis-Import
 
         default = cfg.get("store_id") if self.manager.store_by_id(cfg.get("store_id")) else None
         added = 0
-        with self.manager.acting(f"📧 {name or address}", None, "mail"):
+        with self.manager.acting(f"{name or address}", None, "mail"):
             for store_id, part in mail_groups(self.manager, text, subject, default):
                 added += import_text(self.manager, part, store_id).get("added", 0)
         if added:
@@ -267,11 +267,11 @@ class MailImport:
             if not self._stopped:
                 self.manager._changed()
             after = cfg.get("after", "keep")
-            if after in ("seen", "delete") and data.get("uid"):  # 📬 Mail danach als gelesen markieren oder löschen
+            if after in ("seen", "delete") and data.get("uid"):  # Mail danach als gelesen markieren oder löschen
                 await self._after(after, cfg["entry_id"], str(data["uid"]))
 
     async def _after(self, what: str, entry_id: str, uid: str) -> None:
         try:
             await self.hass.services.async_call("imap", what, {"entry": entry_id, "uid": uid}, blocking=True)
         except Exception as err:  # noqa: BLE001 – Postfach gerade nicht erreichbar o. Ä.
-            _LOGGER.warning("📧 Mail %s konnte nicht %s werden: %s", uid, "gelöscht" if what == "delete" else "als gelesen markiert", err)
+            _LOGGER.warning("Mail %s konnte nicht %s werden: %s", uid, "gelöscht" if what == "delete" else "als gelesen markiert", err)

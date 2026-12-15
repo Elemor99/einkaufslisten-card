@@ -1,4 +1,4 @@
-"""📖 README-Check: Passen die deutsche und die englische Anleitung zusammen?
+"""README-Check: Passen die deutsche und die englische Anleitung zusammen?
 
 Verglichen wird nur, was nicht übersetzt wird: Aufbau (Überschriften, Tabellenzeilen, Code-Blöcke,
 Aufklapper, Bilder, Links) Abschnitt für Abschnitt, dazu Entitäten, Ereignisse und Karten-Optionen.

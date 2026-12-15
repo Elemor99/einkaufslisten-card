@@ -1,4 +1,4 @@
-"""📄 Einkaufsliste als PDF kurz bereitstellen.
+""" Einkaufsliste als PDF kurz bereitstellen.
 
 Die HA-App auf iPhone/iPad kann aus der Karte weder drucken noch Dateien teilen. Darum baut die
 Karte die PDF selbst, schickt sie hierher und die App öffnet einen Link darauf im Browser des Handys
@@ -50,9 +50,9 @@ def store_pdf(hass: HomeAssistant, data: str, name: Any = None, now: float | Non
     try:
         raw = base64.b64decode(data, validate=True)
     except (binascii.Error, ValueError) as err:
-        raise ValueError("Die PDF ist kaputt angekommen.") from err
+        raise ValueError("PDF ist beschädigt.") from err
     if len(raw) > PDF_MAX:
-        raise ValueError("Die PDF ist zu groß.")
+        raise ValueError("PDF ist zu groß.")
     if not raw.startswith(b"%PDF-"):
         raise ValueError("Das ist keine PDF.")
     now = time.time() if now is None else now

@@ -1,4 +1,4 @@
-"""📱 Alte-iPhone-Check: Läuft der Browser-Code auch auf iOS 15?
+"""Alte-iPhone-Check: Läuft der Browser-Code auch auf iOS 15?
 
 Safari kann Lookbehind in Suchmustern ((?<=…) und (?<!…)) erst ab iOS 16.4.
 Steht so ein Muster im Code, lädt iOS 15 die ganze Datei nicht und die Karte bleibt weg (Issue #20).

@@ -1,4 +1,4 @@
-"""📥 Import & Sicherung: alles sichern/zurückholen, Rezepte aus Dateien, Listen aus anderen Apps."""
+""" Import & Sicherung: alles sichern/zurückholen, Rezepte aus Dateien, Listen aus anderen Apps."""
 
 from __future__ import annotations
 
@@ -33,13 +33,13 @@ MAX_UNPACKED = 400 * 1024 * 1024  # 400 MB – so viel darf eine Sicherung ausge
 PHOTO_ID = re.compile(r"[0-9a-f]{6,64}")
 MAX_RECIPES = 500
 
-# ------------------------------------------------------------------ 💾 Sicherung
+# ------------------------------------------------------------------ Sicherung
 
 
 async def async_export(manager: EinkaufslisteManager) -> bytes:
     """Alles in eine Zip-Datei: data.json (Liste, Rezepte, Produkte …) + alle Fotos."""
     stored = manager._to_storage()
-    if stored.get("grocy"):  # 🔐 API-Schlüssel und Verknüpfungen gehören nicht in eine Datei, die man herumschickt
+    if stored.get("grocy"):  # API-Schlüssel und Verknüpfungen gehören nicht in eine Datei, die man herumschickt
         stored["grocy"] = {k: v for k, v in stored["grocy"].items() if k not in ("api_key", "links")}
     data = {"format": BACKUP_FORMAT, "version": VERSION, "created": dt_util.utcnow().isoformat(),
             "data": stored}
@@ -87,15 +87,15 @@ async def async_restore(manager: EinkaufslisteManager, raw: bytes) -> dict[str, 
         try:
             zf = zipfile.ZipFile(io.BytesIO(raw))
         except zipfile.BadZipFile as err:
-            raise ValueError("Das ist keine Sicherung der Einkaufsliste (keine Zip-Datei).") from err
+            raise ValueError("Das ist keine Sicherung der Einkaufsliste.") from err
         with zf:
             infos = zf.infolist()
             if sum(i.file_size for i in infos) > MAX_UNPACKED:
-                raise ValueError("Die Sicherung ist ausgepackt zu groß (mehr als 400 MB).")
+                raise ValueError("Die Sicherung ist zu groß (mehr als 400 MB).")
             try:
                 meta = json.loads(zf.read("data.json").decode("utf-8"))
             except (KeyError, ValueError) as err:
-                raise ValueError("In der Datei fehlt data.json – ist das wirklich eine Sicherung?") from err
+                raise ValueError("data.json fehlt") from err
             photos = {}
             for name in zf.namelist():
                 m = re.fullmatch(r"fotos/([0-9a-f]{6,64})\.jpg", name)
@@ -107,7 +107,7 @@ async def async_restore(manager: EinkaufslisteManager, raw: bytes) -> dict[str, 
     if not isinstance(meta, dict) or meta.get("format") != BACKUP_FORMAT or not isinstance(meta.get("data"), dict):
         raise ValueError("Das ist keine Sicherung der Einkaufsliste.")
     data = meta["data"]
-    _validate_backup(data)  # 🛡️ ALLES prüfen, bevor irgendetwas überschrieben wird
+    _validate_backup(data)  # ALLES prüfen, bevor irgendetwas überschrieben wird
 
     def write_photos() -> None:
         manager.photo_dir.mkdir(parents=True, exist_ok=True)
@@ -123,7 +123,7 @@ async def async_restore(manager: EinkaufslisteManager, raw: bytes) -> dict[str, 
         else:  # ohne Schlüssel kann nichts laufen -> ausschalten statt ins Leere zu laufen
             g = {**g, "api_key": "", "a_on": False, "b_on": False, "links": {}}
         data = {**data, "grocy": g}
-    safety = manager._to_storage()  # 🛟 Sicherheitskopie der aktuellen Daten – bei einem Fehler geht alles zurück
+    safety = manager._to_storage()  #Sicherheitskopie der aktuellen Daten – bei einem Fehler geht alles zurück
     try:
         await manager._store.async_save(data)
         await manager.async_load()
@@ -131,13 +131,13 @@ async def async_restore(manager: EinkaufslisteManager, raw: bytes) -> dict[str, 
         _LOGGER.warning("Sicherung konnte nicht eingespielt werden, alte Daten werden wiederhergestellt: %s", err)
         await manager._store.async_save(safety)
         await manager.async_load()
-        raise ValueError("Die Sicherung ist beschädigt und wurde nicht eingespielt. Die bisherigen Daten sind unverändert.") from err
+        raise ValueError("Sicherung ist beschädigt und wurde nicht eingespielt.") from err
     if getattr(manager, "sync", None) is not None:
-        manager.sync.start()  # 🔁 gewählte To-do-Liste aus der Sicherung übernehmen
+        manager.sync.start()  # gewählte To-do-Liste aus der Sicherung übernehmen
     if getattr(manager, "mail", None) is not None:
         manager.mail.start()
     if getattr(manager, "offers", None) is not None:
-        manager.offers.start()  # 🏷️ Angebote
+        manager.offers.start()  # Angebote
     if getattr(manager, "grocy_sync", None) is not None:
         manager.grocy_sync.start()
     # Fotos, die jetzt zu nichts mehr gehören, wegräumen
@@ -176,7 +176,7 @@ class BackupView(HomeAssistantView):
             return web.Response(status=HTTPStatus.SERVICE_UNAVAILABLE, text="Nicht eingerichtet.")
         raw = await read_limited(request.content, MAX_BACKUP)  # bis zum Ende lesen
         if raw is None:
-            return web.Response(status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE, text="Die Datei ist zu groß.")
+            return web.Response(status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE, text="Datei ist zu groß.")
         try:
             result = await async_restore(manager, raw)
         except ValueError as err:
@@ -186,9 +186,9 @@ class BackupView(HomeAssistantView):
 
 def async_register_views(hass: HomeAssistant) -> None:
     if not hass.data[DOMAIN].get("views_registered"):
-        from .app_view import AppRedirectView, AppView  # noqa: PLC0415 – 📱 Offline-App
-        from .pdf_share import PdfView  # noqa: PLC0415 – 📄 PDF für die HA-App
-        from .guest import GuestApiView, GuestPageView, GuestRedirectView  # noqa: PLC0415 – 🎫 Gast-Link
+        from .app_view import AppRedirectView, AppView  # noqa: PLC0415 – Offline-App
+        from .pdf_share import PdfView  # noqa: PLC0415 – PDF für die HA-App
+        from .guest import GuestApiView, GuestPageView, GuestRedirectView  # noqa: PLC0415 – Gast-Link
 
         hass.http.register_view(BackupView())
         hass.http.register_view(AppView())
@@ -200,7 +200,7 @@ def async_register_views(hass: HomeAssistant) -> None:
         hass.data[DOMAIN]["views_registered"] = True
 
 
-# ------------------------------------------------------------------ 📄 Rezepte aus einer Datei
+# ------------------------------------------------------------------ Rezepte aus einer Datei
 
 _STEPS_HEAD = re.compile(r"^\s*(zubereitung|anleitung|so geht's|so geht es|instructions|directions|method)\s*:?\s*$", re.IGNORECASE)
 _INGR_HEAD = re.compile(r"^\s*(zutaten|ingredients)\s*:?\s*$", re.IGNORECASE)
@@ -231,7 +231,7 @@ def _recipes_from_json(data: Any) -> list[dict[str, Any]]:
             steps = "\n".join(str(s) for s in steps)
         out.append({"name": str(r["name"]), "items": items, "steps": steps or None,
                     "servings": r.get("servings"), "minutes": r.get("minutes"),
-                    "nutrition": r.get("nutrition") if isinstance(r.get("nutrition"), dict) else None,  # 🧮
+                    "nutrition": r.get("nutrition") if isinstance(r.get("nutrition"), dict) else None,  #
                     "heat": r.get("heat") if isinstance(r.get("heat"), list) else None})
     return out
 
@@ -342,7 +342,7 @@ def import_recipe_file(manager: EinkaufslisteManager, text: str, filename: str |
             name = f"{rec['name'][:50]} (Import)" if "(Import)" not in name else name + "+"
         try:
             manager.add_recipe(name, rec["items"], steps=rec.get("steps"),
-                               heat=rec.get("heat") or (guess_heat(rec["steps"]) if rec.get("steps") else None),  # 🔥 aus den Schritten
+                               heat=rec.get("heat") or (guess_heat(rec["steps"]) if rec.get("steps") else None),  # aus den Schritten
                                servings=rec.get("servings") if isinstance(rec.get("servings"), int) else None,
                                minutes=rec.get("minutes") if isinstance(rec.get("minutes"), int) else None,
                                nutrition=rec.get("nutrition"))
@@ -355,16 +355,16 @@ def import_recipe_file(manager: EinkaufslisteManager, text: str, filename: str |
     return {"added": added, "names": names, "found": len(recipes)}
 
 
-# ------------------------------------------------------------------ 🔁 Aus anderen Apps
+# ------------------------------------------------------------------ Aus anderen Apps
 
-_DONE = re.compile(r"^\s*(?:[☑✅✔✓]|\[x\]|- \[x\])", re.IGNORECASE)
+_DONE = re.compile(r"^\s*(?:[✓✓✓]|\[x\]|- \[x\])", re.IGNORECASE)
 _BULLET = re.compile(r"^\s*(?:- \[ \]|\[ \]|[-–•*·▪►☐□]+|\d+[.)](?=\s))\s*")
 
 _NAME_COLS = ("name", "artikel", "item", "produkt", "product", "titel", "title", "zutat", "bezeichnung")
 _QTY_COLS = ("menge", "quantity", "amount", "anzahl", "qty", "specification", "spezifikation", "detail", "details")
 _NOTE_COLS = ("notiz", "note", "notes", "notizen", "hinweis", "beschreibung", "description")
 _DONE_COLS = ("erledigt", "checked", "completed", "done", "status", "abgehakt")
-_DONE_VALUES = {"1", "true", "yes", "ja", "x", "✓", "✔", "checked", "completed", "done", "erledigt"}
+_DONE_VALUES = {"1", "true", "yes", "ja", "x", "✓", "✓", "checked", "completed", "done", "erledigt"}
 
 
 def _table_rows(text: str) -> list[dict[str, str]] | None:
@@ -408,7 +408,7 @@ def _import_table(manager: EinkaufslisteManager, rows: list[dict[str, str]], sto
 
 
 def import_text(manager: EinkaufslisteManager, text: str, store_id: str | None = None) -> dict[str, Any]:
-    """Liste als Text (z. B. „Teilen“ aus Bring! oder Google Keep): eine Zeile = ein Artikel. Erledigtes (☑) wird übersprungen."""
+    """Liste als Text (z. B. „Teilen“ aus Bring! oder Google Keep): eine Zeile = ein Artikel. Erledigtes (✓) wird übersprungen."""
     text = (text or "").lstrip("\ufeff")
     table = _table_rows(text)
     if table is not None:
@@ -433,8 +433,8 @@ def import_text(manager: EinkaufslisteManager, text: str, store_id: str | None =
 
 
 def import_text_by_store(manager: EinkaufslisteManager, text: str, default_store: str | None = None) -> dict[str, Any]:
-    """📸 Einkaufszettel aus einem Foto: Steht „Aldi“ / „Aldi:“ als Überschrift (oder „Netto: Milch, Brot“ in einer Zeile),
-    gehören die Zeilen darunter zu diesem Geschäft – bis zur nächsten Überschrift. Alles andere kommt ins gewählte Geschäft."""
+    """Einkaufszettel aus einem Foto: Steht „Aldi“ / „Aldi:“ als Überschrift (oder „Netto: Milch, Brot“ in einer Zeile),
+    gehören die Zeilen darunter zu diesem Geschäft, bis zur nächsten Überschrift. Alles andere kommt ins gewählte Geschäft."""
     from .mail_import import mail_groups  # noqa: PLC0415 – gleiche Regeln wie beim E-Mail-Import
 
     added = skipped = 0

@@ -1,4 +1,4 @@
-"""📍 Adresse -> GPS-Punkt (über OpenStreetMap/Nominatim, nur die Adresse des Geschäfts geht raus).
+"""Adresse -> GPS-Punkt (über OpenStreetMap/Nominatim, nur die Adresse des Geschäfts geht raus).
 
 Damit erkennt die Einkaufsliste ein Geschäft auch ohne eigene Zone in Home Assistant:
 Ist jemand nah genug am Punkt, zählt das wie „in der Zone“. Gefragt wird nur einmal pro Adresse,
